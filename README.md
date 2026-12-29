@@ -1,0 +1,80 @@
+# Tu Empleado Virtual v1.0
+
+© 2026 Héctor Valencia. Todos los derechos reservados.
+
+Ayudante virtual para negocios locales de Tampico, Ciudad Madero y Altamira:
+contesta mensajes, agenda citas y pedidos, recuerda pagos, lleva las cuentas
+del día y habla como el dueño le enseñe. Sirve para todos los giros desde la
+primera versión: citas, comida/pedidos, tienda, oficios a domicilio,
+profesionista/independiente y giro personalizado. Cada negocio adapta su
+vocabulario, preguntas y catálogo; la app **no inventa precios ni da
+descuentos sin permiso del dueño**.
+
+## Enlaces previstos
+
+- App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
+- Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
+- iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
+- APK Android: release `v1.0` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.0.apk`)
+
+## Modelo y precios (económicos, pensados para la zona)
+
+- **Descarga e instalación gratis** para cada persona, sin cobro de
+  instalación ni configuración.
+- **Prueba completa de 7 días**, sin tarjeta.
+- Mensualidad: **$99 MXN/mes** por negocio, o **anual $990 MXN**. Eso es
+  todo lo que cuesta lo básico.
+- **Créditos extra opcionales**: 50 créditos por **$49 MXN** o 150 por
+  **$99 MXN**, solo para extras (mensajes automáticos con WhatsApp oficial
+  cuando se conecte, cotizaciones premium, sucursal/empleado extra, anuncios
+  a clientes). Nunca se cobran créditos por lo básico incluido en la
+  mensualidad. Héctor tiene pase libre con créditos ilimitados.
+- El uso completo de cada negocio se activa **solo con el permiso de Héctor
+  después del pago**: con un código único `HV-XXXX-XXXX` amarrado a ese
+  negocio (no compartible) o activándolo desde su panel 👑.
+- Héctor es el único administrador general: desde su panel ve quién se
+  registró, quién está activo, quién está en prueba, quién venció, los
+  vencimientos de la semana, el ingreso del mes y el conteo de descargas.
+  Las descargas anónimas solo cuentan como número; de los registrados solo
+  se guardan los datos que ellos mismos escriben. Nada de espiar celulares.
+- Referidos: si un negocio trae a otro con su código, gana un mes de
+  descuento (tope 5 referidos premiados por mes).
+- Los precios se editan solo desde el panel 👑 del dueño; la app los lee del
+  servidor. Cobro «por confirmar» hasta que Héctor capture su enlace de pago
+  o datos de transferencia en su panel.
+
+## Qué hace
+
+- Entrenamiento por voz: el dueño le enseña hablando (dictado en español).
+- Respuestas de WhatsApp listas para enviar con un toque, con botón de
+  cobrar/recordatorio de pago.
+- Agenda de citas y pedidos con anti-plantones (recordatorios para que el
+  cliente no falte).
+- Cotización bonita con el logo del negocio.
+- Corte del día por voz.
+- QR propio por negocio.
+- Modo sin internet y respaldo en la nube del negocio.
+- Intro oficial de Héctor Valencia.
+
+## Servidor
+
+Proyecto Supabase compartido `consentidogs`
+(`https://vweddychhwlahzvaeziw.supabase.co`), tablas solo con prefijo
+`empleado_`, sin lectura pública: todo por funciones RPC protegidas.
+Esquema e instrucciones en `servidor/schema-empleado.sql` y
+`servidor/README.md`. La llave pública de la app está protegida por RLS;
+ningún dato bancario ni PIN va escrito en el código.
+
+## Límites honestos
+
+- **WhatsApp automático de verdad** solo con cuenta oficial/API de WhatsApp
+  y permiso del negocio. Antes de eso, la app prepara la respuesta y el dueño
+  la envía con un toque; no se finge automatización que no existe.
+- **Avisos con la app cerrada (push)**: por conectar.
+- **Cobro en línea**: por confirmar; hoy la activación es manual con código
+  o desde el panel después del pago acordado con Héctor.
+- Sin internet la app sigue trabajando con lo guardado en el celular y
+  sincroniza el respaldo cuando vuelve la red.
+
+© 2026 Héctor Valencia

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Descargar Tu Empleado Virtual — Héctor Valencia</title>
+<meta name="description" content="Descarga gratis Tu Empleado Virtual: mensajes, agenda, pedidos y cuentas para tu negocio. Prueba completa 7 días.">
+<meta name="theme-color" content="#0b1220"><link rel="icon" href="icon.svg">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+background:radial-gradient(800px 500px at 80% -10%,#1d3a2a 0,transparent 55%),radial-gradient(800px 500px at 0 0,#24365e 0,transparent 55%),#0b1220;
+color:#f4f7ff;font-size:17px;line-height:1.5;overflow-x:hidden}
+main{max-width:560px;margin:0 auto;padding:22px 16px 50px;text-align:center}
+h1{font-size:32px;margin:8px 0 4px}.gold{color:#f5c542}.mut{color:#a9b8d8}
+.card{background:linear-gradient(180deg,#1b2c4f,#16233f);border:2px solid #2a3d66;border-radius:20px;padding:18px;margin:14px 0;text-align:left}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:62px;padding:14px;margin:10px 0;
+border-radius:16px;border:2px solid #2a3d66;background:#1b2c4f;color:#f4f7ff;font-size:19px;font-weight:800;text-decoration:none}
+.btn.primary{background:linear-gradient(135deg,#22c55e,#16a34a);border-color:#4ade80;color:#04150a}
+.btn.goldb{background:linear-gradient(135deg,#f5c542,#d99a16);border-color:#ffe08a;color:#241a00}
+#qrbox{background:#fff;border-radius:16px;padding:14px;display:flex;justify-content:center;margin:12px auto;width:fit-content;max-width:100%}
+#qrbox img,#qrbox canvas{max-width:100%;height:auto}
+.big{font-size:30px;font-weight:900;color:#f5c542}ul{text-align:left;padding-left:22px}li{margin:7px 0}
+a{color:#f5c542}footer{color:#a9b8d8;font-size:14px;margin-top:26px}
+:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+</style></head>
+<body><main>
+<img src="icon.svg" alt="Tu Empleado Virtual" width="110" height="110" style="border-radius:26px">
+<h1>🤖 Tu Empleado Virtual</h1>
+<p class="mut">El empleado que contesta, agenda y lleva las cuentas de tu negocio.<br>Hecho en Tampico por <b class="gold">Héctor Valencia</b>.</p>
+
+<div class="card"><h2 style="margin-top:0">💲 Precio económico, sin sorpresas</h2>
+<p>📲 Descarga: <b style="color:#4ade80">GRATIS</b> · 🎁 Prueba completa: <b>7 días</b></p>
+<p>📅 Mensualidad: <span class="big">$99</span> MXN/mes · 🎉 Anual: <b>$990 MXN</b></p>
+<p>✅ <b>Sin cobro de instalación.</b> Todo lo básico incluido.</p>
+<p class="mut" style="font-size:14px">⭐ Créditos extra opcionales, solo para extras: 50 por $49 · 150 por $99.</p>
+<p class="mut" style="font-size:14px">Datos de cobro por confirmar con Héctor. Sin cargos ocultos.</p></div>
+
+<a class="btn primary" id="btnApk" href="https://github.com/elthorvalencia-collab/tu-empleado-virtual-app/releases/download/v1.0/tu-empleado-virtual-v1.0.apk">⬇️ Descargar para Android (APK)</a>
+<a class="btn goldb" href="app/">🍎 Abrir en iPhone</a>
+<a class="btn" href="index.html">🌐 Abrir sin instalar</a>
+
+<div class="card"><h2 style="margin-top:0">✨ Lo que hace por tu negocio</h2>
+<ul>
+<li>💬 Respuestas listas para WhatsApp con tus precios y horario reales</li>
+<li>📅 Agenda de citas o pedidos, con confirmación anti-plantones</li>
+<li>💰 Cuentas, fiados y corte del día hasta por voz</li>
+<li>🎓 Lo entrenas hablando: «corte 150», «abro de 10 a 5»</li>
+<li>🧾 Cotizaciones bonitas en imagen y 📲 QR para tu local</li>
+<li>🎁 Referidos: invita otro negocio y gana un mes</li>
+</ul>
+<p class="mut" style="font-size:14px">Para todos los giros: citas, comida, tienda, oficios a domicilio, profesionistas y más. Funciona sin internet en tu celular.</p></div>
+
+<div class="card" style="text-align:center"><h2 style="margin-top:0">📲 Comparte esta descarga</h2>
+<div id="qrbox"></div>
+<p class="mut" style="font-size:14px;word-break:break-all">https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html</p>
+<button class="btn" onclick="compartir()">💬 Compartir por WhatsApp</button></div>
+
+<footer>Tu Empleado Virtual v1.0 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
+</main>
+<script>
+var URL_DESCARGA="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html";
+(function(){var box=document.getElementById("qrbox");
+ if(window.QRCode){try{new QRCode(box,{text:URL_DESCARGA,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});return;}catch(e){}}
+ box.innerHTML='<div style="color:#111;padding:8px">QR no cargó. Copia este enlace:<br><b style="word-break:break-all">'+URL_DESCARGA+'</b></div>';})();
+function compartir(){window.open("https://wa.me/?text="+encodeURIComponent("🤖 Tu Empleado Virtual: descarga gratis y prueba 7 días completos para tu negocio. "+URL_DESCARGA),"_blank");}
+document.getElementById("btnApk").addEventListener("click",function(){
+ try{fetch("https://vweddychhwlahzvaeziw.supabase.co/rest/v1/rpc/empleado_contar_descarga",{method:"POST",keepalive:true,
+  headers:{"apikey":"sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1","Authorization":"Bearer sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1","Content-Type":"application/json"},
+  body:"{}"}).catch(function(){});}catch(e){}
+});
+</script>
+</body></html>

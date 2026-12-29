@@ -1,0 +1,48 @@
+# Qué sigue — Tu Empleado Virtual v1.0
+
+© 2026 Héctor Valencia.
+
+## Para lanzar la v1.0
+
+- [ ] Aplicar `servidor/schema-empleado.sql` en el proyecto Supabase
+      compartido `consentidogs` (SQL Editor > New query > Run) y correr la
+      prueba real de `servidor/README.md`.
+- [ ] Héctor crea su PIN de dueño en el panel 👑 (una sola vez; no se manda
+      por chat ni se anota en archivos).
+- [ ] Capturar en el panel 👑 el enlace de pago y/o datos de transferencia
+      (hoy «por confirmar») y confirmar precios $99/mes, anual $990 y
+      créditos 50×$49 / 150×$99 (sin cobro de instalación).
+- [ ] Generar la llave de firma en `keys/` (fuera del repo, jamás se sube)
+      y compilar el APK con `scripts/build-apk.sh`.
+- [ ] Publicar el repo `tu-empleado-virtual-app` (GitHub Pages), la página de
+      descarga con QR, la versión iPhone `/app/` y el release `v1.0` con el
+      APK, verificando hash y firma.
+- [ ] Probar en el Galaxy A25: intro fluida, registro, prueba de 7 días,
+      dictado por voz, subir logo, respuestas WhatsApp de un toque, código
+      de activación, panel 👑 completo y modo sin internet.
+- [ ] Negocio de prueba real (demo) y primera venta con el kit de
+      `lanzamiento/kit-venta.md` — sin enviar nada hasta que Héctor apruebe
+      a quién y cuándo.
+
+## Después del lanzamiento
+
+- [ ] WhatsApp automático real con cuenta oficial/API y permiso de cada
+      negocio (hoy: respuestas listas de un toque, sin fingir).
+- [ ] Avisos con la app cerrada (push) por conectar.
+- [ ] Cobro en línea (Mercado Pago u otro) cuando Héctor lo decida; hoy la
+      activación es con código único o desde su panel tras el pago.
+- [ ] Recordatorios automáticos de vencimiento desde el panel 👑.
+- [ ] Extras con créditos cuando se conecten (WhatsApp oficial automático,
+      cotizaciones premium, sucursal/empleado extra, anuncios a clientes);
+      lo básico jamás consume créditos.
+- [ ] Play Store cuando Héctor decida (hoy APK descargable + web + iPhone).
+- [ ] INDAUTOR/IMPI cuando Héctor decida registrar la obra/marca.
+
+## Reglas que no se rompen
+
+- ConsentiDogs y Pollos EL CORDERO son demos independientes: se muestran por
+  separado, sin mezclarlos, y solo con permiso de sus dueños.
+- No inventar negocios, precios ni descuentos: lo no confirmado va «por
+  confirmar». El único descuento es el mes por referido.
+- Cada código de activación es único y amarrado a un negocio.
+- Sin anuncios ni contactos a clientes sin aprobación de Héctor.
