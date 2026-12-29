@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="qr.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b1220;--bg2:#111c33;--card:#16233f;--card2:#1b2c4f;--txt:#f4f7ff;--mut:#a9b8d8;--gold:#f5c542;--green:#22c55e;--green2:#16a34a;--red:#f87171;--line:#2a3d66;--r:18px}
@@ -147,21 +147,24 @@ body.fluido .hero img.foto,body.fluido .hero .brillo{animation:none}
 </header>
 <div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.3 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.4 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="descarga.html">Descargar</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.3 — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.4 — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-const hoy=()=>new Date().toISOString().slice(0,10);
-const fmt$=n=>(n==null||n===""||isNaN(+n))?"por confirmar":"$"+(+n).toLocaleString("es-MX",{maximumFractionDigits:2});
-const fmtFecha=f=>{if(!f)return"";const d=new Date(f);return isNaN(d)?String(f):d.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"})};
+const fechaLocal=d=>{const x=d instanceof Date?d:new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+const hoy=()=>fechaLocal(new Date());
+const fmt$=n=>(n==null||n===""||!isFinite(+n))?"por confirmar":"$"+(+n).toLocaleString("es-MX",{maximumFractionDigits:2});
+const fmtFecha=f=>{if(!f)return"";const m=String(f).match(/^(\d{4})-(\d{2})-(\d{2})/);
+ const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(f);
+ return isNaN(d)?String(f):d.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"})};
 let serverOk=null, ownerHash=null, view="inicio", viewStack=[], lastAnswer="", recog=null;
 
 const GIROS={
@@ -182,18 +185,57 @@ function estadoInicial(){return{
  config:{anuncio:"",precio_mes:99,precio_anual:990,precio_creditos_50:49,precio_creditos_150:99,enlace_pago:"",transferencia:"",prueba_dias:7,whatsapp_hector:""},creditos:{saldo:null,movimientos:[]}
 }}
 let S=estadoInicial();
-function migrar(d){const base=estadoInicial();S=Object.assign(base,d||{});
- S.negocio=Object.assign(base.negocio,(d&&d.negocio)||{});S.config=Object.assign(base.config,(d&&d.config)||{});
- S.reglas=Object.assign(base.reglas,(d&&d.reglas)||{});S.metricas=Object.assign(base.metricas,(d&&d.metricas)||{});
- S.borrador=Object.assign(base.borrador,(d&&d.borrador)||{});S.pagoAviso=Object.assign(base.pagoAviso,(d&&d.pagoAviso)||{});
- ["servicios","agenda","cuentas","fiados","clientes","mensajes","propuestas"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});
- S.servicios.forEach(x=>{if(x.foto===undefined)x.foto="";});
+function migrar(d){
+ const base=estadoInicial();
+ if(!d||typeof d!=="object"||Array.isArray(d))d={};
+ const obj=(a,b)=>(b&&typeof b==="object"&&!Array.isArray(b))?Object.assign({},a,b):Object.assign({},a);
+ S=Object.assign({},base,d);
+ S.negocio=obj(base.negocio,d.negocio);S.config=obj(base.config,d.config);
+ S.reglas=obj(base.reglas,d.reglas);S.metricas=obj(base.metricas,d.metricas);
+ S.borrador=obj(base.borrador,d.borrador);S.pagoAviso=obj(base.pagoAviso,d.pagoAviso);
+ S.cupon=obj(base.cupon,d.cupon);S.msgDia=obj(base.msgDia,d.msgDia);
+ S.creditos=obj(base.creditos,d.creditos);
+ if(!Array.isArray(S.creditos.movimientos))S.creditos.movimientos=[];
+ const idSeguro=x=>{const t=String(x||"").replace(/[^a-zA-Z0-9-]/g,"").slice(0,40);return t||uid();};
+ const lista=(k,fn)=>{S[k]=(Array.isArray(d[k])?d[k]:[]).filter(x=>x&&typeof x==="object"&&!Array.isArray(x)).map(fn);};
+ lista("servicios",x=>({id:idSeguro(x.id),nombre:String(x.nombre||""),precio:(x.precio==null?"":String(x.precio)),desc:String(x.desc||""),foto:typeof x.foto==="string"&&x.foto.startsWith("data:image/")?x.foto:""}));
+ lista("agenda",x=>({id:idSeguro(x.id),cliente:String(x.cliente||"Cliente"),whatsapp:String(x.whatsapp||""),servicio:String(x.servicio||""),fecha:/^\d{4}-\d{2}-\d{2}/.test(x.fecha||"")?String(x.fecha).slice(0,10):hoy(),hora:String(x.hora||""),nota:String(x.nota||""),estado:["pendiente","confirmada","terminada","cancelada"].includes(x.estado)?x.estado:"pendiente"}));
+ lista("cuentas",x=>({id:idSeguro(x.id),tipo:x.tipo==="gasto"?"gasto":"venta",concepto:String(x.concepto||"Movimiento"),monto:Math.min(9999999,Math.abs(+x.monto||0)),fecha:/^\d{4}-\d{2}-\d{2}/.test(x.fecha||"")?String(x.fecha).slice(0,10):hoy(),cliente:String(x.cliente||"")}));
+ lista("fiados",x=>({id:idSeguro(x.id),nombre:String(x.nombre||"Cliente"),monto:Math.min(9999999,Math.abs(+x.monto||0)),whatsapp:String(x.whatsapp||""),desde:/^\d{4}-\d{2}-\d{2}/.test(x.desde||"")?String(x.desde).slice(0,10):hoy(),pagado:!!x.pagado}));
+ lista("clientes",x=>({id:idSeguro(x.id),nombre:String(x.nombre||"Cliente"),whatsapp:String(x.whatsapp||""),puntos:Math.max(0,+x.puntos||0),
+   historial:(Array.isArray(x.historial)?x.historial:[]).filter(h=>h&&typeof h==="object").map(h=>({fecha:String(h.fecha||""),nota:String(h.nota||"")}))}));
+ lista("mensajes",x=>({de:x.de==="yo"?"yo":"bot",texto:String(x.texto||"")}));
+ lista("propuestas",x=>({id:idSeguro(x.id),clave:String(x.clave||""),tipo:String(x.tipo||"responder"),cliente:String(x.cliente||"Cliente"),wa:String(x.wa||""),
+   canal:String(x.canal||"WhatsApp"),contexto:String(x.contexto||""),texto:String(x.texto||""),
+   estado:["pendiente","resuelto","escalado","rechazado"].includes(x.estado)?x.estado:"pendiente",
+   monto:(+x.monto>0?Math.min(9999999,+x.monto):""),descuento:Math.min(100,Math.max(0,+x.descuento||0)),
+   creada:String(x.creada||""),resueltaEn:String(x.resueltaEn||""),motivo:String(x.motivo||""),demo:!!x.demo}));
+ ["nombre","giro","whatsapp","correo","ciudad","ubicacion","horario","tono","reglas","referidoPor","codigoReferido","pruebaHasta","activoHasta","estado","plan"].forEach(k=>{S.negocio[k]=String(S.negocio[k]==null?"":S.negocio[k]);});
+ if(!GIROS[S.negocio.giro])S.negocio.giro="otro";
+ if(!(typeof S.negocio.logo==="string"&&S.negocio.logo.startsWith("data:image/")))S.negocio.logo="";
+ S.negocio.id=idSeguro(S.negocio.id)===""+S.negocio.id?S.negocio.id:(S.negocio.id?idSeguro(S.negocio.id):"");
+ S.negocio.registrado=!!S.negocio.registrado;
+ ["precio_mes","precio_anual","precio_creditos_50","precio_creditos_150","prueba_dias"].forEach(k=>{
+   const v=+S.config[k];S.config[k]=(isFinite(v)&&v>0)?v:base.config[k];});
+ ["anuncio","enlace_pago","transferencia","whatsapp_hector"].forEach(k=>{S.config[k]=String(S.config[k]==null?"":S.config[k]);});
+ if(S.config.enlace_pago&&!/^https:\/\//i.test(S.config.enlace_pago))S.config.enlace_pago="";
+ S.cupon.umbral=Math.max(1,+S.cupon.umbral||10);S.cupon.premio=String(S.cupon.premio||"Premio por confirmar");
+ S.msgDia.n=Math.max(0,+S.msgDia.n||0);S.msgDia.fecha=String(S.msgDia.fecha||"");
+ S.borrador.texto=String(S.borrador.texto||"");
+ S.reglas.topeDescuento=Math.min(100,Math.max(0,+S.reglas.topeDescuento||0));
+ S.reglas.montoMaxSinPreguntar=Math.max(0,+S.reglas.montoMaxSinPreguntar||0);
+ S.demo=typeof S.demo==="string"?S.demo:"";S.paseLibre=!!S.paseLibre;S.sonido=S.sonido!==false;
+ S.colaSync=!!S.colaSync;S.guiaVoz=S.guiaVoz!==false;S.ultimoRespaldo=String(S.ultimoRespaldo||"");
  return S;}
 function cargar(){try{const raw=localStorage.getItem("tev_v1");if(raw)migrar(JSON.parse(raw));}catch(e){}}
 function toggleConnTip(){const t=$("#connTip");if(t)t.style.display=t.style.display==="none"?"block":"none";}
-function guardar(){try{localStorage.setItem("tev_v1",JSON.stringify(S))}catch(e){toast("⚠️ No se pudo guardar en este celular (memoria llena)");}}
+let avisoGuardado=false;
+function guardar(){try{localStorage.setItem("tev_v1",JSON.stringify(S));avisoGuardado=false;}
+ catch(e){if(!avisoGuardado){avisoGuardado=true;toast("⚠️ No se pudo guardar (memoria llena). Haz un respaldo y borra fotos viejas");}}}
 function giro(){return GIROS[S.negocio.giro]||GIROS.otro}
-function diasRestantes(f){if(!f)return 0;return Math.ceil((new Date(f)-new Date())/86400000)}
+function diasRestantes(f){if(!f)return 0;const m=String(f).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ const d=m?new Date(+m[1],+m[2]-1,+m[3],23,59,59):new Date(f);
+ return isNaN(d)?0:Math.ceil((d-new Date())/86400000)}
 function planActual(){
  if(S.paseLibre)return{tipo:"dueno",texto:"👑 Pase libre del dueño"};
  if(S.demo)return{tipo:"demo",texto:"🧪 DEMOSTRACIÓN"};
@@ -237,7 +279,29 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 function hablar(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("Tu celular no pudo leer en voz alta");}}
 function waLink(num,txt){const n=String(num||"").replace(/\D/g,"");const full=n.length===10?"52"+n:n;
  return "https://wa.me/"+full+"?text="+encodeURIComponent(txt);}
-/* ---------- v1.3: arte fotorrealista diferido (nunca detrás de la intro) ---------- */
+function waValido(num){const n=String(num||"").replace(/\D/g,"");return n.length>=10&&n.length<=15;}
+function abrirWA(num,txt){
+ if(!waValido(num)){copiarTexto(txt);toast("📋 Mensaje copiado (revisa el número de WhatsApp, debe tener 10 dígitos)");return;}
+ window.open(waLink(num,txt),"_blank");}
+function waCliente(id){const c=S.clientes.find(x=>x.id===id);if(!c)return;
+ abrirWA(c.whatsapp,"Hola "+c.nombre+" 😊 Te escribo de "+(S.negocio.nombre||"tu negocio")+".");}
+function waHector(motivo){
+ if(S.demo){toast("🧪 Esto es una demostración: no se manda nada real");return;}
+ const txt=motivo==="creditos"
+  ?"Hola Héctor, quiero comprar créditos para "+(S.negocio.nombre||"mi negocio")+"."
+  :"Hola Héctor, quiero activar Tu Empleado Virtual para "+(S.negocio.nombre||"mi negocio")+".";
+ abrirWA(S.config.whatsapp_hector,txt);}
+function compartirQRNegocio(){
+ window.open("https://wa.me/?text="+encodeURIComponent("Conoce "+(S.negocio.nombre||"mi negocio")+": "+enlaceNegocio()),"_blank");}
+function invitarReferido(){
+ window.open("https://wa.me/?text="+encodeURIComponent("Te invito a Tu Empleado Virtual 🤖 Descarga gratis y prueba 7 días. Usa mi código "+S.negocio.codigoReferido+": "+SITE),"_blank");}
+function recordarRenovacion(i){const n=panelData&&panelData.vencen_semana&&panelData.vencen_semana[i];if(!n)return;
+ abrirWA(n.whatsapp,"Hola "+n.nombre+" 😊 Tu Empleado Virtual vence pronto. Renueva por "+fmt$(S.config.precio_mes)+"/mes y sigue completo.");}
+function adminNegocioIdx(i,accion){const n=panelData&&panelData.negocios&&panelData.negocios[i];if(n)adminNegocio(n.id,accion,i);}
+function adminCreditosIdx(i){const n=panelData&&panelData.negocios&&panelData.negocios[i];if(n)adminCreditos(n.id,i);}
+function compartirCotizacion(){compartirCanvas("q_canvas","Cotización de "+(S.negocio.nombre||"mi negocio"));}
+function copiarProp(id){const pr=S.propuestas.find(x=>x.id===id);if(pr)copiarTexto(pr.texto);}
+/* ---------- arte fotorrealista diferido (nunca detrás de la intro) ---------- */
 let arteListo=false;
 const ARTE_GIRO={tienda:"comercio",citas:"citas",comida:"comida",oficios:"taller",profesionista:"oficina",otro:"soporte"};
 function arteSrc(k){return (window.ARTE&&window.ARTE[k])||"";}
@@ -247,15 +311,29 @@ function cargarArte(){
  if(arteListo||window.ARTE){arteListo=true;return;}
  const base=location.pathname.includes("/app/")?"../":"";
  const sc=document.createElement("script");sc.src=base+"arte.js";sc.async=true;
- sc.onload=()=>{arteListo=true;const l=document.getElementById("hlogo");if(l&&!S.negocio.logo&&arteSrc("presentador"))l.innerHTML='<img src="'+arteSrc("presentador")+'" alt="">';render();};
+ sc.onload=()=>{arteListo=true;render();};
  sc.onerror=()=>{};document.head.appendChild(sc);
 }
-function programarArte(){ /* la intro dura 9.8 s: el arte entra DESPUÉS, jamás decodifica detrás */
- setTimeout(cargarArte,10400);
+function programarArte(){ /* el arte entra DESPUÉS de la intro, jamás decodifica detrás;
+   si Héctor la salta, el arte llega enseguida en vez de esperar 10 s */
+ const t0=Date.now();
+ const revisar=()=>{
+  const saltar=[...document.querySelectorAll("button")].some(b=>b.textContent.includes("Saltar"));
+  if(!saltar||Date.now()-t0>10400){cargarArte();return;}
+  setTimeout(revisar,400);};
+ setTimeout(revisar,600);
 }
 /* ---------- navegación ---------- */
-function go(v,push){if(push!==false&&view!==v)viewStack.push(view);view=v;beep(560);render();window.scrollTo({top:0,behavior:"smooth"});}
+function go(v,push){
+ if(v===view&&push!==false){window.scrollTo({top:0,behavior:"smooth"});return;}
+ if(push!==false&&view!==v){viewStack.push(view);if(viewStack.length>30)viewStack.shift();
+  try{history.pushState({tev:v},"");}catch(e){}}
+ view=v;beep(560);render();window.scrollTo({top:0,behavior:"smooth"});}
 function atras(){const p=viewStack.pop();view=p||"inicio";render();window.scrollTo(0,0);}
+window.addEventListener("popstate",()=>{
+ if(document.getElementById("guia")){terminarGuia();try{history.pushState({tev:view},"");}catch(e){}return;}
+ if(viewStack.length){atras();}
+});
 function bannerServidor(){return serverOk===false?'<div class="banner">📴 <b>Sin conexión con el servidor por ahora.</b> No se perdió nada: tus datos y tu borrador están guardados en este celular.<br><button class="btn smallb goldb" onclick="reintentarConexion()">🔄 Reintentar conexión</button></div>':"";}
 async function reintentarConexion(){toast("🔄 Reintentando…");await refrescarEstado();toast(serverOk?"✅ ¡Conectado!":"📴 Sigue sin conexión; todo sigue guardado aquí");render();}
 function bannerDemo(){return S.demo?'<div class="banner demob">🧪 <b>DEMOSTRACIÓN</b> — '+esc(S.negocio.nombre)+'. Esto NO es tu negocio real. <button class="btn smallb" onclick="salirDemo()">Salir de la demo</button></div>':"";}
@@ -266,22 +344,49 @@ function preciosHTML(){const c=S.config;return '<div class="card" style="margin:
  +'<p>✅ <b>Sin cobro de instalación.</b> Todo lo básico va incluido en tu mensualidad.</p>'
  +'<p class="small">⭐ Créditos extra opcionales (solo para extras, nunca para lo básico): 50 créditos '+fmt$(c.precio_creditos_50||49)+' MXN · 150 créditos '+fmt$(c.precio_creditos_150||99)+' MXN. Para mensajes automáticos con WhatsApp oficial cuando se conecte, cotizaciones premium, sucursal o empleado extra y anuncios a clientes.</p>'
  +'<p class="small mut">Datos de cobro: '+(c.enlace_pago||c.transferencia?"ver en «Mi negocio»":"por confirmar")+'. Sin cargos ocultos.</p></div>';}
+let ultimaVistaRender="";
 function render(){
- const app=$("#app");$("#htitle").textContent=S.negocio.nombre||"Tu Empleado Virtual";
+ const app=$("#app");
+ /* conservar lo que el usuario está escribiendo si la misma pantalla se repinta
+    (arte diferido, servidor, avisos): nunca borrar su texto a media escritura */
+ const conservar={};let focoId="",focoPos=null;
+ if(view===ultimaVistaRender){
+  app.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>{
+   if(el.type==="file")return;
+   conservar[el.id]=el.type==="checkbox"||el.type==="radio"?el.checked:el.value;});
+  const act=document.activeElement;
+  if(act&&act.id&&app.contains(act)){focoId=act.id;try{focoPos=act.selectionStart;}catch(e){}}
+ }
+ const scrollY=window.scrollY;
+ $("#htitle").textContent=S.negocio.nombre||"Tu Empleado Virtual";
  $("#hsub").textContent=(S.negocio.nombre?"Tu Empleado Virtual · ":"")+"© 2026 Héctor Valencia";
- $("#hlogo").innerHTML=S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="">':"🤖";
+ $("#hlogo").innerHTML=S.negocio.logo?'<img src="'+esc(S.negocio.logo)+'" alt="">'
+   :(arteSrc("presentador")?'<img src="'+arteSrc("presentador")+'" alt="">':"🤖");
  pintarConn();
  const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas,pago:vPago,reporte:vReporte,respaldo:vRespaldo};
- app.innerHTML=bannerDemo()+(V[view]||vInicio)();
+ try{
+  app.innerHTML=bannerDemo()+(V[view]||vInicio)();
+ }catch(e){
+  app.innerHTML='<div class="card"><h2>⚠️ Algo no cargó en esta pantalla</h2>'
+   +'<p>Tus datos están a salvo en este celular. Vuelve al inicio y sigue trabajando; si se repite, haz un respaldo.</p>'
+   +'<button class="btn goldb" onclick="go(\'inicio\',false)">🏠 Volver al inicio</button></div>';
+ }
+ ultimaVistaRender=view;
+ Object.keys(conservar).forEach(id=>{const el=document.getElementById(id);if(!el)return;
+  if(el.type==="checkbox"||el.type==="radio")el.checked=conservar[id];else el.value=conservar[id];});
+ if(focoId){const el=document.getElementById(focoId);
+  if(el){el.focus({preventScroll:true});
+   if(focoPos!=null)try{el.setSelectionRange(focoPos,focoPos);}catch(e){}
+   window.scrollTo(0,scrollY);}}
  const post={qr:postQR,cotizacion:postCotizacion,dueno:postDueno,referidos:postReferidos,negocio:postNegocio,reporte:postReporte};
- if(post[view])post[view]();
+ if(post[view])try{post[view]();}catch(e){}
 }
 /* ---------- inicio ---------- */
 function vInicio(){
  const p=planActual(),g=giro(),c=S.config;
  let h='<div class="hero">'+arteImg("presentador","foto","Tu empleado virtual")
  +'<div class="velo"></div><div class="brillo"></div><div class="txt">'
- +(S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="Logo" style="width:56px;height:56px;border-radius:16px;object-fit:cover;border:3px solid var(--gold)">':"")
+ +(S.negocio.logo?'<img src="'+esc(S.negocio.logo)+'" alt="Logo" style="width:56px;height:56px;border-radius:16px;object-fit:cover;border:3px solid var(--gold)">':"")
  +'<h2>'+esc(S.negocio.nombre||"Tu Empleado Virtual")+'</h2>'
  +'<p>Tu empleado que contesta, agenda y lleva tus cuentas</p>'
  +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":p.tipo==="basico"?"bad":"")+'">'+esc(p.texto)+'</span></p>'
@@ -327,9 +432,16 @@ function vRegistro(){
  +'<button class="btn" onclick="go(\'inicio\')">← Volver</button>'
  +'<p class="small mut">Solo guardamos los datos que tú escribes aquí. No espiamos tu celular. Ver <a href="privacidad.html">privacidad</a>.</p></div>'+bannerServidor();
 }
+let registrando=false;
 async function registrar(){
+ if(S.demo){toast("🧪 Estás en una demostración. Sal de la demo para registrar tu negocio real");return;}
+ if(registrando)return;
  const nombre=$("#r_nombre").value.trim();
  if(!nombre){toast("Escribe el nombre de tu negocio");$("#r_nombre").focus();return;}
+ const wa=$("#r_wa").value.trim(),correo=$("#r_correo").value.trim();
+ if(wa&&!waValido(wa)){toast("Revisa tu WhatsApp: debe tener 10 dígitos");$("#r_wa").focus();return;}
+ if(correo&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){toast("Revisa tu correo, parece incompleto");$("#r_correo").focus();return;}
+ registrando=true;
  const n=S.negocio;n.nombre=nombre;n.giro=$("#r_giro").value;
  n.whatsapp=$("#r_wa").value.trim();n.correo=$("#r_correo").value.trim();
  n.ciudad=$("#r_ciudad").value.trim()||"Tampico";n.referidoPor=$("#r_ref").value.trim();
@@ -344,7 +456,7 @@ async function registrar(){
    toast(r.mensaje||"🎉 ¡Negocio registrado! Tu prueba ya empezó");}
   else toast("🎉 ¡Negocio registrado! Tu prueba ya empezó");
  }catch(e){S.colaSync=true;guardar();toast("🎉 Registrado en este celular. Se sincroniza cuando haya servidor");}
- go("entrena");
+ registrando=false;go("entrena");
 }
 /* ---------- servicios ---------- */
 function vServicios(){
@@ -353,7 +465,7 @@ function vServicios(){
  S.servicios.forEach((s,i)=>{h+='<div class="item"><label>Nombre</label><input id="sv_n_'+i+'" value="'+esc(s.nombre)+'">'
   +'<div class="row"><div><label>Precio $ (vacío = por confirmar)</label><input id="sv_p_'+i+'" inputmode="decimal" value="'+esc(s.precio)+'" placeholder="por confirmar"></div>'
   +'<div><label>Nota corta</label><input id="sv_d_'+i+'" value="'+esc(s.desc||"")+'" placeholder="Ej. incluye…"></div></div>'
-  +(s.foto?'<img class="fotoCat" src="'+s.foto+'" alt="Foto de '+esc(s.nombre||"producto")+'">':"")
+  +(s.foto?'<img class="fotoCat" src="'+esc(s.foto)+'" alt="Foto de '+esc(s.nombre||"producto")+'">':"")
   +'<label>📸 Foto (cámara o galería)</label><input type="file" accept="image/*" onchange="subirFotoServicio(this,'+i+')">'
   +(s.foto?'<button class="btn smallb" onclick="quitarFotoServicio('+i+')">🖼️ Quitar foto</button>':"")
   +'<button class="btn smallb danger" onclick="borrarServicio('+i+')">🗑️ Quitar</button></div>';});
@@ -374,7 +486,13 @@ function subirFotoServicio(input,i){const f=input.files&&input.files[0];if(!f)re
 function quitarFotoServicio(i){leerServicios();if(S.servicios[i])S.servicios[i].foto="";guardar();render();}
 function agregarServicio(){leerServicios();S.servicios.push({id:uid(),nombre:"",precio:"",desc:"",foto:""});guardar();render();}
 function borrarServicio(i){leerServicios();S.servicios.splice(i,1);guardar();render();}
-function guardarServicios(){leerServicios();S.servicios=S.servicios.filter(s=>s.nombre.trim());guardar();sincronizar();toast("✅ Servicios guardados");go("inicio");}
+function guardarServicios(){
+ let malo=false;
+ S.servicios.forEach((sv,i)=>{const v=(($("#sv_p_"+i)||{}).value||"").trim();
+  if(v!==""&&(!isFinite(+v)||+v<0||+v>9999999))malo=true;});
+ if(malo){toast("⚠️ Revisa los precios: deben ser números de $0 en adelante, o vacío = por confirmar");return;}
+ leerServicios();
+ S.servicios=S.servicios.filter(sv=>sv.nombre.trim());guardar();sincronizar();toast("✅ Servicios guardados");go("inicio");}
 /* ---------- entrena ---------- */
 let parsePendiente=null;
 function vEntrena(){
@@ -514,14 +632,24 @@ function preguntar(txt){
  const ch=$("#chat");if(ch)ch.scrollTop=ch.scrollHeight;
 }
 function enviarWA(){const num=$("#m_wa").value.trim();const txt=$("#m_resp").value;
- if(!num.replace(/\D/g,"")){toast("Escribe el WhatsApp del cliente");return;}
+ if(!waValido(num)){toast("Escribe el WhatsApp del cliente con 10 dígitos");return;}
  window.open(waLink(num,txt),"_blank");}
 function cobrarWA(){const num=$("#m_wa").value.trim();const monto=$("#m_monto").value.trim();
  const concepto=$("#m_concepto").value.trim()||"tu servicio";
  const txt="Hola 😊 Te escribo de "+(S.negocio.nombre||"tu negocio")+". Te recuerdo con cariño el pago de "+(monto?fmt$(monto)+" MXN":"el monto acordado")+" por "+concepto+". Cuando puedas me confirmas, ¡gracias!";
  $("#m_resp").value=txt;lastAnswer=txt;
- if(num.replace(/\D/g,""))window.open(waLink(num,txt),"_blank");else toast("✅ Recordatorio listo. Escribe el WhatsApp y toca Enviar");}
-function copiarTexto(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("📋 Copiado"));else toast("Mantén presionado el texto para copiarlo");}
+ if(waValido(num))window.open(waLink(num,txt),"_blank");
+ else if(num.replace(/\D/g,""))toast("✅ Recordatorio listo. Revisa el número: debe tener 10 dígitos");
+ else toast("✅ Recordatorio listo. Escribe el WhatsApp y toca Enviar");}
+function copiarTexto(t){
+ const listo=()=>toast("📋 Copiado");
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(String(t||"")).then(listo).catch(()=>copiarRespaldo(t));}
+ else copiarRespaldo(t);}
+function copiarRespaldo(t){try{const ta=document.createElement("textarea");ta.value=String(t||"");
+ ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+ ta.select();document.execCommand("copy");ta.remove();toast("📋 Copiado");}
+ catch(e){toast("Mantén presionado el texto para copiarlo");}}
 /* ---------- agenda / pedidos ---------- */
 function vAgenda(){
  if(esBasico())return gateBasico(giro().agenda);
@@ -564,12 +692,12 @@ function confirmarWA(id,cuando){const a=S.agenda.find(x=>x.id===id);if(!a)return
  const txt=cuando==="hoy"
   ?"Hola "+a.cliente+" 😊 Te confirmamos tu "+g.unidad+" de HOY ("+a.servicio+") a las "+(a.hora||"hora acordada")+" en "+(S.negocio.nombre||"nuestro negocio")+". ¿Nos confirmas que vienes? ¡Gracias!"
   :"Hola "+a.cliente+" 😊 Te recordamos tu "+g.unidad+" de mañana "+fmtFecha(a.fecha)+" ("+a.servicio+") a las "+(a.hora||"hora acordada")+" en "+(S.negocio.nombre||"nuestro negocio")+". ¿Nos confirmas? ¡Gracias!";
- if(a.whatsapp)window.open(waLink(a.whatsapp,txt),"_blank");
+ if(waValido(a.whatsapp))window.open(waLink(a.whatsapp,txt),"_blank");
  else{copiarTexto(txt);toast("📋 Mensaje copiado (este cliente no tiene WhatsApp guardado)");}}
 /* ---------- cuentas ---------- */
 function sumaCuentas(tipo,desde){return S.cuentas.filter(c=>c.tipo===tipo&&c.fecha>=desde).reduce((s,c)=>s+(+c.monto||0),0);}
 function vCuentas(){
- const h0=hoy(),sem=new Date(Date.now()-6*86400000).toISOString().slice(0,10),mes=h0.slice(0,8)+"01";
+ const h0=hoy(),sem=fechaMas(-6),mes=h0.slice(0,8)+"01";
  const vHoy=sumaCuentas("venta",h0),gHoy=sumaCuentas("gasto",h0);
  const fiados=S.fiados.filter(f=>!f.pagado);
  let h='<div class="card"><h2>💰 Cuentas</h2><div class="kpis">'
@@ -600,18 +728,18 @@ function vCuentas(){
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
  return h;
 }
-function agregarCuenta(){const monto=parseFloat($("#c_monto").value);if(!monto||monto<=0){toast("Escribe el monto");return;}
+function agregarCuenta(){const monto=parseFloat($("#c_monto").value);if(!isFinite(monto)||monto<=0||monto>9999999){toast("Escribe un monto válido");return;}
  const cli=$("#c_cliente").value.trim();
  S.cuentas.push({id:uid(),tipo:$("#c_tipo").value,concepto:$("#c_concepto").value.trim()||"Movimiento",monto,fecha:hoy(),cliente:cli});
  if(cli&&$("#c_tipo").value==="venta")upsertCliente(cli,"","Compra "+fmt$(monto),1);
  guardar();sincronizar();toast("✅ Movimiento guardado");render();}
 function agregarFiado(){const nombre=$("#f_nombre").value.trim(),monto=parseFloat($("#f_monto").value);
- if(!nombre||!monto){toast("Escribe quién y cuánto debe");return;}
+ if(!nombre||!isFinite(monto)||monto<=0||monto>9999999){toast("Escribe quién y cuánto debe (monto válido)");return;}
  S.fiados.push({id:uid(),nombre,monto,whatsapp:$("#f_wa").value.trim(),desde:hoy(),pagado:false});
  guardar();sincronizar();toast("📒 Fiado anotado");render();}
 function recordarFiado(id){const f=S.fiados.find(x=>x.id===id);if(!f)return;
  const txt="Hola "+f.nombre+" 😊 Te escribo de "+(S.negocio.nombre||"tu negocio")+". Te recuerdo con cariño tu saldo de "+fmt$(f.monto)+" MXN desde el "+fmtFecha(f.desde)+". Cuando puedas me confirmas, ¡gracias!";
- if(f.whatsapp)window.open(waLink(f.whatsapp,txt),"_blank");else{copiarTexto(txt);toast("📋 Recordatorio copiado");}}
+ if(waValido(f.whatsapp))window.open(waLink(f.whatsapp,txt),"_blank");else{copiarTexto(txt);toast("📋 Recordatorio copiado");}}
 function pagarFiado(id){const f=S.fiados.find(x=>x.id===id);if(!f)return;f.pagado=true;
  S.cuentas.push({id:uid(),tipo:"venta",concepto:"Pago de fiado",monto:f.monto,fecha:hoy(),cliente:f.nombre});
  guardar();sincronizar();toast("✅ Fiado cobrado");render();}
@@ -642,7 +770,7 @@ function vClientes(){
   +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
   +'<div><button class="btn smallb" onclick="puntosCliente(\''+c.id+'\',1)">⭐ +1 punto</button>'
   +(c.puntos>=umbral?'<button class="btn smallb goldb" onclick="canjearCupon(\''+c.id+'\')">🎟️ Canjear cupón</button>':"")
-  +(c.whatsapp?'<button class="btn smallb" onclick="window.open(waLink(\''+esc(c.whatsapp)+'\',\'Hola '+esc(c.nombre)+' 😊 Te escribo de \'+(S.negocio.nombre||\'tu negocio\')+\'.\'),\'_blank\')">💬 WhatsApp</button>':"")
+  +(c.whatsapp?'<button class="btn smallb" onclick="waCliente(\''+c.id+'\')">💬 WhatsApp</button>':"")
   +'</div>'+(c.historial&&c.historial.length?'<div class="small mut">'+c.historial.slice(-4).reverse().map(x=>fmtFecha(x.fecha)+" · "+esc(x.nota)).join("<br>")+'</div>':"")
   +'</div>';}).join(""):'<p class="mut">Todavía no tienes clientes guardados. Se agregan solos al agendar o vender.</p>';
  h+='<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
@@ -671,7 +799,7 @@ function vCotizacion(){
  +'<p class="small mut">La cotización normal va incluida en tu mensualidad y no gasta créditos. La premium es un extra con diseño dorado especial.</p>'
  +'<canvas id="q_canvas" class="art" width="900" height="1150" style="display:none"></canvas>'
  +'<button class="btn goldb" id="q_descargar" style="display:none" onclick="descargarCanvas(\'q_canvas\',\'cotizacion.png\')">⬇️ Descargar imagen PNG</button>'
- +'<button class="btn" id="q_compartir" style="display:none" onclick="compartirCanvas(\'q_canvas\',\'Cotización de \'+(S.negocio.nombre||\'mi negocio\'))">📲 Compartir</button>'
+ +'<button class="btn" id="q_compartir" style="display:none" onclick="compartirCotizacion()">📲 Compartir</button>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
 }
 function postCotizacion(){pintarPartidas();}
@@ -695,6 +823,10 @@ function fotoCanvas(ctx,W,alto,clave,cb){
   ctx.fillStyle=gr;ctx.fillRect(0,0,W,alto);ctx.restore();cb(true);
  }catch(e){cb(false);}};im.onerror=()=>cb(false);im.src=src;
 }
+function recortarCanvas(ctx,txt,maxW){let t=String(txt||"");
+ if(ctx.measureText(t).width<=maxW)return t;
+ while(t.length>1&&ctx.measureText(t+"…").width>maxW)t=t.slice(0,-1);
+ return t+"…";}
 function fondoCanvas(ctx,W,H,titulo){
  const gr=ctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#0b1220");gr.addColorStop(1,"#16233f");
  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
@@ -702,10 +834,10 @@ function fondoCanvas(ctx,W,H,titulo){
  ctx.textAlign="center";ctx.fillStyle="#f5c542";ctx.font="900 54px system-ui,Arial";
  ctx.fillText(titulo,W/2,110);
  ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";
- ctx.fillText(S.negocio.nombre||"Mi negocio",W/2,175);
+ ctx.fillText(recortarCanvas(ctx,S.negocio.nombre||"Mi negocio",W-140),W/2,175);
  ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";
  const sub=[S.negocio.ciudad,S.negocio.whatsapp?"WhatsApp "+S.negocio.whatsapp:"",S.negocio.horario].filter(Boolean).join(" · ");
- ctx.fillText(sub,W/2,222);
+ ctx.fillText(recortarCanvas(ctx,sub,W-120),W/2,222);
 }
 let premiumCot=false;
 async function cotizacionPremium(){
@@ -719,26 +851,28 @@ function dibujarCotizacion(){
  fotoCanvas(ctx,W,255,ARTE_GIRO[S.negocio.giro]||"comercio",ok=>{if(!ok)return;
   ctx.textAlign="center";ctx.fillStyle="#f5c542";ctx.font="900 54px system-ui,Arial";
   ctx.fillText(premiumCot?"⭐ COTIZACIÓN PREMIUM":"🧾 COTIZACIÓN",W/2,110);
-  ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";ctx.fillText(S.negocio.nombre||"Mi negocio",W/2,175);
+  ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";ctx.fillText(recortarCanvas(ctx,S.negocio.nombre||"Mi negocio",W-140),W/2,175);
   ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";
-  ctx.fillText([S.negocio.ciudad,S.negocio.whatsapp?"WhatsApp "+S.negocio.whatsapp:"",S.negocio.horario].filter(Boolean).join(" · "),W/2,222);});
+  ctx.fillText(recortarCanvas(ctx,[S.negocio.ciudad,S.negocio.whatsapp?"WhatsApp "+S.negocio.whatsapp:"",S.negocio.horario].filter(Boolean).join(" · "),W-120),W/2,222);});
  if(premiumCot){ctx.strokeStyle="#f5c542";ctx.lineWidth=10;ctx.strokeRect(24,24,W-48,H-48);}
  ctx.textAlign="left";ctx.fillStyle="#f4f7ff";ctx.font="700 36px system-ui,Arial";
- ctx.fillText("Cliente: "+($("#q_cliente").value.trim()||"—"),70,300);
+ ctx.fillText(recortarCanvas(ctx,"Cliente: "+($("#q_cliente").value.trim()||"—"),W-140),70,300);
  ctx.font="400 34px system-ui,Arial";ctx.fillStyle="#a9b8d8";
- ctx.fillText($("#q_concepto").value.trim()||"",70,352);
+ ctx.fillText(recortarCanvas(ctx,$("#q_concepto").value.trim()||"",W-140),70,352);
  ctx.fillText("Fecha: "+fmtFecha(hoy()),70,402);
- let y=480,total=0;ctx.font="400 36px system-ui,Arial";
- partidas.filter(p=>p.concepto||p.monto).forEach(p=>{
-  ctx.fillStyle="#f4f7ff";ctx.textAlign="left";ctx.fillText("• "+(p.concepto||"Partida"),70,y);
+ const listaP=partidas.filter(p=>p.concepto||p.monto);
+ const paso=listaP.length>7?Math.max(34,Math.floor(330/listaP.length)):62;
+ let y=480,total=0;ctx.font="400 "+(paso<50?28:36)+"px system-ui,Arial";
+ listaP.forEach(p=>{
+  ctx.fillStyle="#f4f7ff";ctx.textAlign="left";ctx.fillText(recortarCanvas(ctx,"• "+(p.concepto||"Partida"),W-330),70,y);
   ctx.textAlign="right";ctx.fillStyle="#f5c542";
   ctx.fillText(p.monto?fmt$(p.monto):"por confirmar",W-70,y);
-  total+=parseFloat(p.monto)||0;y+=62;});
+  total+=(isFinite(parseFloat(p.monto))&&parseFloat(p.monto)>0)?parseFloat(p.monto):0;y+=paso;});
  ctx.strokeStyle="#2a3d66";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(70,y+6);ctx.lineTo(W-70,y+6);ctx.stroke();
  ctx.textAlign="left";ctx.fillStyle="#f4f7ff";ctx.font="900 46px system-ui,Arial";ctx.fillText("TOTAL",70,y+84);
  ctx.textAlign="right";ctx.fillStyle="#22c55e";ctx.fillText(fmt$(total)+" MXN",W-70,y+84);
  const nota=$("#q_nota").value.trim();
- if(nota){ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";ctx.fillText(nota,W/2,y+160);}
+ if(nota){ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";ctx.fillText(recortarCanvas(ctx,nota,W-140),W/2,Math.min(y+160,H-110));}
  ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 27px system-ui,Arial";
  ctx.fillText("Tu Empleado Virtual · © 2026 Héctor Valencia",W/2,H-52);
  const fin=()=>{cv.style.display="block";$("#q_descargar").style.display="flex";$("#q_compartir").style.display="flex";
@@ -759,7 +893,8 @@ async function compartirCanvas(id,titulo){const cv=document.getElementById(id);i
   const file=new File([blob],"imagen.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:titulo,files:[file]});return;}
   throw new Error("no share");
- }catch(e){descargarCanvas(id,"imagen.png");toast("Se descargó la imagen para que la compartas");}}
+ }catch(e){if(e&&e.name==="AbortError")return;
+  descargarCanvas(id,"imagen.png");toast("Se descargó la imagen para que la compartas");}}
 /* ---------- QR ---------- */
 function idCorto(){return (S.negocio.id||"demo").replace(/^neg-/,"").slice(0,10);}
 function enlaceNegocio(){return SITE+"?negocio="+encodeURIComponent(idCorto());}
@@ -769,15 +904,15 @@ function vQR(){
  +'<div id="qrbox"></div>'
  +'<p class="small" style="word-break:break-all">'+esc(enlaceNegocio())+'</p>'
  +'<button class="btn" onclick="copiarTexto(enlaceNegocio())">📋 Copiar enlace</button>'
- +'<button class="btn primary" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Conoce \'+(S.negocio.nombre||\'mi negocio\')+\': \'+enlaceNegocio()),\'_blank\')">💬 Compartir por WhatsApp</button>'
+ +'<button class="btn primary" onclick="compartirQRNegocio()">💬 Compartir por WhatsApp</button>'
  +'<button class="btn goldb" onclick="cartelQR()">🖼️ Generar cartel descargable</button>'
  +'<canvas id="qr_canvas" class="art" width="900" height="1200" style="display:none"></canvas>'
  +'<button class="btn" id="qr_descargar" style="display:none" onclick="descargarCanvas(\'qr_canvas\',\'cartel-qr.png\')">⬇️ Descargar cartel PNG</button>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
 }
 function postQR(){const box=$("#qrbox");if(!box)return;
- if(window.QRCode){try{new QRCode(box,{text:enlaceNegocio(),width:240,height:240,correctLevel:QRCode.CorrectLevel.M});return;}catch(e){}}
- box.innerHTML='<div style="color:#111;padding:10px"><b>QR no cargó (sin internet).</b><br>Usa este enlace:<br><span style="word-break:break-all">'+esc(enlaceNegocio())+'</span></div>';}
+ if(window.pintarQR&&pintarQR(box,enlaceNegocio(),240))return;
+ box.innerHTML='<div style="color:#111;padding:10px"><b>Tu enlace:</b><br><span style="word-break:break-all">'+esc(enlaceNegocio())+'</span></div>';}
 function cartelQR(){
  const cv=$("#qr_canvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  fondoCanvas(ctx,W,H,"📲 ESCANÉAME");
@@ -808,15 +943,17 @@ function vReferidos(){
  return '<div class="card"><h2>🎁 Referidos</h2>'
  +'<p>Invita a otro negocio: cuando se active, <b class="gold">tú ganas un mes de descuento</b>. Así de simple.</p>'
  +(cod?'<p>Tu código:</p><p class="bigprice" style="text-align:center">'+esc(cod)+'</p>'
-   +'<button class="btn" onclick="copiarTexto(\''+esc(cod)+'\')">📋 Copiar mi código</button>'
-   +'<button class="btn primary" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Te invito a Tu Empleado Virtual 🤖 Descarga gratis y prueba 7 días. Usa mi código \'+S.negocio.codigoReferido+\': \'+SITE),\'_blank\')">💬 Invitar por WhatsApp</button>'
+   +'<button class="btn" onclick="copiarTexto(S.negocio.codigoReferido)">📋 Copiar mi código</button>'
+   +'<button class="btn primary" onclick="invitarReferido()">💬 Invitar por WhatsApp</button>'
   :'<div class="banner">Tu código de referido se genera al registrar tu negocio con el servidor conectado. '+(S.negocio.registrado?"Se sincroniza en cuanto haya conexión.":"Registra tu negocio para tener el tuyo.")+'</div>'
    +(S.negocio.registrado?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio</button>'))
  +'<div id="ref_estado"><p class="mut">Consultando tu estado…</p></div>'
  +'<h3>📜 Reglas claras</h3><p class="small">• El descuento es de un mes y se aplica cuando tu referido paga su activación.<br>• Un código por negocio; no vale referirte a ti mismo ni crear negocios falsos.<br>• Si hay abuso, el dueño puede cancelar el descuento. Sin letras chiquitas escondidas.</p>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>'+bannerServidor();
 }
+let refConsultadoEn=0;
 async function postReferidos(){const el=$("#ref_estado");if(!el||!S.negocio.id)return;
+ if(Date.now()-refConsultadoEn<15000)return;refConsultadoEn=Date.now();
  try{const r=await rpc("empleado_referido_estado",{p_id:S.negocio.id});
   if(r){if(r.codigo&&!S.negocio.codigoReferido){S.negocio.codigoReferido=r.codigo;guardar();}
    el.innerHTML='<div class="kpis"><div class="kpi"><div class="n">'+(r.referidos||0)+'</div><div class="t">Negocios referidos</div></div>'
@@ -854,7 +991,7 @@ function vNegocio(){
  +(c.enlace_pago?'<a class="btn primary" href="'+esc(c.enlace_pago)+'" target="_blank" rel="noopener">💳 Pagar en línea</a>':"")
  +(c.transferencia?'<p>Transferencia: <b>'+esc(c.transferencia)+'</b></p>':"")
  +(!c.enlace_pago&&!c.transferencia?'<p>Datos de cobro: <b>por confirmar</b> con Héctor.</p>':"")
- +(c.whatsapp_hector?'<button class="btn" onclick="window.open(waLink(\''+esc(c.whatsapp_hector)+'\',\'Hola Héctor, quiero activar Tu Empleado Virtual para \'+(S.negocio.nombre||\'mi negocio\')+\'.\'),\'_blank\')">💬 WhatsApp a Héctor</button>':'<p class="small mut">Pídele a Héctor tu código de activación al pagar.</p>')
+ +(c.whatsapp_hector?'<button class="btn" onclick="waHector(\'activar\')">💬 WhatsApp a Héctor</button>':'<p class="small mut">Pídele a Héctor tu código de activación al pagar.</p>')
  +'</div>'
  +creditosHTML()
  +'<div class="card"><h3>☁️ Respaldo y modo sin internet</h3>'
@@ -896,7 +1033,7 @@ function exportarRespaldo(){const f=archivoRespaldo();const a=document.createEle
 async function compartirRespaldo(){const f=archivoRespaldo();
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({title:"Respaldo de mi negocio",files:[f]});marcarRespaldo();toast("💾 Respaldo compartido");if(view==="respaldo")render();return;}
   throw new Error("no share");}
- catch(e){exportarRespaldo();}}
+ catch(e){if(e&&e.name==="AbortError")return;exportarRespaldo();}}
 function importarRespaldo(input){const f=input.files&&input.files[0];if(!f)return;
  f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object"||!d.negocio)throw new Error("malo");
   const pase=S.paseLibre;migrar(d);S.paseLibre=pase;S.demo="";marcarRespaldo();guardar();
@@ -904,7 +1041,7 @@ function importarRespaldo(input){const f=input.files&&input.files[0];if(!f)retur
  catch(e){toast("⚠️ Ese archivo no es un respaldo válido");}});}
 async function restaurarServidor(){if(!S.negocio.id){toast("Primero registra tu negocio");return;}
  try{const r=await rpc("empleado_respaldo",{p_id:S.negocio.id});
-  if(r&&r.negocio){const pase=S.paseLibre;S=Object.assign(estadoInicial(),r);S.paseLibre=pase;guardar();toast("☁️ Restaurado desde el servidor");render();}
+  if(r&&r.negocio){const pase=S.paseLibre;migrar(r);S.paseLibre=pase;S.demo="";guardar();toast("☁️ Restaurado desde el servidor");render();}
   else toast("No hay respaldo en el servidor todavía");
  }catch(e){toast("📴 Servidor por conectar");}}
 /* ---------- créditos extra (solo extras, nunca lo básico) ---------- */
@@ -922,7 +1059,7 @@ function creditosHTML(){
  +(c.enlace_pago?'<a class="btn primary" href="'+esc(c.enlace_pago)+'" target="_blank" rel="noopener">💳 Comprar créditos en línea</a>':"")
  +(c.transferencia?'<p>Transferencia: <b>'+esc(c.transferencia)+'</b>. Al confirmar tu pago, Héctor abona tus créditos.</p>':"")
  +(!c.enlace_pago&&!c.transferencia?'<p>Datos de cobro: <b>por confirmar</b> con Héctor. Al confirmar tu pago, él abona tus créditos a tu negocio.</p>':"")
- +(c.whatsapp_hector?'<button class="btn" onclick="window.open(waLink(\''+esc(c.whatsapp_hector)+'\',\'Hola Héctor, quiero comprar créditos para \'+(S.negocio.nombre||\'mi negocio\')+\'.\'),\'_blank\')">💬 Pedir créditos por WhatsApp</button>':"")
+ +(c.whatsapp_hector?'<button class="btn" onclick="waHector(\'creditos\')">💬 Pedir créditos por WhatsApp</button>':"")
  +'<h3>📣 Anuncio a clientes (10 créditos)</h3>'
  +'<label>Texto de tu anuncio</label><textarea id="cr_anuncio" placeholder="Ej. ¡Este fin de semana tenemos promoción!"></textarea>'
  +'<button class="btn goldb" onclick="anuncioClientes()">📣 Enviar anuncio (10 créditos)</button>'
@@ -934,8 +1071,10 @@ function creditosHTML(){
  }
  return h+'</div>';
 }
+let negocioConsultadoEn=0;
 async function postNegocio(){
  if(!S.negocio.id||S.demo)return;
+ if(Date.now()-negocioConsultadoEn<15000)return;negocioConsultadoEn=Date.now();
  try{const r=await rpc("empleado_creditos_estado",{p_id:S.negocio.id});
   if(r){S.creditos={saldo:r.saldo,movimientos:r.movimientos||[]};guardar();
    if(view==="negocio")render();}
@@ -946,7 +1085,7 @@ async function gastarCreditos(cantidad,concepto){
  if(!S.negocio.id){toast("Primero registra tu negocio");go("registro");return false;}
  if(!confirm("Este extra cuesta "+cantidad+" créditos ("+concepto+"). ¿Lo hacemos?"))return false;
  try{const r=await rpc("empleado_gastar_creditos",{p_id:S.negocio.id,p_cantidad:cantidad,p_concepto:concepto});
-  if(r&&r.ok){S.creditos.saldo=r.saldo;guardar();toast("⭐ Listo. Te quedan "+r.saldo+" créditos");return true;}
+  if(r&&r.ok){if(!S.creditos)S.creditos={saldo:null,movimientos:[]};S.creditos.saldo=r.saldo;guardar();toast("⭐ Listo. Te quedan "+r.saldo+" créditos");return true;}
   toast("⚠️ "+((r&&r.mensaje)||"No tienes créditos suficientes")+". Compra un paquete en Mi negocio ⭐");
   go("negocio");return false;
  }catch(e){toast("📴 Servidor por conectar: los extras con créditos necesitan conexión para validar tu saldo");return false;}
@@ -954,9 +1093,12 @@ async function gastarCreditos(cantidad,concepto){
 async function anuncioClientes(){
  const txt=($("#cr_anuncio")||{}).value.trim();
  if(!txt){toast("Escribe tu anuncio primero");return;}
- if(!await gastarCreditos(10,"Anuncio a clientes"))return;
+ if(S.demo){toast("🧪 Demo: así se vería tu anuncio, no se envió nada");return;}
+ const ventana=window.open("","_blank");
+ if(!await gastarCreditos(10,"Anuncio a clientes")){if(ventana)ventana.close();return;}
  const msg="📣 "+(S.negocio.nombre||"Mi negocio")+": "+txt;
- window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+ const url="https://wa.me/?text="+encodeURIComponent(msg);
+ if(ventana)ventana.location=url;else window.open(url,"_blank");
 }
 async function adminCreditos(id,i){
  const cantidad=parseInt(($("#cr_cant_"+i)||{}).value)||50;
@@ -969,9 +1111,11 @@ async function adminCreditos(id,i){
 }
 
 
-/* ---------- v1.3: demo guiada, pago, avisos, reporte, respaldo ---------- */
-function fechaMas(dias){return new Date(Date.now()+dias*86400000).toISOString().slice(0,10);}
-function diasDesde(f){if(!f)return 9999;return Math.floor((Date.now()-new Date(f))/86400000);}
+/* ---------- demo guiada, pago, avisos, reporte, respaldo ---------- */
+function fechaMas(dias){const d=new Date();d.setDate(d.getDate()+dias);return fechaLocal(d);}
+function diasDesde(f){if(!f)return 9999;const m=String(f).match(/^(\d{4})-(\d{2})-(\d{2})/);
+ const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(f);if(isNaN(d))return 9999;
+ const h=new Date();h.setHours(0,0,0,0);d.setHours(0,0,0,0);return Math.round((h-d)/86400000);}
 function bannerVencimiento(){
  const p=planActual();if(p.tipo==="dueno"||p.tipo==="demo"||p.tipo==="nuevo")return "";
  const vence=p.tipo==="activo"?S.negocio.activoHasta:S.negocio.pruebaHasta;
@@ -1043,7 +1187,10 @@ function pintarGuia(){
  guiaTimer=setTimeout(siguienteGuia,12000);}
 function siguienteGuia(){guiaPaso++;if(guiaPaso>=GUIA.length){terminarGuia();toast("🎬 Demo guiada terminada. ¡A trabajar, socio!");return;}pintarGuia();}
 function terminarGuia(){guiaPaso=-1;clearTimeout(guiaTimer);pintarGuia();}
-function toggleGuiaVoz(){S.guiaVoz=!S.guiaVoz;guardar();if(!S.guiaVoz)try{speechSynthesis.cancel();}catch(e){}pintarGuia();}
+function toggleGuiaVoz(){S.guiaVoz=!S.guiaVoz;guardar();
+ if(!S.guiaVoz)try{speechSynthesis.cancel();}catch(e){}
+ const b=[...document.querySelectorAll("#guia button")].find(x=>x.textContent.includes("Voz:"));
+ if(b)b.textContent=S.guiaVoz?"🔊 Voz: sí":"🔇 Voz: no";}
 /* --- pago fácil --- */
 function vPago(){
  const c=S.config,p=planActual();
@@ -1057,7 +1204,7 @@ function vPago(){
  +'<label class="check"><input type="radio" name="plan_pago" value="anual"> 🎉 Anual · '+fmt$(c.precio_anual)+' MXN/año (ahorras)</label>'
  +'<h3>2️⃣ Paga a Héctor</h3>';
  if(c.enlace_pago)h+='<a class="btn primary" href="'+esc(c.enlace_pago)+'" target="_blank" rel="noopener">💳 Pagar en línea</a>';
- if(c.transferencia)h+='<p>Transferencia: <b>'+esc(c.transferencia)+'</b></p><button class="btn smallb" onclick="copiarTexto(\''+esc(c.transferencia)+'\')">📋 Copiar datos</button>';
+ if(c.transferencia)h+='<p>Transferencia: <b>'+esc(c.transferencia)+'</b></p><button class="btn smallb" onclick="copiarTexto(S.config.transferencia)">📋 Copiar datos</button>';
  if(!c.enlace_pago&&!c.transferencia)h+='<p>Datos de cobro: <b>por confirmar</b> con Héctor. No pagues a ninguna otra cuenta.</p>';
  h+='<h3>3️⃣ Avísale que ya pagaste</h3>'
  +(S.pagoAviso.fecha?'<div class="banner greenb">✅ Tu aviso quedó registrado el '+fmtFecha(S.pagoAviso.fecha)+' · plan '+(S.pagoAviso.plan==="anual"?"anual":"mensual")+' · '+fmt$(S.pagoAviso.monto)+' MXN. Héctor activa tu negocio al confirmar tu pago.</div>':"")
@@ -1067,6 +1214,7 @@ function vPago(){
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
  return h;}
 async function yaPague(){
+ if(S.demo){toast("🧪 Esto es una demostración: no se avisa ningún pago real");return;}
  const plan=(document.querySelector("input[name=plan_pago]:checked")||{}).value||"mes";
  const monto=plan==="anual"?(S.config.precio_anual||990):(S.config.precio_mes||99);
  S.pagoAviso={plan,monto,fecha:new Date().toISOString()};guardar();
@@ -1103,7 +1251,7 @@ function dibujarReporte(){
  fondoCanvas(ctx,W,H,"📊 MI SEMANA");
  fotoCanvas(ctx,W,255,ARTE_GIRO[S.negocio.giro]||"comercio",ok=>{if(!ok)return;
   ctx.textAlign="center";ctx.fillStyle="#f5c542";ctx.font="900 54px system-ui,Arial";ctx.fillText("📊 MI SEMANA",W/2,110);
-  ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";ctx.fillText(S.negocio.nombre||"Mi negocio",W/2,175);
+  ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";ctx.fillText(recortarCanvas(ctx,S.negocio.nombre||"Mi negocio",W-140),W/2,175);
   ctx.fillStyle="#a9b8d8";ctx.font="400 32px system-ui,Arial";
   ctx.fillText(fmtFecha(d.desde)+" — "+fmtFecha(hoy())+(d.ejemplo?" · EJEMPLO":""),W/2,285);});
  ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 32px system-ui,Arial";
@@ -1142,7 +1290,7 @@ function vRespaldo(){
  +'<p class="small mut">Tu respaldo es privado: guárdalo donde solo tú lo veas. Restaurar reemplaza los datos de este celular con los del respaldo.</p>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>'+bannerServidor();}
 
-/* ---------- v1.3: plantillas, métricas, bandeja y reglas ---------- */
+/* ---------- plantillas, métricas, bandeja y reglas ---------- */
 function guardarBorrador(t){S.borrador={texto:t,actualizado:new Date().toISOString()};guardar();}
 function pendientes(){return S.propuestas.filter(x=>x.estado==="pendiente").length;}
 function metricasHTML(){
@@ -1234,7 +1382,7 @@ function vBandeja(){
   }
   if(pr.estado==="resuelto"){
    x+='<div><button class="btn smallb primary" onclick="enviarPropWA(\''+pr.id+'\')">💬 Enviar por WhatsApp (un toque)</button>'
-   +'<button class="btn smallb" onclick="copiarTexto(S.propuestas.find(x=>x.id===\''+pr.id+'\').texto)">📋 Copiar</button></div>';
+   +'<button class="btn smallb" onclick="copiarProp(\''+pr.id+'\')">📋 Copiar</button></div>';
   }
   return x+'</div>';
  }).join("");
@@ -1258,7 +1406,7 @@ function nuevaPropuesta(datos){
 }
 function simularPropuesta(){
  const cliente=$("#sp_cliente").value.trim()||"Cliente",tipo=$("#sp_tipo").value,msg=$("#sp_msg").value.trim();
- const monto=parseFloat($("#sp_monto").value)||"",desc=parseFloat($("#sp_desc").value)||0;
+ const monto=(isFinite(parseFloat($("#sp_monto").value))&&parseFloat($("#sp_monto").value)>0)?Math.min(9999999,parseFloat($("#sp_monto").value)):"",desc=Math.min(100,Math.max(0,parseFloat($("#sp_desc").value)||0));
  let texto;
  if(tipo==="cobrar")texto="Hola "+cliente+" 😊 Te recuerdo con cariño el pago de "+(monto?fmt$(monto)+" MXN":"el monto acordado")+". Cuando puedas me confirmas, ¡gracias!";
  else if(tipo==="agendar")texto="¡Claro, "+cliente+"! Te propongo apartar tu "+giro().unidad+"; el dueño te confirma día y hora en un momento. ✅";
@@ -1292,7 +1440,7 @@ function rechazarProp(id){const pr=S.propuestas.find(x=>x.id===id);if(!pr)return
 function guardarEdicionProp(id){const pr=S.propuestas.find(x=>x.id===id);if(!pr)return;
  pr.texto=$("#prop_edit").value.trim()||pr.texto;editandoProp="";aprobarProp(id);}
 function enviarPropWA(id){const pr=S.propuestas.find(x=>x.id===id);if(!pr)return;
- if(pr.wa&&pr.wa.replace(/\D/g,""))window.open(waLink(pr.wa,pr.texto),"_blank");
+ if(waValido(pr.wa))window.open(waLink(pr.wa,pr.texto),"_blank");
  else window.open("https://wa.me/?text="+encodeURIComponent(pr.texto),"_blank");}
 function vReglas(){
  const r=S.reglas;
@@ -1356,7 +1504,7 @@ function salirDemo(){
  guardar();toast("✅ Saliste de la demo. Tu negocio está como estaba");go("inicio");
 }
 /* ---------- panel dueño Héctor ---------- */
-let duenoEstado=null, panelData=null; // null=consultando, true=hay dueño, false=sin reclamar, "local"=sin servidor
+let duenoEstado=null, panelData=null, ultimoCodigo=null; // null=consultando, true=hay dueño, false=sin reclamar, "local"=sin servidor
 function vDueno(){
  if(ownerHash)return vPanel();
  let h='<div class="card"><h2>👑 Panel del dueño</h2>'+bannerServidor();
@@ -1367,9 +1515,14 @@ function vDueno(){
   +'<label>Repite tu PIN</label><input id="d_pin2" type="password" inputmode="numeric" autocomplete="new-password">'
   +'<button class="btn goldb" onclick="reclamarDueno()">👑 Crear mi PIN de dueño</button>';
  }else if(duenoEstado==="local"){
-  h+='<div class="banner">📴 Servidor por conectar: el panel completo (negocios e ingresos) necesita el servidor. Puedes entrar en <b>modo local de esta sesión</b> con un PIN temporal para tu pase libre en este celular; cuando el servidor conecte, reclamas tu PIN definitivo aquí mismo.</div>'
-  +'<label>PIN de esta sesión (6–8 dígitos)</label><input id="d_pin1" type="password" inputmode="numeric">'
-  +'<button class="btn goldb" onclick="entrarLocal()">👑 Entrar en modo local</button>';
+  if(localStorage.getItem("tev_owner_hash")){
+   h+='<div class="banner">📴 Servidor por conectar. Como ya reclamaste tu panel en este celular, puedes entrar en <b>modo local</b> con tu mismo PIN de dueño.</div>'
+   +'<label>Tu PIN de dueño</label><input id="d_pin1" type="password" inputmode="numeric">'
+   +'<button class="btn goldb" onclick="entrarLocal()">👑 Entrar en modo local</button>';
+  }else{
+   h+='<div class="banner">📴 Servidor por conectar: por seguridad, el PIN de dueño solo se reclama o se verifica con el servidor. En cuanto haya conexión, entra aquí con tu PIN. Nadie puede darse el pase libre sin servidor.</div>'
+   +'<button class="btn goldb" onclick="duenoConsultadoEn=0;postDueno();toast(\'🔄 Reintentando conexión…\')">🔄 Reintentar conexión</button>';
+  }
  }else{
   h+='<p class="mut">Escribe tu PIN de dueño. Sin el PIN correcto no se ve ningún dato.</p>'
   +'<label>PIN de dueño</label><input id="d_pin1" type="password" inputmode="numeric" autocomplete="current-password">'
@@ -1378,7 +1531,10 @@ function vDueno(){
  h+='<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
  return h;
 }
-async function postDueno(){if(ownerHash){cargarPanel();return;}
+let duenoConsultadoEn=0;
+async function postDueno(){
+ if(Date.now()-duenoConsultadoEn<15000)return;duenoConsultadoEn=Date.now();
+ if(ownerHash){cargarPanel();return;}
  try{duenoEstado=await rpc("empleado_estado_dueno",{});duenoEstado=!!duenoEstado;}
  catch(e){duenoEstado="local";}
  if(view==="dueno"&&!ownerHash)render();}
@@ -1389,29 +1545,44 @@ async function reclamarDueno(){
  if(p1!==p2){toast("Los PIN no coinciden");return;}
  const hash=await shaPin(p1);
  try{const ok=await rpc("empleado_reclamar_dueno",{p_pin_hash:hash});
-  if(ok){ownerHash=hash;S.paseLibre=true;guardar();toast("👑 ¡Listo, Héctor! Panel reclamado y pase libre activo");render();}
+  if(ok){ownerHash=hash;try{localStorage.setItem("tev_owner_hash",hash);}catch(e){}
+   S.paseLibre=true;guardar();toast("👑 ¡Listo, Héctor! Panel reclamado y pase libre activo");render();}
   else toast("⚠️ Ya hay un dueño reclamado");
  }catch(e){toast("📴 Servidor por conectar: no se pudo reclamar");}
 }
 async function entrarDueno(){
+ if(pinBloqueado()){toast("🔒 Espera 1 minuto antes de intentar de nuevo");return;}
  const p=$("#d_pin1").value;if(!pinValido(p)){toast("PIN de 6 a 8 dígitos");return;}
  const hash=await shaPin(p);
  try{const ok=await rpc("empleado_es_dueno",{p_pin_hash:hash});
-  if(ok){ownerHash=hash;S.paseLibre=true;guardar();beep(880);toast("👑 Bienvenido, Héctor. Pase libre activo");render();}
-  else toast("⚠️ PIN incorrecto");
+  if(ok){intentosPin=0;ownerHash=hash;try{localStorage.setItem("tev_owner_hash",hash);}catch(e){}
+   S.paseLibre=true;guardar();beep(880);toast("👑 Bienvenido, Héctor. Pase libre activo");render();}
+  else if(!falloPin())toast("⚠️ PIN incorrecto");
  }catch(e){toast("📴 Servidor por conectar");}
 }
+let intentosPin=0,bloqueoPinHasta=0;
+function pinBloqueado(){return Date.now()<bloqueoPinHasta;}
+function falloPin(){intentosPin++;if(intentosPin>=5){bloqueoPinHasta=Date.now()+60000;intentosPin=0;
+ toast("🔒 Demasiados intentos. Espera 1 minuto");return true;}return false;}
 async function entrarLocal(){
+ if(pinBloqueado()){toast("🔒 Espera 1 minuto antes de intentar de nuevo");return;}
  const p=$("#d_pin1").value;if(!pinValido(p)){toast("PIN de 6 a 8 dígitos");return;}
- ownerHash=await shaPin(p);S.paseLibre=true;guardar();
+ const hash=await shaPin(p);
+ if(hash!==localStorage.getItem("tev_owner_hash")){if(!falloPin())toast("⚠️ PIN incorrecto");return;}
+ intentosPin=0;ownerHash=hash;S.paseLibre=true;guardar();
  toast("👑 Modo local: pase libre en este celular");render();
 }
-function salirPanel(){ownerHash=null;panelData=null;duenoEstado=null;toast("🔒 Panel cerrado");go("inicio");}
+function salirPanel(){ownerHash=null;panelData=null;duenoEstado=null;duenoConsultadoEn=0;ultimoCodigo=null;
+ S.paseLibre=false;guardar();toast("🔒 Panel cerrado y pase libre apagado");go("inicio");}
+let panelCargando=false;
 async function cargarPanel(){
+ if(panelCargando)return;
  if(duenoEstado==="local"||serverOk===false){panelData=null;return;}
- try{panelData=await rpc("empleado_panel",{p_pin_hash:ownerHash});
-  if(view==="dueno")render();}
+ panelCargando=true;
+ try{panelData=await rpc("empleado_panel",{p_pin_hash:ownerHash});}
  catch(e){panelData=null;}
+ panelCargando=false;
+ if(view==="dueno")render();
 }
 function vPanel(){
  const c=S.config;let h='<div class="card"><h2>👑 Panel de Héctor</h2>'
@@ -1426,11 +1597,11 @@ function vPanel(){
   +'<div class="kpi"><div class="n">'+(t.vencidos||0)+'</div><div class="t">Vencidos</div></div>'
   +'<div class="kpi"><div class="n">'+fmt$(t.creditos_vendidos_mes||0)+'</div><div class="t">Créditos vendidos (mes)</div></div></div>';
  }else h+='<p class="mut">📴 Sin datos del servidor todavía (por conectar). En cuanto conecte, aquí ves ingresos, registrados y descargas.</p>';
- h+='<button class="btn" onclick="cargarPanel();toast(\'Actualizando…\')">🔄 Actualizar datos</button></div>';
+ h+='<button class="btn" onclick="duenoConsultadoEn=0;cargarPanel();toast(\'Actualizando…\')">🔄 Actualizar datos</button></div>';
  if(panelData&&panelData.vencen_semana&&panelData.vencen_semana.length){
-  h+='<div class="card"><h3>⏰ Vencen esta semana</h3>'+panelData.vencen_semana.map(n=>
+  h+='<div class="card"><h3>⏰ Vencen esta semana</h3>'+panelData.vencen_semana.map((n,i)=>
    '<div class="item"><b>'+esc(n.nombre)+'</b> · vence '+fmtFecha(n.activo_hasta||n.prueba_hasta)
-   +(n.whatsapp?'<div><button class="btn smallb" onclick="window.open(waLink(\''+esc(n.whatsapp)+'\',\'Hola '+esc(n.nombre)+' 😊 Tu Empleado Virtual vence pronto. Renueva por \'+fmt$(S.config.precio_mes)+\'/mes y sigue completo.\'),\'_blank\')">💬 Recordar renovación</button></div>':"")
+   +(n.whatsapp?'<div><button class="btn smallb" onclick="recordarRenovacion('+i+')">💬 Recordar renovación</button></div>':"")
    +'</div>').join("")+'</div>';
  }
  if(panelData&&panelData.negocios){
@@ -1443,20 +1614,24 @@ function vPanel(){
    +'<span class="mut small">Registrado: '+fmtFecha(n.creado)+' · Prueba hasta: '+fmtFecha(n.prueba_hasta)+' · Activo hasta: '+fmtFecha(n.activo_hasta)+' · Último uso: '+fmtFecha(n.ultimo_uso)+'</span>'
    +'<div class="row"><div><label>Meses</label><input id="adm_meses_'+i+'" inputmode="numeric" value="1"></div>'
    +'<div><label>Monto $</label><input id="adm_monto_'+i+'" inputmode="decimal" placeholder="99"></div></div>'
-   +'<div><button class="btn smallb" onclick="adminNegocio(\''+esc(n.id)+'\',\'activar\','+i+')">✅ Activar</button>'
-   +'<button class="btn smallb goldb" onclick="adminNegocio(\''+esc(n.id)+'\',\'registrar_pago\','+i+')">💰 Registrar pago</button>'
-   +'<button class="btn smallb" onclick="adminNegocio(\''+esc(n.id)+'\',\'reactivar\','+i+')">▶️ Reactivar</button>'
-   +'<button class="btn smallb danger" onclick="adminNegocio(\''+esc(n.id)+'\',\'pausar\','+i+')">⏸️ Pausar</button></div>'
+   +'<div><button class="btn smallb" onclick="adminNegocioIdx('+i+',\'activar\')">✅ Activar</button>'
+   +'<button class="btn smallb goldb" onclick="adminNegocioIdx('+i+',\'registrar_pago\')">💰 Registrar pago</button>'
+   +'<button class="btn smallb" onclick="adminNegocioIdx('+i+',\'reactivar\')">▶️ Reactivar</button>'
+   +'<button class="btn smallb danger" onclick="adminNegocioIdx('+i+',\'pausar\')">⏸️ Pausar</button></div>'
    +'<div class="row"><div><label>Abonar créditos</label><select id="cr_cant_'+i+'"><option value="50">50 créditos</option><option value="150">150 créditos</option></select></div>'
    +'<div><label>Monto pagado $</label><input id="cr_monto_'+i+'" inputmode="decimal" placeholder="49"></div></div>'
-   +'<button class="btn smallb goldb" onclick="adminCreditos(\''+esc(n.id)+'\','+i+')">⭐ Abonar créditos (pago confirmado)</button></div>').join("")
+   +'<button class="btn smallb goldb" onclick="adminCreditosIdx('+i+')">⭐ Abonar créditos (pago confirmado)</button></div>').join("")
    :'<p class="mut">Aún no hay negocios registrados.</p>';
   h+='</div>';
  }
  h+='<div class="card"><h3>🔑 Códigos de activación</h3>'
  +'<div class="row"><div><label>Meses que da</label><input id="cod_meses" inputmode="numeric" value="1"></div>'
  +'<div><label>Nota</label><input id="cod_nota" placeholder="Para quién"></div></div>'
- +'<button class="btn goldb" onclick="generarCodigo()">🔑 Generar código</button><div id="cod_nuevo"></div>';
+ +'<button class="btn goldb" onclick="generarCodigo()">🔑 Generar código</button><div id="cod_nuevo">'
+ +(ultimoCodigo?'<div class="item" style="text-align:center"><b>Código nuevo ('+ultimoCodigo.meses+' mes'+(ultimoCodigo.meses===1?"":"es")+'):</b><p class="bigprice">'+esc(ultimoCodigo.codigo)+'</p>'
+   +'<button class="btn smallb" onclick="copiarTexto(ultimoCodigo.codigo)">📋 Copiar</button>'
+   +'<button class="btn smallb" onclick="enviarCodigoWA()">💬 Enviar por WhatsApp</button></div>':"")
+ +'</div>';
  if(panelData&&panelData.codigos&&panelData.codigos.length){
   h+='<div class="scrollx"><table><tr><th>Código</th><th>Meses</th><th>Usado</th><th>Negocio</th></tr>'
   +panelData.codigos.map(x=>'<tr><td>'+esc(x.codigo)+'</td><td>'+esc(x.meses)+'</td><td>'+(x.usado?"sí":"no")+'</td><td>'+esc(x.negocio||"—")+'</td></tr>').join("")
@@ -1489,20 +1664,21 @@ async function adminNegocio(id,accion,i){
 async function generarCodigo(){
  const meses=parseInt($("#cod_meses").value)||1,nota=$("#cod_nota").value.trim();
  try{const r=await rpc("empleado_generar_codigo",{p_pin_hash:ownerHash,p_meses:meses,p_nota:nota||null});
-  if(r&&r.ok&&r.codigo){$("#cod_nuevo").innerHTML='<div class="item" style="text-align:center"><b>Código nuevo ('+meses+' mes'+(meses===1?"":"es")+'):</b><p class="bigprice">'+esc(r.codigo)+'</p>'
-   +'<button class="btn smallb" onclick="copiarTexto(\''+esc(r.codigo)+'\')">📋 Copiar</button>'
-   +'<button class="btn smallb" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Tu código de activación de Tu Empleado Virtual: \'+ \''+esc(r.codigo)+'\'),\'_blank\')">💬 Enviar por WhatsApp</button></div>';
-   cargarPanel();}
+  if(r&&r.ok&&r.codigo){ultimoCodigo={codigo:String(r.codigo),meses};toast("🔑 Código generado");render();cargarPanel();}
   else toast("⚠️ No se pudo generar el código");
  }catch(e){toast("📴 Servidor por conectar");}
 }
+function enviarCodigoWA(){if(!ultimoCodigo)return;
+ window.open("https://wa.me/?text="+encodeURIComponent("Tu código de activación de Tu Empleado Virtual: "+ultimoCodigo.codigo),"_blank");}
 async function guardarConfig(){
  const datos={anuncio:$("#cfg_anuncio").value.trim(),
   precio_mes:parseFloat($("#cfg_mes").value)||99,
   precio_anual:parseFloat($("#cfg_anual").value)||990,
   precio_creditos_50:parseFloat($("#cfg_cr50").value)||49,
   precio_creditos_150:parseFloat($("#cfg_cr150").value)||99,
-  enlace_pago:$("#cfg_enlace").value.trim(),transferencia:$("#cfg_transf").value.trim()};
+  enlace_pago:/^https:\/\//i.test($("#cfg_enlace").value.trim())?$("#cfg_enlace").value.trim():"",
+  transferencia:$("#cfg_transf").value.trim()};
+ if($("#cfg_enlace").value.trim()&&!datos.enlace_pago)toast("⚠️ El enlace de pago debe empezar con https:// — no se guardó ese enlace");
  Object.assign(S.config,datos);guardar();
  try{const ok=await rpc("empleado_guardar_config",{p_pin_hash:ownerHash,p_anuncio:datos.anuncio,p_precio_mes:datos.precio_mes,p_precio_anual:datos.precio_anual,p_precio_creditos_50:datos.precio_creditos_50,p_precio_creditos_150:datos.precio_creditos_150,p_enlace_pago:datos.enlace_pago,p_transferencia:datos.transferencia});
   toast(ok?"✅ Precios guardados para todos":"⚠️ Guardado solo en este celular");}
@@ -1512,13 +1688,16 @@ async function cambiarPin(){
  const p=$("#pin_nuevo").value;if(!pinValido(p)){toast("PIN nuevo de 6 a 8 dígitos");return;}
  const nuevo=await shaPin(p);
  try{const ok=await rpc("empleado_cambiar_pin",{p_pin_hash:ownerHash,p_nuevo_hash:nuevo});
-  if(ok){ownerHash=nuevo;toast("🔐 PIN cambiado");}else toast("⚠️ No se pudo cambiar");}
+  if(ok){ownerHash=nuevo;try{localStorage.setItem("tev_owner_hash",nuevo);}catch(e){}toast("🔐 PIN cambiado");}
+  else toast("⚠️ No se pudo cambiar");}
  catch(e){toast("📴 Servidor por conectar");}
 }
 /* ---------- arranque ---------- */
 async function refrescarEstado(){
  try{const cfg=await rpc("empleado_config_publica",{});
-  if(cfg&&typeof cfg==="object"){delete cfg.precio_instalacion;Object.assign(S.config,cfg);}
+  if(cfg&&typeof cfg==="object"){delete cfg.precio_instalacion;
+   Object.keys(cfg).forEach(k=>{if(cfg[k]!=null&&cfg[k]!=="")S.config[k]=cfg[k];});
+   migrar(S);}
  }catch(e){}
  if(S.negocio.id&&S.negocio.registrado&&!S.demo){
   try{const r=await rpc("empleado_estado_negocio",{p_id:S.negocio.id});

@@ -1,4 +1,4 @@
-# Tu Empleado Virtual v1.3
+# Tu Empleado Virtual v1.4
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
@@ -15,8 +15,19 @@ descuentos sin permiso del dueño**.
 - App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
 - Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
-- APK Android: release `v1.3` del repo `tu-empleado-virtual-app`
-  (`tu-empleado-virtual-v1.3.apk`, se instala encima de la v1.2)
+- APK Android: release `v1.4` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.4.apk`, se instala encima de la v1.3)
+
+## v1.4 — revisión exhaustiva (2026-12-29)
+
+Corrección de errores hallados en auditoría completa: fechas en hora
+local de México, QR propio sin internet (`qr.js`, también en el cartel
+de descarga), botones de WhatsApp seguros con nombres con comillas,
+datos corruptos que ya no tumban la app, panel de dueño sin bucles de
+servidor y sin pase libre con PIN inventado sin servidor, repintados
+que ya no borran lo escrito, arte que carga al saltar la intro, botón
+atrás del celular, validaciones de montos/precios/WhatsApp/correo,
+demo que no manda nada real y offline completo (arte + QR + iPhone).
 
 ## v1.3 REALISMO
 

@@ -1,16 +1,25 @@
-# Qué sigue — Tu Empleado Virtual v1.3
+# Qué sigue — Tu Empleado Virtual v1.4
 
 © 2026 Héctor Valencia.
 
-## v1.3 REALISMO (hecha el 2026-12-29)
+## v1.4 revisión exhaustiva (hecha el 2026-12-29)
+
+- [x] Auditoría completa (19 vistas, 116 clics sistemáticos, flujos,
+      datos corruptos, migración, offline) y corrección de cada error:
+      fechas locales, QR propio sin internet, botones seguros, panel
+      sin bucles ni bypass, repintados sin borrar texto, validaciones.
+      QA headless 83/83 + 18/18.
+- [ ] Publicar v1.4 (repo + release APK misma llave) y verificar en
+      vivo; Héctor instala encima en su Galaxy A25 y prueba.
+
+## v1.3 REALISMO (publicada el 2026-12-29)
 
 - [x] Arte fotorrealista original (presentador + 6 giros) en `arte.js`
       diferido tras la intro: portada, demos con foto, bandeja/pago/
       reporte/cotización con cabecera fotográfica, demo guiada con
       escenas, descarga con foto y cartel. Modo fluido en celulares
       modestos.
-- [ ] Publicar v1.3 (repo + release con APK firmado misma llave) y verificar
-      en vivo; Héctor prueba realismo e intro en su Galaxy A25.
+- [x] Publicada y verificada en vivo el 2026-12-29.
 
 ## v1.2 (publicada el 2026-12-29)
 
