@@ -1,8 +1,16 @@
-# Qué sigue — Tu Empleado Virtual v1.0
+# Qué sigue — Tu Empleado Virtual v1.1
 
 © 2026 Héctor Valencia.
 
-## Para lanzar la v1.0
+## v1.1 (hecha el 2026-12-29)
+
+- [x] Demo inmediata + selector de plantillas por giro, bandeja de
+      aprobaciones con filtros, reglas del negocio, métricas en portada,
+      tooltip «● local», Reintentar sin perder borrador, migración v1.0.
+- [ ] Publicar v1.1 (repo + release con APK firmado misma llave) y verificar
+      en vivo; Héctor prueba bandeja/reglas en su Galaxy A25.
+
+## Para lanzar (v1.0, ya en vivo)
 
 - [ ] Aplicar `servidor/schema-empleado.sql` en el proyecto Supabase
       compartido `consentidogs` (SQL Editor > New query > Run) y correr la
