@@ -21,11 +21,22 @@ border-radius:16px;border:2px solid #2a3d66;background:#1b2c4f;color:#f4f7ff;fon
 .big{font-size:30px;font-weight:900;color:#f5c542}ul{text-align:left;padding-left:22px}li{margin:7px 0}
 a{color:#f5c542}footer{color:#a9b8d8;font-size:14px;margin-top:26px}
 :focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+.hero{position:relative;border-radius:24px;overflow:hidden;border:2px solid #2a3d66;box-shadow:0 18px 44px rgba(0,0,0,.55);margin:14px 0;background:#16233f;min-height:240px}
+.hero img{width:100%;height:330px;object-fit:cover;object-position:center 20%;display:block}
+.hero .velo{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(11,18,32,.92))}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:16px;text-align:left}
+.hero .txt h1{margin:0;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.giros{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.giros figure{margin:0;border-radius:14px;overflow:hidden;border:2px solid #2a3d66;position:relative;background:#16233f;min-height:74px}
+.giros img{width:100%;height:84px;object-fit:cover;display:block}
+.giros figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:12px;font-weight:900;text-align:center;background:linear-gradient(180deg,transparent,rgba(11,18,32,.92))}
+canvas#cartel{width:100%;height:auto;border-radius:16px;border:2px solid #2a3d66;display:none;margin:10px 0}
 </style></head>
 <body><main>
-<img src="icon.svg" alt="Tu Empleado Virtual" width="110" height="110" style="border-radius:26px">
-<h1>🤖 Tu Empleado Virtual</h1>
-<p class="mut">El empleado que contesta, agenda y lleva las cuentas de tu negocio.<br>Hecho en Tampico por <b class="gold">Héctor Valencia</b>.</p>
+<div class="hero"><img id="heroFoto" alt="Tu empleado virtual, listo para atender tu negocio">
+<div class="velo"></div><div class="txt"><h1>🤖 Tu Empleado Virtual</h1>
+<p style="margin:4px 0 0">El empleado que contesta, agenda y lleva las cuentas de tu negocio.<br>Hecho en Tampico por <b class="gold">Héctor Valencia</b>.</p></div></div>
+<div class="giros" id="giros"></div>
 
 <div class="card"><h2 style="margin-top:0">💲 Precio económico, sin sorpresas</h2>
 <p>📲 Descarga: <b style="color:#4ade80">GRATIS</b> · 🎁 Prueba completa: <b>7 días</b></p>
@@ -34,7 +45,7 @@ a{color:#f5c542}footer{color:#a9b8d8;font-size:14px;margin-top:26px}
 <p class="mut" style="font-size:14px">⭐ Créditos extra opcionales, solo para extras: 50 por $49 · 150 por $99.</p>
 <p class="mut" style="font-size:14px">Datos de cobro por confirmar con Héctor. Sin cargos ocultos.</p></div>
 
-<a class="btn primary" id="btnApk" href="https://github.com/elthorvalencia-collab/tu-empleado-virtual-app/releases/download/v1.2/tu-empleado-virtual-v1.2.apk">⬇️ Descargar para Android (APK)</a>
+<a class="btn primary" id="btnApk" href="https://github.com/elthorvalencia-collab/tu-empleado-virtual-app/releases/download/v1.3/tu-empleado-virtual-v1.3.apk">⬇️ Descargar para Android (APK)</a>
 <a class="btn goldb" href="app/">🍎 Abrir en iPhone</a>
 <a class="btn" href="index.html">🌐 Abrir sin instalar</a>
 
@@ -56,15 +67,19 @@ a{color:#f5c542}footer{color:#a9b8d8;font-size:14px;margin-top:26px}
 <li>💳 Pago fácil con recordatorio antes de vencer</li>
 <li>💾 Respaldo con un toque y restauración fácil</li>
 <li>🧪 Demos por giro al instante: comercio, citas, soporte y más</li>
+<li>📸 Nuevo v1.3 REALISMO: fotos reales de tu empleado y de cada giro</li>
 </ul>
 <p class="mut" style="font-size:14px">Para todos los giros: citas, comida, tienda, oficios a domicilio, profesionistas y más. Funciona sin internet en tu celular.</p></div>
 
 <div class="card" style="text-align:center"><h2 style="margin-top:0">📲 Comparte esta descarga</h2>
 <div id="qrbox"></div>
 <p class="mut" style="font-size:14px;word-break:break-all">https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html</p>
-<button class="btn" onclick="compartir()">💬 Compartir por WhatsApp</button></div>
+<button class="btn" onclick="compartir()">💬 Compartir por WhatsApp</button>
+<canvas id="cartel" width="900" height="1200"></canvas>
+<button class="btn goldb" onclick="dibujarCartel()">🖼️ Cartel bonito para tu local</button>
+<button class="btn" id="btnCartel" style="display:none" onclick="descargarCartel()">⬇️ Descargar cartel</button></div>
 
-<footer>Tu Empleado Virtual v1.2 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer>Tu Empleado Virtual v1.3 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
 </main>
 <script>
@@ -78,5 +93,41 @@ document.getElementById("btnApk").addEventListener("click",function(){
   headers:{"apikey":"sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1","Authorization":"Bearer sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1","Content-Type":"application/json"},
   body:"{}"}).catch(function(){});}catch(e){}
 });
+</script>
+<script src="arte.js" defer></script>
+<script>
+window.addEventListener("load",function(){setTimeout(function(){
+ if(!window.ARTE)return;
+ document.getElementById("heroFoto").src=ARTE.presentador;
+ var g=[["comercio","🛍️ Comercio"],["citas","📅 Citas"],["comida","🌮 Comida"],["taller","🔧 Oficios"],["oficina","🎓 Profesionista"],["soporte","🎧 Soporte"]];
+ document.getElementById("giros").innerHTML=g.map(function(x){return '<figure><img loading="lazy" src="'+ARTE[x[0]]+'" alt=""><figcaption>'+x[1]+'</figcaption></figure>';}).join("");
+},50);});
+function dibujarCartel(){
+ var cv=document.getElementById("cartel"),ctx=cv.getContext("2d"),W=900,H=1200;
+ ctx.fillStyle="#0b1220";ctx.fillRect(0,0,W,H);
+ function resto(){
+  ctx.textAlign="center";ctx.fillStyle="#f5c542";ctx.font="900 58px system-ui,Arial";
+  ctx.fillText("🤖 TU EMPLEADO",W/2,700);ctx.fillText("VIRTUAL",W/2,770);
+  ctx.fillStyle="#f4f7ff";ctx.font="700 36px system-ui,Arial";
+  ctx.fillText("Contesta · Agenda · Lleva tus cuentas",W/2,840);
+  ctx.fillStyle="#4ade80";ctx.font="900 44px system-ui,Arial";
+  ctx.fillText("Prueba gratis 7 días",W/2,920);
+  ctx.fillStyle="#f5c542";ctx.font="900 40px system-ui,Arial";
+  ctx.fillText("Solo $99/mes · Sin instalación",W/2,990);
+  ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";
+  ctx.fillText("Escanea el QR de la página de descarga",W/2,1070);
+  ctx.fillText("© 2026 Héctor Valencia · Tampico",W/2,1140);
+  cv.style.display="block";document.getElementById("btnCartel").style.display="flex";
+  cv.scrollIntoView({behavior:"smooth"});
+ }
+ if(window.ARTE){var im=new Image();im.onload=function(){
+   var e=Math.max(W/im.width,600/im.height);
+   ctx.save();ctx.beginPath();ctx.rect(0,0,W,600);ctx.clip();
+   ctx.drawImage(im,(W-im.width*e)/2,(600-im.height*e)/2-40,im.width*e,im.height*e);
+   var gr=ctx.createLinearGradient(0,300,0,600);gr.addColorStop(0,"rgba(11,18,32,0)");gr.addColorStop(1,"#0b1220");
+   ctx.fillStyle=gr;ctx.fillRect(0,0,W,600);ctx.restore();resto();};
+  im.onerror=resto;im.src=ARTE.presentador;}else resto();
+}
+function descargarCartel(){var a=document.createElement("a");a.href=document.getElementById("cartel").toDataURL("image/png");a.download="cartel-tu-empleado-virtual.png";a.click();}
 </script>
 </body></html>

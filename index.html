@@ -99,6 +99,33 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;
 .resaltado{outline:4px solid var(--gold)!important;outline-offset:3px;animation:pulso 1s infinite alternate}
 @keyframes pulso{from{box-shadow:0 0 0 0 rgba(245,197,66,.0)}to{box-shadow:0 0 0 10px rgba(245,197,66,.35)}}
 .avisoItem{display:flex;gap:10px;align-items:flex-start}
+/* v1.3 REALISMO: foto, luz y profundidad */
+.hero{position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--line);margin:12px 0;box-shadow:0 18px 44px rgba(0,0,0,.55);background:linear-gradient(160deg,#1b2c4f,#0d1730);min-height:230px}
+.hero img.foto{animation:kenburns 14s ease-in-out infinite alternate,fotoIn .8s ease both;width:100%;height:300px;object-fit:cover;object-position:center 22%;display:block;transform:scale(1.04)}
+@keyframes fotoIn{from{opacity:0}to{opacity:1}}
+@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.1) translateY(-8px)}}
+.hero .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.28) 0%,rgba(11,18,32,.08) 35%,rgba(11,18,32,.9) 90%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:16px;text-align:left}
+.hero .txt h2{margin:0;font-size:28px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero .txt p{margin:4px 0 8px;color:#e6edff;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.hero .brillo{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);background-size:250% 100%;animation:brillo 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes brillo{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.cabFoto{position:relative;border-radius:18px;overflow:hidden;margin:-4px -4px 12px;border:2px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.45);background:#101d38;min-height:120px}
+.cabFoto img{width:100%;height:150px;object-fit:cover;display:block}
+.cabFoto .velo{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(11,18,32,.9))}
+.cabFoto .tit{position:absolute;left:14px;bottom:10px;right:14px;font-size:23px;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.giroGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.giroCard{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--line);cursor:pointer;padding:0;background:#101d38;color:var(--txt);text-align:left;box-shadow:0 12px 28px rgba(0,0,0,.45);transition:transform .15s}
+.giroCard:active{transform:scale(.97);border-color:var(--gold)}
+.giroCard img{width:100%;height:118px;object-fit:cover;display:block}
+.giroCard .velo{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,18,32,.92))}
+.giroCard .nom{position:absolute;left:12px;bottom:10px;right:10px;font-weight:900;font-size:17px;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.tile{box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.09)}
+.tile .em{filter:drop-shadow(0 5px 6px rgba(0,0,0,.55))}
+.card{box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+#guia .guiaFoto{width:100%;height:132px;object-fit:cover;object-position:center 18%;border-radius:14px;border:2px solid var(--gold);display:block;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){.hero img.foto,.hero .brillo{animation:none}}
+body.fluido .hero img.foto,body.fluido .hero .brillo{animation:none}
 @media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:16px}body{font-size:16px}}
 </style>
 </head>
@@ -120,12 +147,12 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;
 </header>
 <div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.2 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.3 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="descarga.html">Descargar</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.2 — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.3 — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
@@ -210,6 +237,22 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 function hablar(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("Tu celular no pudo leer en voz alta");}}
 function waLink(num,txt){const n=String(num||"").replace(/\D/g,"");const full=n.length===10?"52"+n:n;
  return "https://wa.me/"+full+"?text="+encodeURIComponent(txt);}
+/* ---------- v1.3: arte fotorrealista diferido (nunca detrás de la intro) ---------- */
+let arteListo=false;
+const ARTE_GIRO={tienda:"comercio",citas:"citas",comida:"comida",oficios:"taller",profesionista:"oficina",otro:"soporte"};
+function arteSrc(k){return (window.ARTE&&window.ARTE[k])||"";}
+function arteImg(k,cls,alt){const src=arteSrc(k);return src?'<img class="'+cls+'" src="'+src+'" alt="'+esc(alt||"")+'" loading="lazy" decoding="async">':"";}
+function cabFoto(k,titulo){return '<div class="cabFoto">'+arteImg(k,"","")+'<div class="velo"></div><div class="tit">'+titulo+'</div></div>';}
+function cargarArte(){
+ if(arteListo||window.ARTE){arteListo=true;return;}
+ const base=location.pathname.includes("/app/")?"../":"";
+ const sc=document.createElement("script");sc.src=base+"arte.js";sc.async=true;
+ sc.onload=()=>{arteListo=true;const l=document.getElementById("hlogo");if(l&&!S.negocio.logo&&arteSrc("presentador"))l.innerHTML='<img src="'+arteSrc("presentador")+'" alt="">';render();};
+ sc.onerror=()=>{};document.head.appendChild(sc);
+}
+function programarArte(){ /* la intro dura 9.8 s: el arte entra DESPUÉS, jamás decodifica detrás */
+ setTimeout(cargarArte,10400);
+}
 /* ---------- navegación ---------- */
 function go(v,push){if(push!==false&&view!==v)viewStack.push(view);view=v;beep(560);render();window.scrollTo({top:0,behavior:"smooth"});}
 function atras(){const p=viewStack.pop();view=p||"inicio";render();window.scrollTo(0,0);}
@@ -236,13 +279,14 @@ function render(){
 /* ---------- inicio ---------- */
 function vInicio(){
  const p=planActual(),g=giro(),c=S.config;
- let h='<div class="card" style="text-align:center">'
- +(S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="Logo" style="width:92px;height:92px;border-radius:22px;object-fit:cover;border:3px solid var(--gold)">':'<div style="font-size:64px;line-height:1">🤖</div>')
- +'<h2 style="font-size:27px">'+esc(S.negocio.nombre||"Tu Empleado Virtual")+'</h2>'
- +'<p class="mut" style="margin:2px 0">Tu empleado que contesta, agenda y lleva tus cuentas</p>'
+ let h='<div class="hero">'+arteImg("presentador","foto","Tu empleado virtual")
+ +'<div class="velo"></div><div class="brillo"></div><div class="txt">'
+ +(S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="Logo" style="width:56px;height:56px;border-radius:16px;object-fit:cover;border:3px solid var(--gold)">':"")
+ +'<h2>'+esc(S.negocio.nombre||"Tu Empleado Virtual")+'</h2>'
+ +'<p>Tu empleado que contesta, agenda y lleva tus cuentas</p>'
  +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":p.tipo==="basico"?"bad":"")+'">'+esc(p.texto)+'</span></p>'
  +(S.negocio.registrado||S.demo?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio (gratis)</button><button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo</button>')
- +'</div>';
+ +'</div></div>';
  if(c.anuncio)h+='<div class="banner greenb">📣 '+esc(c.anuncio)+'</div>';
  h+=bannerVencimiento()+avisosHTML()+metricasHTML()+bannerServidor();
  if(p.tipo==="basico")h+='<div class="banner">⏰ Tu prueba terminó. Estás en modo básico: tus datos están a salvo. Activa tu negocio para seguir completo.<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Ver cómo activar</button></div>';
@@ -615,7 +659,7 @@ function canjearCupon(id){const c=S.clientes.find(x=>x.id===id);if(!c)return;
 let partidas=[{concepto:"",monto:""}];
 function vCotizacion(){
  if(esBasico())return gateBasico("Cotización");
- return '<div class="card"><h2>🧾 Cotización bonita</h2>'
+ return '<div class="card">'+cabFoto(ARTE_GIRO[S.negocio.giro]||"comercio","🧾 Cotización bonita")
  +'<label>Cliente</label><input id="q_cliente" placeholder="Nombre del cliente">'
  +'<label>Concepto general</label><input id="q_concepto" placeholder="Ej. Servicio completo">'
  +(S.servicios.length?'<label>➕ Agregar desde tu catálogo</label><div class="row"><div style="flex:2"><select id="q_servicio">'+S.servicios.map((s,i)=>'<option value="'+i+'">'+esc(s.nombre)+(s.precio?" · "+fmt$(s.precio):" · por confirmar")+(s.foto?" 📸":"")+'</option>').join("")+'</select></div><button class="btn smallb goldb" onclick="agregarDesdeCatalogo()">Agregar</button></div>':"")
@@ -641,6 +685,16 @@ function pintarPartidas(){const el=$("#q_partidas");if(!el)return;
 function leerPartidas(){partidas=partidas.map((p,i)=>({concepto:(($("#qp_c_"+i)||{}).value||"").trim(),monto:(($("#qp_m_"+i)||{}).value||"").trim()}));}
 function agregarPartida(){leerPartidas();partidas.push({concepto:"",monto:""});pintarPartidas();}
 function quitarPartida(i){leerPartidas();partidas.splice(i,1);if(!partidas.length)partidas=[{concepto:"",monto:""}];pintarPartidas();}
+function fotoCanvas(ctx,W,alto,clave,cb){
+ const src=arteSrc(clave);if(!src){cb(false);return;}
+ const im=new Image();im.onload=()=>{try{
+  const esc2=Math.max(W/im.width,alto/im.height),dw=im.width*esc2,dh=im.height*esc2;
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,alto);ctx.clip();
+  ctx.drawImage(im,(W-dw)/2,(alto-dh)/2,dw,dh);
+  const gr=ctx.createLinearGradient(0,0,0,alto);gr.addColorStop(0,"rgba(11,18,32,.25)");gr.addColorStop(1,"rgba(11,18,32,.94)");
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,alto);ctx.restore();cb(true);
+ }catch(e){cb(false);}};im.onerror=()=>cb(false);im.src=src;
+}
 function fondoCanvas(ctx,W,H,titulo){
  const gr=ctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#0b1220");gr.addColorStop(1,"#16233f");
  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
@@ -662,6 +716,12 @@ function dibujarCotizacion(){
  leerPartidas();
  const cv=$("#q_canvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  fondoCanvas(ctx,W,H,premiumCot?"⭐ COTIZACIÓN PREMIUM":"🧾 COTIZACIÓN");
+ fotoCanvas(ctx,W,255,ARTE_GIRO[S.negocio.giro]||"comercio",ok=>{if(!ok)return;
+  ctx.textAlign="center";ctx.fillStyle="#f5c542";ctx.font="900 54px system-ui,Arial";
+  ctx.fillText(premiumCot?"⭐ COTIZACIÓN PREMIUM":"🧾 COTIZACIÓN",W/2,110);
+  ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";ctx.fillText(S.negocio.nombre||"Mi negocio",W/2,175);
+  ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";
+  ctx.fillText([S.negocio.ciudad,S.negocio.whatsapp?"WhatsApp "+S.negocio.whatsapp:"",S.negocio.horario].filter(Boolean).join(" · "),W/2,222);});
  if(premiumCot){ctx.strokeStyle="#f5c542";ctx.lineWidth=10;ctx.strokeRect(24,24,W-48,H-48);}
  ctx.textAlign="left";ctx.fillStyle="#f4f7ff";ctx.font="700 36px system-ui,Arial";
  ctx.fillText("Cliente: "+($("#q_cliente").value.trim()||"—"),70,300);
@@ -909,7 +969,7 @@ async function adminCreditos(id,i){
 }
 
 
-/* ---------- v1.2: demo guiada, pago, avisos, reporte, respaldo ---------- */
+/* ---------- v1.3: demo guiada, pago, avisos, reporte, respaldo ---------- */
 function fechaMas(dias){return new Date(Date.now()+dias*86400000).toISOString().slice(0,10);}
 function diasDesde(f){if(!f)return 9999;return Math.floor((Date.now()-new Date(f))/86400000);}
 function bannerVencimiento(){
@@ -955,6 +1015,7 @@ async function activarAvisosCelular(){
  }catch(e){toast("No se pudieron activar; dentro de la app siguen funcionando");}}
 /* --- demo guiada 60 segundos --- */
 let guiaPaso=-1,guiaTimer=null;
+const GUIA_FOTOS=["presentador","soporte","comercio","oficina","presentador"];
 const GUIA=[
  {view:"inicio",buscar:"Bandeja",titulo:"🎬 Bienvenido a tu empleado",texto:"En 60 segundos ves lo esencial: aprobar propuestas, cobrar y escuchar tu corte. Toca Siguiente o espera, avanza solo."},
  {view:"bandeja",buscar:"Bandeja de aprobaciones",titulo:"📥 Tú apruebas, él trabaja",texto:"Tu empleado propone cotizar, agendar, responder o cobrar. Tú tocas Aprobar, Editar o Rechazar. Nada se envía solo."},
@@ -970,7 +1031,7 @@ function pintarGuia(){
  const paso=GUIA[guiaPaso];
  if(view!==paso.view){view=paso.view;render();}
  if(!g){g=document.createElement("div");g.id="guia";g.setAttribute("role","dialog");g.setAttribute("aria-label","Demo guiada");document.body.appendChild(g);}
- g.innerHTML='<h3>'+esc(paso.titulo)+'</h3><p style="margin:4px 0">'+esc(paso.texto)+'</p>'
+ g.innerHTML=arteImg(GUIA_FOTOS[guiaPaso]||"presentador","guiaFoto","")+'<h3>'+esc(paso.titulo)+'</h3><p style="margin:4px 0">'+esc(paso.texto)+'</p>'
  +'<p class="small mut">Paso '+(guiaPaso+1)+' de '+GUIA.length+' · demo guiada de 60 segundos</p>'
  +'<div class="row"><button class="btn smallb" onclick="terminarGuia()">✖️ Saltar</button>'
  +'<button class="btn smallb" onclick="toggleGuiaVoz()">'+(S.guiaVoz?"🔊 Voz: sí":"🔇 Voz: no")+'</button>'
@@ -987,7 +1048,7 @@ function toggleGuiaVoz(){S.guiaVoz=!S.guiaVoz;guardar();if(!S.guiaVoz)try{speech
 function vPago(){
  const c=S.config,p=planActual();
  const vence=p.tipo==="activo"?S.negocio.activoHasta:p.tipo==="prueba"?S.negocio.pruebaHasta:"";
- let h='<div class="card"><h2>💳 Pagar / activar tu negocio</h2>'
+ let h='<div class="card">'+cabFoto("presentador","💳 Pagar / activar tu negocio")
  +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":p.tipo==="basico"?"bad":"")+'">'+esc(p.texto)+'</span></p>'
  +(vence?'<p class="mut">Vence el <b>'+fmtFecha(vence)+'</b> ('+diasRestantes(vence)+' días).</p>':"")
  +bannerVencimiento()+preciosHTML()
@@ -1025,7 +1086,7 @@ function datosSemana(){
   fiados:S.fiados.filter(f=>!f.pagado).length};}
 function vReporte(){
  const d=datosSemana();
- return '<div class="card"><h2>📊 Reporte semanal</h2>'
+ return '<div class="card">'+cabFoto(ARTE_GIRO[S.negocio.giro]||"comercio","📊 Reporte semanal")
  +'<p class="mut">Del '+fmtFecha(d.desde)+' al '+fmtFecha(hoy())+(d.ejemplo?' · <b>🧪 números de ejemplo de la demo</b>':" · calculado con tus datos reales")+'</p>'
  +'<div class="kpis"><div class="kpi"><div class="n">'+d.resueltas+'</div><div class="t">✅ Tareas resueltas</div></div>'
  +'<div class="kpi"><div class="n">'+Math.floor(d.minutos/60)+'h '+(d.minutos%60)+'m</div><div class="t">⏰ Horas ahorradas</div></div>'
@@ -1040,6 +1101,11 @@ function postReporte(){dibujarReporte();}
 function dibujarReporte(){
  const cv=$("#rep_canvas");if(!cv)return;const ctx=cv.getContext("2d"),W=cv.width,H=cv.height,d=datosSemana();
  fondoCanvas(ctx,W,H,"📊 MI SEMANA");
+ fotoCanvas(ctx,W,255,ARTE_GIRO[S.negocio.giro]||"comercio",ok=>{if(!ok)return;
+  ctx.textAlign="center";ctx.fillStyle="#f5c542";ctx.font="900 54px system-ui,Arial";ctx.fillText("📊 MI SEMANA",W/2,110);
+  ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";ctx.fillText(S.negocio.nombre||"Mi negocio",W/2,175);
+  ctx.fillStyle="#a9b8d8";ctx.font="400 32px system-ui,Arial";
+  ctx.fillText(fmtFecha(d.desde)+" — "+fmtFecha(hoy())+(d.ejemplo?" · EJEMPLO":""),W/2,285);});
  ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 32px system-ui,Arial";
  ctx.fillText(fmtFecha(d.desde)+" — "+fmtFecha(hoy())+(d.ejemplo?" · EJEMPLO":""),W/2,285);
  const filas=[["✅ Tareas resueltas",String(d.resueltas)],
@@ -1076,7 +1142,7 @@ function vRespaldo(){
  +'<p class="small mut">Tu respaldo es privado: guárdalo donde solo tú lo veas. Restaurar reemplaza los datos de este celular con los del respaldo.</p>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>'+bannerServidor();}
 
-/* ---------- v1.2: plantillas, métricas, bandeja y reglas ---------- */
+/* ---------- v1.3: plantillas, métricas, bandeja y reglas ---------- */
 function guardarBorrador(t){S.borrador={texto:t,actualizado:new Date().toISOString()};guardar();}
 function pendientes(){return S.propuestas.filter(x=>x.estado==="pendiente").length;}
 function metricasHTML(){
@@ -1139,7 +1205,7 @@ function vBandeja(){
  const lista=S.propuestas.filter(x=>filtroBandeja==="resuelto"?(x.estado==="resuelto"||x.estado==="rechazado"):x.estado===filtroBandeja)
   .sort((a,b)=>String(b.creada).localeCompare(String(a.creada)));
  const chip=(f,t)=>'<button class="chip '+(filtroBandeja===f?"on":"")+'" onclick="filtroBandeja=\''+f+'\';render()">'+t+'</button>';
- let h='<div class="card"><h2>📥 Bandeja de aprobaciones</h2>'
+ let h='<div class="card">'+cabFoto("soporte","📥 Bandeja de aprobaciones")
  +'<p class="mut">Tu empleado propone y <b>tú decides</b>: aprueba, edita o rechaza en un toque. Nada se envía solo: al aprobar, la respuesta queda lista para WhatsApp con un toque.</p>'
  +'<div class="chips">'+chip("pendiente","⏳ Pendiente ("+S.propuestas.filter(x=>x.estado==="pendiente").length+")")
  +chip("resuelto","✅ Resuelto")+chip("escalado","🚨 Escalado ("+S.propuestas.filter(x=>x.estado==="escalado").length+")")+'</div>'
@@ -1253,14 +1319,15 @@ function guardarReglas(){
 
 /* ---------- demos separadas ---------- */
 function vDemos(){
- let h='<div class="card"><h2>🧪 Demostraciones por giro</h2><p class="mut">Elige una plantilla y entra al instante, con ejemplos realistas etiquetados como demo. Entrar a una demo no toca tu negocio: al salir, todo vuelve como estaba.</p><div class="chips">'
- +Object.keys(PLANTILLAS).map(k=>'<button class="chip" onclick="entrarDemo(\''+k+'\')">'+PLANTILLAS[k].em+' '+esc(PLANTILLAS[k].nombre)+'</button>').join("")
+ const FOTO_PL={comercio:"comercio",servicios:"citas",soporte:"soporte",personalizado:"oficina",comida_demo:"comida",oficios_demo:"taller",profesionista_demo:"oficina"};
+ let h='<div class="card"><h2>🧪 Demostraciones por giro</h2><p class="mut">Elige una plantilla y entra al instante, con ejemplos realistas etiquetados como demo. Entrar a una demo no toca tu negocio: al salir, todo vuelve como estaba.</p><div class="giroGrid">'
+ +Object.keys(PLANTILLAS).map(k=>'<button class="giroCard" onclick="entrarDemo(\''+k+'\')">'+arteImg(FOTO_PL[k]||"comercio","","")+'<span class="velo"></span><span class="nom">'+PLANTILLAS[k].em+' '+esc(PLANTILLAS[k].nombre)+'</span></button>').join("")
  +'</div><p class="small mut">Y los dos negocios reales de ejemplo, <b>siempre por separado</b>:</p></div>';
  return h
- +'<div class="card" style="border-color:#f472b6"><h2>🐶 ConsentiDogs Tampico</h2><p><span class="pill">DEMOSTRACIÓN</span></p>'
+ +'<div class="card" style="border-color:#f472b6">'+cabFoto("citas","🐶 ConsentiDogs Tampico")+'<p><span class="pill">DEMOSTRACIÓN</span></p>'
  +'<p>Estética canina · Tampico<br>🕐 Lun a sáb 10:00–17:00<br>💲 Precios: por confirmar</p>'
  +'<button class="btn primary" onclick="entrarDemo(\'consentidogs\')">▶️ Probar demo ConsentiDogs</button></div>'
- +'<div class="card" style="border-color:#fb923c"><h2>🍗 Pollos EL CORDERO</h2><p><span class="pill">DEMOSTRACIÓN</span></p>'
+ +'<div class="card" style="border-color:#fb923c">'+cabFoto("comida","🍗 Pollos EL CORDERO")+'<p><span class="pill">DEMOSTRACIÓN</span></p>'
  +'<p>Pollos rostizados, pedidos para recoger<br>🕐 Mié a dom 11:00–17:00<br>💲 Entero $180 · Medio $100</p>'
  +'<button class="btn primary" onclick="entrarDemo(\'pollos\')">▶️ Probar demo Pollos EL CORDERO</button></div>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button>';
@@ -1465,6 +1532,7 @@ async function refrescarEstado(){
  guardar();render();
 }
 function mostrarApp(){
+ try{if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2)document.body.classList.add("fluido");}catch(e){}
  $("#loading").style.display="none";
  $("#topbar").style.display="flex";$("#app").style.display="block";$("#foot").style.display="block";
  render();
@@ -1487,7 +1555,7 @@ function init(){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
  }
 }
-init();
+init();programarArte();
 </script>
 <script src="hv-intro.js" data-auto="on" data-sound="on" data-orientation="auto"></script>
 </body>
