@@ -85,25 +85,40 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;
 .kpi .t{font-size:14px;color:var(--mut);font-weight:700}
 .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:600}
 .check input{width:26px;height:26px;min-height:26px;flex:0 0 auto;margin-top:2px}
+.chip.on{border-color:var(--gold);color:var(--gold);background:#2a2105}
+.prop{border-left:8px solid var(--gold)} .prop.esc{border-left-color:var(--red)} .prop.ok{border-left-color:var(--green)}
+#conn{cursor:pointer;font-family:inherit}
+#connTip{max-width:640px;margin:0 auto;padding:0 14px}
+#connTip .inner{background:#2a2105;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
+.skel{width:min(420px,90vw)} .skel i{display:block;height:22px;border-radius:10px;margin:12px 0;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
 @media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:16px}body{font-size:16px}}
 </style>
 </head>
 <body>
-<div id="loading" role="status"><div class="spin"></div><div style="font-size:22px;font-weight:900">Tu Empleado Virtual</div><div class="mut">Cargando tu negocio…</div></div>
+<div id="loading" role="status"><div style="font-size:52px">🤖</div><div style="font-size:24px;font-weight:900">Tu Empleado Virtual</div>
+<div class="mut">Abriendo tu negocio… o prueba una demo al instante:</div>
+<div class="chips" style="justify-content:center">
+<button class="chip" onclick="demoRapida('comercio')">🛍️ Comercio</button>
+<button class="chip" onclick="demoRapida('servicios')">📅 Servicios / Citas</button>
+<button class="chip" onclick="demoRapida('soporte')">🎧 Atención / Soporte</button>
+<button class="chip" onclick="demoRapida('personalizado')">✏️ Personalizado</button></div>
+<div class="skel" aria-hidden="true"><i></i><i style="width:75%"></i><i style="width:55%"></i></div></div>
 <header id="topbar" style="display:none">
   <div class="logo" id="hlogo">🤖</div>
   <div style="min-width:0"><h1 id="htitle">Tu Empleado Virtual</h1><div class="sub" id="hsub">© 2026 Héctor Valencia</div></div>
-  <div class="hbtn"><span id="conn">● local</span>
+  <div class="hbtn"><button id="conn" type="button" onclick="toggleConnTip()" title="Toca para saber qué significa" aria-label="Estado de guardado. Toca para explicación">● local</button>
   <button class="iconbtn" id="btnBack" aria-label="Volver" title="Volver">←</button>
   <button class="iconbtn" id="btnHome" aria-label="Inicio" title="Inicio">🏠</button></div>
 </header>
+<div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.0 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.1 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="../descarga.html">Descargar</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.0 — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.1 — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
@@ -127,10 +142,20 @@ function estadoInicial(){return{
  negocio:{id:"",nombre:"",giro:"citas",whatsapp:"",correo:"",ciudad:"Tampico",ubicacion:"",horario:"",logo:"",tono:"amable",reglas:"No dar descuentos sin permiso del dueño. Lo delicado se pasa al dueño.",referidoPor:"",codigoReferido:"",pruebaHasta:"",activoHasta:"",estado:"sin_registro",plan:"",registrado:false},
  servicios:[],agenda:[],cuentas:[],fiados:[],clientes:[],cupon:{umbral:10,premio:"Un servicio gratis (lo defines tú)"},
  mensajes:[],msgDia:{fecha:"",n:0},paseLibre:false,sonido:true,demo:"",colaSync:false,
+ propuestas:[],borrador:{texto:"",actualizado:""},
+ reglas:{horarioAtencion:"",politicaCambios:"Cambios y cancelaciones: avisar con tiempo; el dueño confirma cada caso.",topeDescuento:0,montoMaxSinPreguntar:500,escalarReclamos:true,notaEscalamiento:"Reclamos delicados, montos grandes y precios no confirmados pasan al dueño."},
+ metricas:{ejemplo:false,resueltas:0,minutos:0,respuesta:0},
  config:{anuncio:"",precio_mes:99,precio_anual:990,precio_creditos_50:49,precio_creditos_150:99,enlace_pago:"",transferencia:"",prueba_dias:7,whatsapp_hector:""},creditos:{saldo:null,movimientos:[]}
 }}
 let S=estadoInicial();
-function cargar(){try{const raw=localStorage.getItem("tev_v1");if(raw){const d=JSON.parse(raw);S=Object.assign(estadoInicial(),d);S.negocio=Object.assign(estadoInicial().negocio,d.negocio||{});S.config=Object.assign(estadoInicial().config,d.config||{});}}catch(e){}}
+function migrar(d){const base=estadoInicial();S=Object.assign(base,d||{});
+ S.negocio=Object.assign(base.negocio,(d&&d.negocio)||{});S.config=Object.assign(base.config,(d&&d.config)||{});
+ S.reglas=Object.assign(base.reglas,(d&&d.reglas)||{});S.metricas=Object.assign(base.metricas,(d&&d.metricas)||{});
+ S.borrador=Object.assign(base.borrador,(d&&d.borrador)||{});
+ ["servicios","agenda","cuentas","fiados","clientes","mensajes","propuestas"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});
+ return S;}
+function cargar(){try{const raw=localStorage.getItem("tev_v1");if(raw)migrar(JSON.parse(raw));}catch(e){}}
+function toggleConnTip(){const t=$("#connTip");if(t)t.style.display=t.style.display==="none"?"block":"none";}
 function guardar(){try{localStorage.setItem("tev_v1",JSON.stringify(S))}catch(e){toast("⚠️ No se pudo guardar en este celular (memoria llena)");}}
 function giro(){return GIROS[S.negocio.giro]||GIROS.otro}
 function diasRestantes(f){if(!f)return 0;return Math.ceil((new Date(f)-new Date())/86400000)}
@@ -180,7 +205,8 @@ function waLink(num,txt){const n=String(num||"").replace(/\D/g,"");const full=n.
 /* ---------- navegación ---------- */
 function go(v,push){if(push!==false&&view!==v)viewStack.push(view);view=v;beep(560);render();window.scrollTo({top:0,behavior:"smooth"});}
 function atras(){const p=viewStack.pop();view=p||"inicio";render();window.scrollTo(0,0);}
-function bannerServidor(){return serverOk===false?'<div class="banner">📴 Servidor por conectar: tus datos se guardan en este celular y se sincronizan cuando se conecte.</div>':"";}
+function bannerServidor(){return serverOk===false?'<div class="banner">📴 <b>Sin conexión con el servidor por ahora.</b> No se perdió nada: tus datos y tu borrador están guardados en este celular.<br><button class="btn smallb goldb" onclick="reintentarConexion()">🔄 Reintentar conexión</button></div>':"";}
+async function reintentarConexion(){toast("🔄 Reintentando…");await refrescarEstado();toast(serverOk?"✅ ¡Conectado!":"📴 Sigue sin conexión; todo sigue guardado aquí");render();}
 function bannerDemo(){return S.demo?'<div class="banner demob">🧪 <b>DEMOSTRACIÓN</b> — '+esc(S.negocio.nombre)+'. Esto NO es tu negocio real. <button class="btn smallb" onclick="salirDemo()">Salir de la demo</button></div>':"";}
 function gateBasico(titulo){return '<div class="card"><h2>🔒 '+esc(titulo)+'</h2><p>Tu prueba de '+(S.config.prueba_dias||7)+' días terminó y estás en <b>modo básico</b>: puedes ver tus datos, pero esta parte se activa con tu plan.</p><p>Tus datos <b>no se borran</b>.</p>'+preciosHTML()+'<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Activar mi negocio</button><button class="btn" onclick="go(\'inicio\')">🏠 Volver al inicio</button></div>';}
 function preciosHTML(){const c=S.config;return '<div class="card" style="margin:10px 0"><h3>💲 Precio justo y económico</h3>'
@@ -194,7 +220,7 @@ function render(){
  $("#hsub").textContent=(S.negocio.nombre?"Tu Empleado Virtual · ":"")+"© 2026 Héctor Valencia";
  $("#hlogo").innerHTML=S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="">':"🤖";
  pintarConn();
- const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios};
+ const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas};
  app.innerHTML=bannerDemo()+(V[view]||vInicio)();
  const post={qr:postQR,cotizacion:postCotizacion,dueno:postDueno,referidos:postReferidos,negocio:postNegocio};
  if(post[view])post[view]();
@@ -210,15 +236,16 @@ function vInicio(){
  +(S.negocio.registrado||S.demo?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio (gratis)</button><button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo</button>')
  +'</div>';
  if(c.anuncio)h+='<div class="banner greenb">📣 '+esc(c.anuncio)+'</div>';
- h+=bannerServidor();
+ h+=metricasHTML()+bannerServidor();
  if(p.tipo==="basico")h+='<div class="banner">⏰ Tu prueba terminó. Estás en modo básico: tus datos están a salvo. Activa tu negocio para seguir completo.<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Ver cómo activar</button></div>';
  h+='<nav class="menu" aria-label="Menú principal">'
- +tile("💬","Mensajes","mensajes")+tile("📅",g.agenda.replace(/^\S+\s/,""),"agenda")
+ +tile("📥","Bandeja de aprobaciones"+(pendientes()?" ("+pendientes()+")":""),"bandeja")+tile("💬","Mensajes","mensajes")
+ +tile("📅",g.agenda.replace(/^\S+\s/,""),"agenda")+tile("⚖️","Reglas de mi negocio","reglas")
  +tile("💰","Cuentas","cuentas")+tile("👥","Clientes","clientes")
  +tile("🧾","Cotización","cotizacion")+tile("🎓","Entrena a tu empleado","entrena")
  +tile("📲","Mi QR","qr")+tile("🎁","Referidos","referidos")
  +tile("🧺","Servicios y precios","servicios")+tile("⚙️","Mi negocio","negocio")
- +'<button class="tile wide" onclick="go(\'demos\')"><span class="em">🧪</span> Ver demostraciones</button>'
+ +'<button class="tile wide" onclick="go(\'demos\')"><span class="em">🧪</span> Demos por giro: comercio, citas, soporte…</button>'
  +'<button class="tile wide owner" onclick="go(\'dueno\')"><span class="em">👑</span> Soy el dueño (Héctor)</button>'
  +'</nav>';
  h+='<div class="card"><h3>🎁 Prueba completa '+(c.prueba_dias||7)+' días</h3><p>Descarga gratis, sin cobro de instalación. Solo '+fmt$(c.precio_mes)+'/mes o '+fmt$(c.precio_anual)+' al año. Créditos extra opcionales desde '+fmt$(c.precio_creditos_50||49)+'.</p>'
@@ -393,7 +420,8 @@ function vMensajes(){
  if(!S.mensajes.length)h+='<div class="msg bot">'+esc(saludo())+'</div>';
  S.mensajes.forEach(m=>{h+='<div class="msg '+(m.de==="yo"?"me":"bot")+'">'+esc(m.texto)+'</div>';});
  h+='</div><div class="chips">'+giro().faq.map(f=>'<button class="chip" onclick="preguntar(this.textContent)">'+esc(f)+'</button>').join("")+'</div>'
- +'<label>Escribe como si fueras el cliente</label><textarea id="m_txt" placeholder="Ej. ¿Cuánto cuesta?"></textarea>'
+ +'<label>Escribe como si fueras el cliente</label><textarea id="m_txt" placeholder="Ej. ¿Cuánto cuesta?" oninput="guardarBorrador(this.value)">'+esc(S.borrador.texto||"")+'</textarea>'
+ +(S.borrador.texto?'<p class="small mut">✏️ Borrador guardado en este celular, no se pierde aunque se cierre la app.</p>':"")
  +'<button class="btn primary" onclick="preguntar()">📩 Preguntarle a mi empleado</button>'
  +'<button class="btn" onclick="S.mensajes=[];guardar();render()">🧹 Limpiar conversación</button></div>'
  +'<div class="card"><h3>📲 Respuesta lista para WhatsApp</h3>'
@@ -412,7 +440,7 @@ function vMensajes(){
 function preguntar(txt){
  const q=(txt||($("#m_txt")||{}).value||"").trim();if(!q){toast("Escribe una pregunta");return;}
  if(esBasico()&&S.msgDia.n>=5){toast("🔒 Límite del modo básico por hoy. Activa tu negocio para mensajes sin límite");return;}
- S.msgDia.n++;S.mensajes.push({de:"yo",texto:q});
+ S.msgDia.n++;S.borrador={texto:"",actualizado:""};S.mensajes.push({de:"yo",texto:q});
  lastAnswer=responderEmpleado(q);S.mensajes.push({de:"bot",texto:lastAnswer});
  if(S.mensajes.length>60)S.mensajes=S.mensajes.slice(-60);
  guardar();beep(760);render();
@@ -833,9 +861,188 @@ async function adminCreditos(id,i){
   else toast("⚠️ No se pudo abonar");
  }catch(e){toast("📴 Servidor por conectar");}
 }
+
+/* ---------- v1.1: plantillas, métricas, bandeja y reglas ---------- */
+function guardarBorrador(t){S.borrador={texto:t,actualizado:new Date().toISOString()};guardar();}
+function pendientes(){return S.propuestas.filter(x=>x.estado==="pendiente").length;}
+function metricasHTML(){
+ const m=S.metricas||{};let res,min,resp,nota;
+ if(m.ejemplo||S.demo){res=m.resueltas||23;min=m.minutos||184;resp=(m.respuesta||2)+" min";nota="🧪 Números de ejemplo de la demostración";}
+ else{const ok=S.propuestas.filter(x=>x.estado==="resuelto");
+  res=ok.length;min=res*6;
+  const ts=ok.filter(x=>x.resueltaEn&&x.creada).map(x=>(new Date(x.resueltaEn)-new Date(x.creada))/60000).filter(x=>x>=0);
+  resp=ts.length?Math.max(1,Math.round(ts.reduce((a,b)=>a+b,0)/ts.length))+" min":"—";
+  nota="Calculado con lo que tu empleado ya resolvió en este celular";}
+ return '<div class="card"><h3 style="margin-top:0">📈 Lo que tu empleado te ahorra</h3><div class="kpis">'
+ +'<div class="kpi"><div class="n">'+Math.floor(min/60)+'h '+(min%60)+'m</div><div class="t">⏰ Tiempo ahorrado</div></div>'
+ +'<div class="kpi"><div class="n">'+res+'</div><div class="t">✅ Tareas resueltas</div></div>'
+ +'<div class="kpi"><div class="n">'+resp+'</div><div class="t">⚡ Respuesta promedio</div></div>'
+ +'<div class="kpi"><div class="n">'+pendientes()+'</div><div class="t">📥 Esperan tu aprobación</div></div></div>'
+ +'<p class="small mut" style="margin:8px 0 0">'+nota+'. <button class="chip" onclick="go(\'bandeja\')">📥 Abrir bandeja</button></p></div>';
+}
+const PLANTILLAS={
+ comercio:{em:"🛍️",nombre:"Comercio / Retail",negocio:"Tienda La Esquina (demo)",giro:"tienda",horario:"Lun a sáb 8:00–20:00",ubicacion:"Centro (dirección de ejemplo)",
+  servicios:[["Refresco 600 ml","25","precio de ejemplo"],["Playera básica","180","precio de ejemplo"],["Apartado a 15 días","","por confirmar con el dueño"]]},
+ servicios:{em:"📅",nombre:"Servicios / Citas",negocio:"Estética Bella (demo)",giro:"citas",horario:"Lun a sáb 10:00–19:00",ubicacion:"Col. Centro (ejemplo)",
+  servicios:[["Corte","150","precio de ejemplo"],["Tinte completo","450","precio de ejemplo"],["Peinado para evento","","por confirmar con el dueño"]]},
+ soporte:{em:"🎧",nombre:"Atención / Soporte",negocio:"Soporte Técnico del Puerto (demo)",giro:"otro",horario:"Lun a vie 9:00–18:00",ubicacion:"Atención a domicilio (ejemplo)",
+  servicios:[["Revisión y diagnóstico","200","precio de ejemplo"],["Mantenimiento básico","350","precio de ejemplo"],["Reparación mayor","","se cotiza tras revisión"]]},
+ personalizado:{em:"✏️",nombre:"Negocio personalizado",negocio:"Mi Negocio (demo personalizada)",giro:"otro",horario:"Horario por confirmar",ubicacion:"Ubicación por confirmar",
+  servicios:[["Servicio principal","","por confirmar"],["Servicio extra","","por confirmar"]]},
+ comida_demo:{em:"🌮",nombre:"Comida / pedidos",negocio:"Cocina Doña Mary (demo)",giro:"comida",horario:"Lun a dom 9:00–17:00",ubicacion:"Para recoger (ejemplo)",
+  servicios:[["Comida corrida","95","precio de ejemplo"],["Orden para llevar","120","precio de ejemplo"]]},
+ oficios_demo:{em:"🔧",nombre:"Oficios a domicilio",negocio:"Plomería El Puerto (demo)",giro:"oficios",horario:"Lun a sáb 8:00–18:00",ubicacion:"Servicio a domicilio (ejemplo)",
+  servicios:[["Visita y cotización","150","precio de ejemplo"],["Reparación de fuga","","se cotiza en la visita"]]},
+ profesionista_demo:{em:"🎓",nombre:"Profesionista",negocio:"Clases de Inglés Ana (demo)",giro:"profesionista",horario:"Lun a vie 16:00–20:00",ubicacion:"En línea y presencial (ejemplo)",
+  servicios:[["Clase individual 1 hora","200","precio de ejemplo"],["Paquete mensual","700","precio de ejemplo"]]}
+};
+function demoRapida(clave){entrarDemo(clave);}
+function sembrarPropuestasDemo(){
+ const ahora=Date.now(),h=3600000;
+ const mk=(tipo,cliente,canal,contexto,texto,estado,monto,extra)=>Object.assign({id:uid(),tipo,cliente,wa:"",canal,contexto,texto,estado,monto:monto||"",descuento:0,creada:new Date(ahora-Math.random()*5*h).toISOString(),resueltaEn:estado==="resuelto"?new Date(ahora-h).toISOString():"",motivo:"",demo:true},extra||{});
+ S.propuestas=[
+  mk("responder","María G.","WhatsApp","Pregunta el horario de hoy","¡Hola María! 😊 Hoy atendemos en nuestro horario de siempre. ¿Quieres que te aparte tu lugar?","pendiente"),
+  mk("cotizar","Jorge L.","WhatsApp","Pide cotización del servicio principal","Hola Jorge, con gusto te cotizo. El precio de ejemplo es el de la lista; el dueño te confirma el total antes de cerrar. ¿Te lo aparto?","pendiente",180),
+  mk("agendar","Lucía R.","WhatsApp","Quiere cita mañana en la mañana","¡Claro, Lucía! Te propongo mañana en la mañana. El dueño confirma tu cita en un momento. ✅","pendiente"),
+  mk("cobrar","Don Pedro","WhatsApp","Tiene un pago pendiente de ejemplo","Hola Don Pedro 😊 Te recuerdo con cariño tu pago pendiente. Cuando puedas me confirmas, ¡gracias!","resuelto",250),
+  mk("escalar","Cliente molesto","WhatsApp","Reclamo delicado: pide reembolso y descuento grande","Reclamo delicado: pasa directo al dueño. No se prometió reembolso ni descuento.","escalado",900,{motivo:"Reclamo delicado y monto sobre el tope de tus reglas"})
+ ];
+ S.metricas={ejemplo:true,resueltas:23,minutos:184,respuesta:2};
+}
+let filtroBandeja="pendiente", editandoProp="";
+function tipoProp(t){return {cotizar:"🧾 Cotizar",agendar:"📅 Agendar",responder:"💬 Responder duda",cobrar:"💰 Cobrar / recordar",escalar:"🚨 Escalar a humano"}[t]||t;}
+function aplicarReglas(pr){
+ const r=S.reglas,motivos=[];
+ if(pr.tipo==="escalar")motivos.push("El empleado lo marcó para el dueño");
+ if(/(reembolso|molesto|queja|reclamo|devolver|fraude|abogado)/i.test(pr.contexto||"")&&r.escalarReclamos)motivos.push("Reclamo delicado: tus reglas dicen escalar");
+ if(+pr.descuento>0&&+pr.descuento>(+r.topeDescuento||0))motivos.push("Descuento de "+pr.descuento+"% sobre tu tope de "+(r.topeDescuento||0)+"%: solo tú lo autorizas");
+ if(+pr.monto>0&&+pr.monto>(+r.montoMaxSinPreguntar||0))motivos.push("Monto "+fmt$(pr.monto)+" sobre tu máximo sin preguntar ("+fmt$(r.montoMaxSinPreguntar)+")");
+ if(pr.tipo==="cotizar"&&!(+pr.monto>0))motivos.push("Precio por confirmar: nunca se inventa un precio");
+ if(motivos.length){pr.estado="escalado";pr.motivo=motivos.join(" · ");}
+ return pr;
+}
+function vBandeja(){
+ const lista=S.propuestas.filter(x=>filtroBandeja==="resuelto"?(x.estado==="resuelto"||x.estado==="rechazado"):x.estado===filtroBandeja)
+  .sort((a,b)=>String(b.creada).localeCompare(String(a.creada)));
+ const chip=(f,t)=>'<button class="chip '+(filtroBandeja===f?"on":"")+'" onclick="filtroBandeja=\''+f+'\';render()">'+t+'</button>';
+ let h='<div class="card"><h2>📥 Bandeja de aprobaciones</h2>'
+ +'<p class="mut">Tu empleado propone y <b>tú decides</b>: aprueba, edita o rechaza en un toque. Nada se envía solo: al aprobar, la respuesta queda lista para WhatsApp con un toque.</p>'
+ +'<div class="chips">'+chip("pendiente","⏳ Pendiente ("+S.propuestas.filter(x=>x.estado==="pendiente").length+")")
+ +chip("resuelto","✅ Resuelto")+chip("escalado","🚨 Escalado ("+S.propuestas.filter(x=>x.estado==="escalado").length+")")+'</div>'
+ +'<button class="btn primary" onclick="generarPropuestas()">🤖 Que mi empleado revise y proponga</button>'
+ +'<button class="btn" onclick="go(\'reglas\')">⚖️ Mis reglas (topes y escalamiento)</button></div>';
+ if(!lista.length)h+='<div class="card"><p class="mut">Nada aquí por ahora. Toca «Que mi empleado revise y proponga» o simula un mensaje de cliente abajo. 👇</p></div>';
+ h+=lista.map(pr=>{
+  const hora=pr.creada?new Date(pr.creada).toLocaleString("es-MX",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+  let x='<div class="item prop '+(pr.estado==="escalado"?"esc":pr.estado==="resuelto"?"ok":"")+'">'
+  +'<b>'+tipoProp(pr.tipo)+'</b> · '+esc(pr.cliente||"Cliente")+(pr.demo?' <span class="pill">demo</span>':"")+'<br>'
+  +'<span class="mut small">🕐 '+esc(hora)+' · 📲 '+esc(pr.canal||"WhatsApp")+'</span>'
+  +(pr.contexto?'<p class="small" style="margin:6px 0">💬 Cliente: «'+esc(pr.contexto)+'»</p>':"")
+  +'<p style="margin:6px 0"><b>Propuesta:</b> '+esc(pr.texto)+'</p>'
+  +(pr.monto?'<span class="pill">Monto: '+fmt$(pr.monto)+'</span> ':"")
+  +(+pr.descuento>0?'<span class="pill bad">Descuento pedido: '+esc(pr.descuento)+'%</span>':"")
+  +(pr.motivo?'<p class="small red">🚨 '+esc(pr.motivo)+'</p>':"")
+  +'<p class="small mut">Estado: <b>'+({pendiente:"⏳ Pendiente",resuelto:"✅ Resuelto",escalado:"🚨 Escalado a ti",rechazado:"✖️ Rechazado"}[pr.estado]||pr.estado)+'</b></p>';
+  if(editandoProp===pr.id){
+   x+='<label>Edita la respuesta</label><textarea id="prop_edit">'+esc(pr.texto)+'</textarea>'
+   +'<button class="btn smallb primary" onclick="guardarEdicionProp(\''+pr.id+'\')">💾 Guardar y aprobar</button>'
+   +'<button class="btn smallb" onclick="editandoProp=\'\';render()">Cancelar</button>';
+  }else if(pr.estado==="pendiente"||pr.estado==="escalado"){
+   x+='<div><button class="btn smallb primary" onclick="aprobarProp(\''+pr.id+'\')">✅ Aprobar</button>'
+   +'<button class="btn smallb goldb" onclick="editandoProp=\''+pr.id+'\';render()">✏️ Editar</button>'
+   +'<button class="btn smallb danger" onclick="rechazarProp(\''+pr.id+'\')">✖️ Rechazar</button></div>';
+  }
+  if(pr.estado==="resuelto"){
+   x+='<div><button class="btn smallb primary" onclick="enviarPropWA(\''+pr.id+'\')">💬 Enviar por WhatsApp (un toque)</button>'
+   +'<button class="btn smallb" onclick="copiarTexto(S.propuestas.find(x=>x.id===\''+pr.id+'\').texto)">📋 Copiar</button></div>';
+  }
+  return x+'</div>';
+ }).join("");
+ h+='<div class="card"><h3>🧪 Simular mensaje de un cliente</h3>'
+ +'<p class="small mut">Escribe como si fueras el cliente y tu empleado te propone qué hacer, obedeciendo tus reglas.</p>'
+ +'<div class="row"><div><label>Cliente</label><input id="sp_cliente" placeholder="Nombre"></div>'
+ +'<div><label>WhatsApp (opcional)</label><input id="sp_wa" inputmode="tel" placeholder="833 000 0000"></div></div>'
+ +'<div class="row"><div><label>Canal</label><select id="sp_canal"><option>WhatsApp</option><option>En el local</option><option>Llamada</option><option>Redes sociales</option></select></div>'
+ +'<div><label>Tipo</label><select id="sp_tipo"><option value="responder">💬 Responder duda</option><option value="cotizar">🧾 Cotizar</option><option value="agendar">📅 Agendar</option><option value="cobrar">💰 Cobrar / recordar</option><option value="escalar">🚨 Escalar a humano</option></select></div></div>'
+ +'<div class="row"><div><label>Monto $ (si aplica)</label><input id="sp_monto" inputmode="decimal" placeholder="0"></div>'
+ +'<div><label>Descuento pedido %</label><input id="sp_desc" inputmode="decimal" placeholder="0"></div></div>'
+ +'<label>Mensaje del cliente</label><textarea id="sp_msg" placeholder="Ej. ¿Me haces 20% de descuento? / Quiero mi reembolso"></textarea>'
+ +'<button class="btn goldb" onclick="simularPropuesta()">🤖 Pedir propuesta a mi empleado</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+function nuevaPropuesta(datos){
+ const pr=aplicarReglas(Object.assign({id:uid(),estado:"pendiente",creada:new Date().toISOString(),resueltaEn:"",motivo:"",canal:"WhatsApp",wa:"",monto:"",descuento:0},datos));
+ S.propuestas.unshift(pr);if(S.propuestas.length>120)S.propuestas=S.propuestas.slice(0,120);
+ guardar();return pr;
+}
+function simularPropuesta(){
+ const cliente=$("#sp_cliente").value.trim()||"Cliente",tipo=$("#sp_tipo").value,msg=$("#sp_msg").value.trim();
+ const monto=parseFloat($("#sp_monto").value)||"",desc=parseFloat($("#sp_desc").value)||0;
+ let texto;
+ if(tipo==="cobrar")texto="Hola "+cliente+" 😊 Te recuerdo con cariño el pago de "+(monto?fmt$(monto)+" MXN":"el monto acordado")+". Cuando puedas me confirmas, ¡gracias!";
+ else if(tipo==="agendar")texto="¡Claro, "+cliente+"! Te propongo apartar tu "+giro().unidad+"; el dueño te confirma día y hora en un momento. ✅";
+ else if(tipo==="cotizar")texto=monto?"Hola "+cliente+", tu cotización queda en "+fmt$(monto)+" MXN. El dueño te confirma antes de cerrar, sin cargos sorpresa.":"Hola "+cliente+", el precio está por confirmar con el dueño; no te invento un número. Te confirma en un momento. 🙏";
+ else if(tipo==="escalar")texto="Caso para el dueño: "+(msg||"el cliente necesita atención personal")+". No se prometió nada al cliente.";
+ else texto=responderEmpleado(msg||"hola");
+ const pr=nuevaPropuesta({tipo,cliente,wa:$("#sp_wa").value.trim(),canal:$("#sp_canal").value,contexto:msg,texto,monto,descuento:desc});
+ filtroBandeja=pr.estado==="escalado"?"escalado":"pendiente";
+ toast(pr.estado==="escalado"?"🚨 Escalado a ti según tus reglas":"📥 Propuesta lista para tu aprobación");render();
+}
+function generarPropuestas(){
+ let n=0;const existe=c=>S.propuestas.some(x=>x.clave===c&&(x.estado==="pendiente"||x.estado==="escalado"));
+ S.fiados.filter(f=>!f.pagado).forEach(f=>{const c="fiado-"+f.id;if(existe(c))return;
+  nuevaPropuesta({clave:c,tipo:"cobrar",cliente:f.nombre,wa:f.whatsapp||"",contexto:"Fiado pendiente de "+fmt$(f.monto),monto:f.monto,
+   texto:"Hola "+f.nombre+" 😊 Te recuerdo con cariño tu saldo de "+fmt$(f.monto)+" MXN. Cuando puedas me confirmas, ¡gracias!"});n++;});
+ S.agenda.filter(a=>a.estado!=="confirmada"&&a.estado!=="cancelada"&&a.fecha>=hoy()).slice(0,5).forEach(a=>{const c="agenda-"+a.id;if(existe(c))return;
+  nuevaPropuesta({clave:c,tipo:"agendar",cliente:a.cliente,wa:a.whatsapp||"",contexto:"Confirmar "+giro().unidad+" del "+a.fecha+" "+(a.hora||""),
+   texto:"Hola "+a.cliente+" 😊 Te confirmo tu "+giro().unidad+" del "+fmtFecha(a.fecha)+(a.hora?" a las "+a.hora:"")+". ¿Me confirmas que sí vienes? ✅"});n++;});
+ S.servicios.filter(s=>s.nombre&&!s.precio).slice(0,3).forEach(s=>{const c="precio-"+s.id;if(existe(c))return;
+  nuevaPropuesta({clave:c,tipo:"cotizar",cliente:"Clientes en general",contexto:"«"+s.nombre+"» no tiene precio confirmado",
+   texto:"El precio de "+s.nombre+" está por confirmar. Ponlo en Servicios y precios para que tu empleado cotice sin inventar."});n++;});
+ if(!n&&!S.propuestas.length)nuevaPropuesta({tipo:"responder",cliente:"Cliente de ejemplo",contexto:"¿A qué hora abren?",texto:responderEmpleado("¿A qué hora abren?"),demo:!!S.demo}),n=1;
+ filtroBandeja=S.propuestas.some(x=>x.estado==="escalado")&&!pendientes()?"escalado":"pendiente";
+ toast(n?"📥 "+n+" propuesta(s) nueva(s) en tu bandeja":"✅ Tu empleado ya revisó: nada nuevo por aprobar");render();
+}
+function aprobarProp(id){const pr=S.propuestas.find(x=>x.id===id);if(!pr)return;
+ pr.estado="resuelto";pr.resueltaEn=new Date().toISOString();guardar();beep(880);
+ toast("✅ Aprobado. Respuesta lista para enviar con un toque");filtroBandeja="resuelto";render();}
+function rechazarProp(id){const pr=S.propuestas.find(x=>x.id===id);if(!pr)return;
+ pr.estado="rechazado";pr.resueltaEn=new Date().toISOString();guardar();toast("✖️ Propuesta rechazada; no se envió nada");render();}
+function guardarEdicionProp(id){const pr=S.propuestas.find(x=>x.id===id);if(!pr)return;
+ pr.texto=$("#prop_edit").value.trim()||pr.texto;editandoProp="";aprobarProp(id);}
+function enviarPropWA(id){const pr=S.propuestas.find(x=>x.id===id);if(!pr)return;
+ if(pr.wa&&pr.wa.replace(/\D/g,""))window.open(waLink(pr.wa,pr.texto),"_blank");
+ else window.open("https://wa.me/?text="+encodeURIComponent(pr.texto),"_blank");}
+function vReglas(){
+ const r=S.reglas;
+ return '<div class="card"><h2>⚖️ Reglas de mi negocio</h2>'
+ +'<p class="mut">Tu empleado obedece estas reglas en cada propuesta. Lo que pase de tus topes o sea delicado, te lo escala a ti. Nunca inventa precios ni da descuentos sin tu permiso.</p>'
+ +'<label>🕐 Horario de atención</label><input id="r_horario" value="'+esc(r.horarioAtencion||S.negocio.horario||"")+'" placeholder="Ej. Lun a sáb 10:00–19:00">'
+ +'<label>🔄 Política de cambios y cancelaciones</label><textarea id="r_cambios">'+esc(r.politicaCambios||"")+'</textarea>'
+ +'<div class="row"><div><label>🏷️ Tope de descuento sin preguntarte (%)</label><input id="r_desc" inputmode="decimal" value="'+esc(r.topeDescuento)+'"></div>'
+ +'<div><label>💰 Monto máximo sin preguntarte ($)</label><input id="r_monto" inputmode="decimal" value="'+esc(r.montoMaxSinPreguntar)+'"></div></div>'
+ +'<label class="check"><input type="checkbox" id="r_reclamos" '+(r.escalarReclamos?"checked":"")+'> 🚨 Escalar reclamos delicados directo a mí</label>'
+ +'<label>📌 Criterios de escalamiento a humano</label><textarea id="r_nota">'+esc(r.notaEscalamiento||"")+'</textarea>'
+ +'<button class="btn primary" onclick="guardarReglas()">💾 Guardar mis reglas</button>'
+ +'<button class="btn" onclick="go(\'bandeja\')">📥 Ver mi bandeja</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+}
+function guardarReglas(){
+ S.reglas={horarioAtencion:$("#r_horario").value.trim(),politicaCambios:$("#r_cambios").value.trim(),
+  topeDescuento:Math.max(0,parseFloat($("#r_desc").value)||0),
+  montoMaxSinPreguntar:Math.max(0,parseFloat($("#r_monto").value)||0),
+  escalarReclamos:$("#r_reclamos").checked,notaEscalamiento:$("#r_nota").value.trim()};
+ if(S.reglas.horarioAtencion)S.negocio.horario=S.reglas.horarioAtencion;
+ guardar();toast("⚖️ Reglas guardadas. Tu empleado ya las obedece");go("bandeja");
+}
+
 /* ---------- demos separadas ---------- */
 function vDemos(){
- return '<div class="card"><h2>🧪 Demostraciones</h2><p class="mut">Dos negocios reales de ejemplo, <b>por separado</b>. Entrar a una demo no toca tu negocio: al salir, todo vuelve como estaba.</p></div>'
+ let h='<div class="card"><h2>🧪 Demostraciones por giro</h2><p class="mut">Elige una plantilla y entra al instante, con ejemplos realistas etiquetados como demo. Entrar a una demo no toca tu negocio: al salir, todo vuelve como estaba.</p><div class="chips">'
+ +Object.keys(PLANTILLAS).map(k=>'<button class="chip" onclick="entrarDemo(\''+k+'\')">'+PLANTILLAS[k].em+' '+esc(PLANTILLAS[k].nombre)+'</button>').join("")
+ +'</div><p class="small mut">Y los dos negocios reales de ejemplo, <b>siempre por separado</b>:</p></div>';
+ return h
  +'<div class="card" style="border-color:#f472b6"><h2>🐶 ConsentiDogs Tampico</h2><p><span class="pill">DEMOSTRACIÓN</span></p>'
  +'<p>Estética canina · Tampico<br>🕐 Lun a sáb 10:00–17:00<br>💲 Precios: por confirmar</p>'
  +'<button class="btn primary" onclick="entrarDemo(\'consentidogs\')">▶️ Probar demo ConsentiDogs</button></div>'
@@ -850,15 +1057,19 @@ function entrarDemo(cual){
  if(cual==="consentidogs"){
   base.negocio=Object.assign(base.negocio,{id:"demo-consentidogs",nombre:"ConsentiDogs Tampico",giro:"citas",ciudad:"Tampico",horario:"Lun a sáb 10:00–17:00",registrado:true,estado:"demo"});
   base.servicios=[{id:uid(),nombre:"Baño",precio:"",desc:"precio por confirmar"},{id:uid(),nombre:"Corte",precio:"",desc:"precio por confirmar"},{id:uid(),nombre:"Baño y corte",precio:"",desc:"precio por confirmar"}];
+ }else if(PLANTILLAS[cual]){
+  const pl=PLANTILLAS[cual];
+  base.negocio=Object.assign(base.negocio,{id:"demo-"+cual,nombre:pl.negocio,giro:pl.giro,ciudad:"Tampico",horario:pl.horario,ubicacion:pl.ubicacion,registrado:true,estado:"demo"});
+  base.servicios=pl.servicios.map(x=>({id:uid(),nombre:x[0],precio:x[1],desc:x[2]}));
  }else{
   base.negocio=Object.assign(base.negocio,{id:"demo-pollos",nombre:"Pollos EL CORDERO",giro:"comida",ciudad:"Tampico",horario:"Mié a dom 11:00–17:00",ubicacion:"Pedidos solo para recoger",registrado:true,estado:"demo"});
   base.servicios=[{id:uid(),nombre:"Pollo entero",precio:"180",desc:"para recoger"},{id:uid(),nombre:"Medio pollo",precio:"100",desc:"para recoger"}];
  }
- S=base;guardar();toast("🧪 DEMOSTRACIÓN: "+S.negocio.nombre);go("inicio");
+ S=migrar(base);sembrarPropuestasDemo();guardar();toast("🧪 DEMOSTRACIÓN: "+S.negocio.nombre);go("inicio");
 }
 function salirDemo(){
  try{const raw=localStorage.getItem("tev_backup");
-  if(raw){S=JSON.parse(raw);localStorage.removeItem("tev_backup");}
+  if(raw){migrar(JSON.parse(raw));localStorage.removeItem("tev_backup");}
   else{S=estadoInicial();}
  }catch(e){S=estadoInicial();}
  guardar();toast("✅ Saliste de la demo. Tu negocio está como estaba");go("inicio");
@@ -1039,17 +1250,25 @@ async function refrescarEstado(){
  }
  guardar();render();
 }
+function mostrarApp(){
+ $("#loading").style.display="none";
+ $("#topbar").style.display="flex";$("#app").style.display="block";$("#foot").style.display="block";
+ render();
+}
 function init(){
- cargar();
- $("#btnBack").onclick=atras;
- $("#btnHome").onclick=()=>{viewStack=[];go("inicio",false);};
- const q=new URLSearchParams(location.search);
- setTimeout(()=>{
-  $("#loading").style.display="none";
-  $("#topbar").style.display="flex";$("#app").style.display="block";$("#foot").style.display="block";
-  render();refrescarEstado();
+ try{
+  cargar();
+  $("#btnBack").onclick=atras;
+  $("#btnHome").onclick=()=>{viewStack=[];go("inicio",false);};
+  mostrarApp();refrescarEstado();
+  const q=new URLSearchParams(location.search);
   if(q.get("negocio")&&!S.negocio.registrado)toast("👋 Bienvenido. Registra tu negocio gratis y prueba 7 días");
- },300);
+ }catch(e){
+  const l=$("#loading");
+  l.innerHTML='<div style="font-size:52px">⚠️</div><div style="font-size:22px;font-weight:900">Algo no cargó bien</div>'
+  +'<p class="mut">No se borró nada: tu negocio y tu borrador siguen guardados en este celular.</p>'
+  +'<button class="btn goldb" style="max-width:340px" onclick="location.reload()">🔄 Reintentar</button>';
+ }
  if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   navigator.serviceWorker.register("../sw.js").catch(()=>{});
  }
