@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu Empleado Virtual — Héctor Valencia</title>
+<meta name="description" content="Tu Empleado Virtual: mensajes, agenda, pedidos, cuentas y clientes para negocios locales. Descarga gratis, prueba completa 7 días.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1220;--bg2:#111c33;--card:#16233f;--card2:#1b2c4f;--txt:#f4f7ff;--mut:#a9b8d8;--gold:#f5c542;--green:#22c55e;--green2:#16a34a;--red:#f87171;--line:#2a3d66;--r:18px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a2a 0,transparent 55%),radial-gradient(800px 500px at 0 0,#24365e 0,transparent 55%),var(--bg);color:var(--txt);font-size:17px;line-height:1.45;overflow-x:hidden}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px}
+header .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#b8860b);display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto;overflow:hidden}
+header .logo img{width:100%;height:100%;object-fit:cover}
+header h1{font-size:18px;margin:0;line-height:1.15}
+header .sub{font-size:13px;color:var(--mut)}
+.hbtn{margin-left:auto;display:flex;gap:8px;align-items:center}
+.iconbtn{background:var(--card2);color:var(--txt);border:2px solid var(--line);border-radius:12px;min-width:48px;min-height:48px;font-size:20px;cursor:pointer;padding:6px 10px}
+.iconbtn:active{transform:scale(.96)}
+#conn{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:#3a2c07;color:var(--gold);border:1px solid var(--gold);white-space:nowrap}
+#conn.on{background:#0c2e1a;color:#4ade80;border-color:var(--green)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card h2{margin:0 0 8px;font-size:22px}
+.card h3{margin:14px 0 8px;font-size:19px;color:var(--gold)}
+.mut{color:var(--mut)} .small{font-size:14px} .gold{color:var(--gold)} .green{color:#4ade80} .red{color:var(--red)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:14px 16px;margin:8px 0;border-radius:16px;border:2px solid var(--line);background:var(--card2);color:var(--txt);font-size:18px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,var(--green),var(--green2));border-color:#4ade80;color:#04150a}
+.btn.goldb{background:linear-gradient(135deg,var(--gold),#d99a16);border-color:#ffe08a;color:#241a00}
+.btn.danger{background:#3b1220;border-color:var(--red);color:#fecaca}
+.btn.smallb{min-height:48px;font-size:16px;padding:10px 12px;width:auto;display:inline-flex;margin:4px 4px 4px 0}
+.btn:disabled{opacity:.5}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{min-height:112px;border-radius:20px;border:2px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));color:var(--txt);cursor:pointer;padding:14px 10px;text-align:center;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tile .em{font-size:36px;line-height:1}
+.tile:active{transform:scale(.97);border-color:var(--gold)}
+.tile.wide{grid-column:1/-1;min-height:74px;flex-direction:row;font-size:19px}
+.tile.owner{border-color:var(--gold);background:linear-gradient(160deg,#3a2c07,#1c1a10)}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:16px}
+input,select,textarea{width:100%;min-height:54px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#0d1730;color:var(--txt);font-size:17px;font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7d8fb5}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:800;font-size:14px;border:2px solid var(--gold);color:var(--gold);background:#2a2105}
+.pill.ok{border-color:var(--green);color:#4ade80;background:#0c2e1a}
+.pill.bad{border-color:var(--red);color:#fecaca;background:#3b1220}
+.banner{border-radius:var(--r);padding:14px 16px;margin:12px 0;border:2px solid var(--gold);background:#2a2105;font-weight:600}
+.banner.greenb{border-color:var(--green);background:#0c2e1a}
+.banner.demob{border-color:#38bdf8;background:#082f45;color:#e0f2fe}
+.item{border:2px solid var(--line);border-radius:16px;padding:13px 14px;margin:10px 0;background:#101d38}
+.item b{font-size:18px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0;max-height:46vh;overflow-y:auto;padding:4px 2px;scrollbar-width:thin}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:16px;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--green2);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--card2);border:2px solid var(--line);border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#0d1730;border:2px solid var(--line);color:var(--txt);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.bar{height:16px;border-radius:999px;background:#0d1730;border:2px solid var(--line);overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:break-word}
+th{color:var(--gold)}
+.scrollx{overflow-x:auto}
+canvas.art{width:100%;height:auto;border-radius:16px;border:2px solid var(--line);background:#fff}
+#qrbox{background:#fff;border-radius:16px;padding:14px;display:flex;justify-content:center;margin:12px auto;width:fit-content;max-width:100%}
+#qrbox img,#qrbox canvas{max-width:100%;height:auto}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;max-width:640px;margin:0 auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:#0c2e1a;color:#dcfce7;border:2px solid var(--green);padding:14px 20px;border-radius:16px;font-weight:800;z-index:200;transition:transform .25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#loading{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.spin{width:54px;height:54px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bigprice{font-size:30px;font-weight:900;color:var(--gold)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#101d38;border:2px solid var(--line);border-radius:16px;padding:13px;text-align:center}
+.kpi .n{font-size:28px;font-weight:900;color:var(--gold)}
+.kpi .t{font-size:14px;color:var(--mut);font-weight:700}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:600}
+.check input{width:26px;height:26px;min-height:26px;flex:0 0 auto;margin-top:2px}
+@media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:16px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="loading" role="status"><div class="spin"></div><div style="font-size:22px;font-weight:900">Tu Empleado Virtual</div><div class="mut">Cargando tu negocio…</div></div>
+<header id="topbar" style="display:none">
+  <div class="logo" id="hlogo">🤖</div>
+  <div style="min-width:0"><h1 id="htitle">Tu Empleado Virtual</h1><div class="sub" id="hsub">© 2026 Héctor Valencia</div></div>
+  <div class="hbtn"><span id="conn">● local</span>
+  <button class="iconbtn" id="btnBack" aria-label="Volver" title="Volver">←</button>
+  <button class="iconbtn" id="btnHome" aria-label="Inicio" title="Inicio">🏠</button></div>
+</header>
+<main id="app" style="display:none"></main>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.0 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<a href="../descarga.html">Descargar</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></footer>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============ Tu Empleado Virtual v1.0 — © 2026 Héctor Valencia ============ */
+const SB="https://vweddychhwlahzvaeziw.supabase.co";
+const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
+const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const hoy=()=>new Date().toISOString().slice(0,10);
+const fmt$=n=>(n==null||n===""||isNaN(+n))?"por confirmar":"$"+(+n).toLocaleString("es-MX",{maximumFractionDigits:2});
+const fmtFecha=f=>{if(!f)return"";const d=new Date(f);return isNaN(d)?String(f):d.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"})};
+let serverOk=null, ownerHash=null, view="inicio", viewStack=[], lastAnswer="", recog=null;
+
+const GIROS={
+ citas:{nombre:"Citas (estética, barbería, uñas, taller…)",agenda:"📅 Agenda de citas",unidad:"cita",verbo:"agendar tu cita",catalogo:[["Corte",""],["Servicio completo",""],["Cita de revisión",""]],faq:["¿Cuánto cuesta?","¿Tienen cita hoy?","¿A qué hora abren?","¿Dónde están?"]},
+ comida:{nombre:"Comida / pedidos (pollos, tacos, cocina…)",agenda:"🍗 Pedidos",unidad:"pedido",verbo:"hacer tu pedido",catalogo:[["Pedido para recoger",""],["Pedido a domicilio",""]],faq:["¿Cuánto cuesta?","¿A qué hora abren?","¿Hacen pedidos para recoger?","¿Dónde están?"]},
+ tienda:{nombre:"Tienda / ventas",agenda:"🛍️ Apartados y pedidos",unidad:"apartado",verbo:"apartar tu producto",catalogo:[["Producto destacado",""]],faq:["¿Cuánto cuesta?","¿Tienen apartado?","¿A qué hora abren?","¿Dónde están?"]},
+ oficios:{nombre:"Oficios a domicilio (plomería, pintura, electricidad…)",agenda:"🔧 Visitas y cotizaciones",unidad:"visita",verbo:"agendar tu visita",catalogo:[["Visita y cotización",""],["Trabajo por día",""]],faq:["¿Cuánto cobran?","¿Van a domicilio?","¿Cuándo pueden venir?","¿Dan cotización?"]},
+ profesionista:{nombre:"Profesionista / independiente",agenda:"📅 Sesiones y citas",unidad:"sesión",verbo:"agendar tu sesión",catalogo:[["Sesión / consulta",""]],faq:["¿Cuánto cuesta la sesión?","¿Tienen espacio esta semana?","¿Dónde atienden?","¿A qué hora atienden?"]},
+ otro:{nombre:"Otro giro (personalizado)",agenda:"📅 Agenda",unidad:"cita",verbo:"agendar",catalogo:[["Servicio principal",""]],faq:["¿Cuánto cuesta?","¿A qué hora abren?","¿Dónde están?"]}
+};
+function estadoInicial(){return{
+ negocio:{id:"",nombre:"",giro:"citas",whatsapp:"",correo:"",ciudad:"Tampico",ubicacion:"",horario:"",logo:"",tono:"amable",reglas:"No dar descuentos sin permiso del dueño. Lo delicado se pasa al dueño.",referidoPor:"",codigoReferido:"",pruebaHasta:"",activoHasta:"",estado:"sin_registro",plan:"",registrado:false},
+ servicios:[],agenda:[],cuentas:[],fiados:[],clientes:[],cupon:{umbral:10,premio:"Un servicio gratis (lo defines tú)"},
+ mensajes:[],msgDia:{fecha:"",n:0},paseLibre:false,sonido:true,demo:"",colaSync:false,
+ config:{anuncio:"",precio_mes:99,precio_anual:990,precio_creditos_50:49,precio_creditos_150:99,enlace_pago:"",transferencia:"",prueba_dias:7,whatsapp_hector:""},creditos:{saldo:null,movimientos:[]}
+}}
+let S=estadoInicial();
+function cargar(){try{const raw=localStorage.getItem("tev_v1");if(raw){const d=JSON.parse(raw);S=Object.assign(estadoInicial(),d);S.negocio=Object.assign(estadoInicial().negocio,d.negocio||{});S.config=Object.assign(estadoInicial().config,d.config||{});}}catch(e){}}
+function guardar(){try{localStorage.setItem("tev_v1",JSON.stringify(S))}catch(e){toast("⚠️ No se pudo guardar en este celular (memoria llena)");}}
+function giro(){return GIROS[S.negocio.giro]||GIROS.otro}
+function diasRestantes(f){if(!f)return 0;return Math.ceil((new Date(f)-new Date())/86400000)}
+function planActual(){
+ if(S.paseLibre)return{tipo:"dueno",texto:"👑 Pase libre del dueño"};
+ if(S.demo)return{tipo:"demo",texto:"🧪 DEMOSTRACIÓN"};
+ const a=diasRestantes(S.negocio.activoHasta);
+ if(a>0)return{tipo:"activo",texto:"✅ Activo · vence en "+a+" día"+(a===1?"":"s")};
+ const p=diasRestantes(S.negocio.pruebaHasta);
+ if(p>0)return{tipo:"prueba",texto:"🎁 Prueba completa · quedan "+p+" día"+(p===1?"":"s")};
+ if(S.negocio.registrado)return{tipo:"basico",texto:"🔒 Modo básico · activa tu negocio"};
+ return{tipo:"nuevo",texto:"👋 Bienvenido · registra tu negocio gratis"};
+}
+function esBasico(){return planActual().tipo==="basico"}
+/* ---------- servidor ---------- */
+async function rpc(fn,args){
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),7000);
+ try{
+  const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",signal:ctl.signal,
+   headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},
+   body:JSON.stringify(args||{})});
+  clearTimeout(t);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const txt=await r.text();serverOk=true;pintarConn();
+  return txt?JSON.parse(txt):null;
+ }catch(e){clearTimeout(t);serverOk=false;pintarConn();throw e;}
+}
+function pintarConn(){const c=$("#conn");if(!c)return;
+ if(!navigator.onLine){c.textContent="● sin internet";c.className="";}
+ else if(serverOk===true){c.textContent="● conectado";c.className="on";}
+ else{c.textContent="● local";c.className="";}}
+window.addEventListener("online",()=>{pintarConn();if(S.colaSync)sincronizar(true);});
+window.addEventListener("offline",pintarConn);
+async function shaPin(pin){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("empleado-hv:"+pin));
+ return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");}
+/* ---------- sonido / toast / voz ---------- */
+let actx=null;
+function beep(f){if(!S.sonido)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f||660;o.type="sine";
+ g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.15);
+ o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.16);}catch(e){}}
+let toastT=null;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200);}
+function hablar(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("Tu celular no pudo leer en voz alta");}}
+function waLink(num,txt){const n=String(num||"").replace(/\D/g,"");const full=n.length===10?"52"+n:n;
+ return "https://wa.me/"+full+"?text="+encodeURIComponent(txt);}
+/* ---------- navegación ---------- */
+function go(v,push){if(push!==false&&view!==v)viewStack.push(view);view=v;beep(560);render();window.scrollTo({top:0,behavior:"smooth"});}
+function atras(){const p=viewStack.pop();view=p||"inicio";render();window.scrollTo(0,0);}
+function bannerServidor(){return serverOk===false?'<div class="banner">📴 Servidor por conectar: tus datos se guardan en este celular y se sincronizan cuando se conecte.</div>':"";}
+function bannerDemo(){return S.demo?'<div class="banner demob">🧪 <b>DEMOSTRACIÓN</b> — '+esc(S.negocio.nombre)+'. Esto NO es tu negocio real. <button class="btn smallb" onclick="salirDemo()">Salir de la demo</button></div>':"";}
+function gateBasico(titulo){return '<div class="card"><h2>🔒 '+esc(titulo)+'</h2><p>Tu prueba de '+(S.config.prueba_dias||7)+' días terminó y estás en <b>modo básico</b>: puedes ver tus datos, pero esta parte se activa con tu plan.</p><p>Tus datos <b>no se borran</b>.</p>'+preciosHTML()+'<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Activar mi negocio</button><button class="btn" onclick="go(\'inicio\')">🏠 Volver al inicio</button></div>';}
+function preciosHTML(){const c=S.config;return '<div class="card" style="margin:10px 0"><h3>💲 Precio justo y económico</h3>'
+ +'<p>📲 Descarga: <b class="green">GRATIS</b> · 🎁 Prueba completa: <b>'+(c.prueba_dias||7)+' días</b></p>'
+ +'<p>📅 Mensualidad: <span class="bigprice">'+fmt$(c.precio_mes)+'</span> MXN/mes · 🎉 Anual: <b>'+fmt$(c.precio_anual)+' MXN</b> (ahorras)</p>'
+ +'<p>✅ <b>Sin cobro de instalación.</b> Todo lo básico va incluido en tu mensualidad.</p>'
+ +'<p class="small">⭐ Créditos extra opcionales (solo para extras, nunca para lo básico): 50 créditos '+fmt$(c.precio_creditos_50||49)+' MXN · 150 créditos '+fmt$(c.precio_creditos_150||99)+' MXN. Para mensajes automáticos con WhatsApp oficial cuando se conecte, cotizaciones premium, sucursal o empleado extra y anuncios a clientes.</p>'
+ +'<p class="small mut">Datos de cobro: '+(c.enlace_pago||c.transferencia?"ver en «Mi negocio»":"por confirmar")+'. Sin cargos ocultos.</p></div>';}
+function render(){
+ const app=$("#app");$("#htitle").textContent=S.negocio.nombre||"Tu Empleado Virtual";
+ $("#hsub").textContent=(S.negocio.nombre?"Tu Empleado Virtual · ":"")+"© 2026 Héctor Valencia";
+ $("#hlogo").innerHTML=S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="">':"🤖";
+ pintarConn();
+ const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios};
+ app.innerHTML=bannerDemo()+(V[view]||vInicio)();
+ const post={qr:postQR,cotizacion:postCotizacion,dueno:postDueno,referidos:postReferidos,negocio:postNegocio};
+ if(post[view])post[view]();
+}
+/* ---------- inicio ---------- */
+function vInicio(){
+ const p=planActual(),g=giro(),c=S.config;
+ let h='<div class="card" style="text-align:center">'
+ +(S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="Logo" style="width:92px;height:92px;border-radius:22px;object-fit:cover;border:3px solid var(--gold)">':'<div style="font-size:64px;line-height:1">🤖</div>')
+ +'<h2 style="font-size:27px">'+esc(S.negocio.nombre||"Tu Empleado Virtual")+'</h2>'
+ +'<p class="mut" style="margin:2px 0">Tu empleado que contesta, agenda y lleva tus cuentas</p>'
+ +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":p.tipo==="basico"?"bad":"")+'">'+esc(p.texto)+'</span></p>'
+ +(S.negocio.registrado||S.demo?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio (gratis)</button><button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo</button>')
+ +'</div>';
+ if(c.anuncio)h+='<div class="banner greenb">📣 '+esc(c.anuncio)+'</div>';
+ h+=bannerServidor();
+ if(p.tipo==="basico")h+='<div class="banner">⏰ Tu prueba terminó. Estás en modo básico: tus datos están a salvo. Activa tu negocio para seguir completo.<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Ver cómo activar</button></div>';
+ h+='<nav class="menu" aria-label="Menú principal">'
+ +tile("💬","Mensajes","mensajes")+tile("📅",g.agenda.replace(/^\S+\s/,""),"agenda")
+ +tile("💰","Cuentas","cuentas")+tile("👥","Clientes","clientes")
+ +tile("🧾","Cotización","cotizacion")+tile("🎓","Entrena a tu empleado","entrena")
+ +tile("📲","Mi QR","qr")+tile("🎁","Referidos","referidos")
+ +tile("🧺","Servicios y precios","servicios")+tile("⚙️","Mi negocio","negocio")
+ +'<button class="tile wide" onclick="go(\'demos\')"><span class="em">🧪</span> Ver demostraciones</button>'
+ +'<button class="tile wide owner" onclick="go(\'dueno\')"><span class="em">👑</span> Soy el dueño (Héctor)</button>'
+ +'</nav>';
+ h+='<div class="card"><h3>🎁 Prueba completa '+(c.prueba_dias||7)+' días</h3><p>Descarga gratis, sin cobro de instalación. Solo '+fmt$(c.precio_mes)+'/mes o '+fmt$(c.precio_anual)+' al año. Créditos extra opcionales desde '+fmt$(c.precio_creditos_50||49)+'.</p>'
+ +'<button class="btn smallb" onclick="toggleSonido()">'+(S.sonido?"🔊 Sonido: sí":"🔇 Sonido: no")+'</button>'
+ +'<a class="btn smallb" href="../descarga.html">📲 Compartir descarga</a></div>';
+ return h;
+}
+function tile(em,txt,v){return '<button class="tile" onclick="go(\''+v+'\')"><span class="em">'+em+'</span>'+esc(txt)+'</button>';}
+function toggleSonido(){S.sonido=!S.sonido;guardar();beep(880);render();}
+function demoSinRegistro(){go("demos");}
+/* ---------- registro ---------- */
+function vRegistro(){
+ const n=S.negocio;
+ const opts=Object.keys(GIROS).map(k=>'<option value="'+k+'"'+(n.giro===k?" selected":"")+'>'+esc(GIROS[k].nombre)+'</option>').join("");
+ return '<div class="card"><h2>🚀 Registra tu negocio</h2><p class="mut">Gratis. Empiezas tu prueba completa de '+(S.config.prueba_dias||7)+' días. Sin tarjeta.</p>'
+ +'<label>Nombre de tu negocio *</label><input id="r_nombre" value="'+esc(n.nombre)+'" placeholder="Ej. Estética Lupita" autocomplete="organization">'
+ +'<label>¿A qué se dedica?</label><select id="r_giro">'+opts+'</select>'
+ +'<label>Tu WhatsApp (10 dígitos)</label><input id="r_wa" inputmode="tel" value="'+esc(n.whatsapp)+'" placeholder="833 000 0000" autocomplete="tel">'
+ +'<label>Tu correo</label><input id="r_correo" type="email" value="'+esc(n.correo)+'" placeholder="tucorreo@ejemplo.com" autocomplete="email">'
+ +'<label>Ciudad</label><input id="r_ciudad" value="'+esc(n.ciudad||"Tampico")+'">'
+ +'<label>Código de referido (si alguien te invitó, opcional)</label><input id="r_ref" value="'+esc(n.referidoPor)+'" placeholder="Ej. HV-XXXX">'
+ +'<button class="btn primary" onclick="registrar()">✅ Registrar y empezar mi prueba</button>'
+ +'<button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo, sin registrar</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">← Volver</button>'
+ +'<p class="small mut">Solo guardamos los datos que tú escribes aquí. No espiamos tu celular. Ver <a href="../privacidad.html">privacidad</a>.</p></div>'+bannerServidor();
+}
+async function registrar(){
+ const nombre=$("#r_nombre").value.trim();
+ if(!nombre){toast("Escribe el nombre de tu negocio");$("#r_nombre").focus();return;}
+ const n=S.negocio;n.nombre=nombre;n.giro=$("#r_giro").value;
+ n.whatsapp=$("#r_wa").value.trim();n.correo=$("#r_correo").value.trim();
+ n.ciudad=$("#r_ciudad").value.trim()||"Tampico";n.referidoPor=$("#r_ref").value.trim();
+ if(!n.id)n.id="neg-"+uid();
+ if(!S.servicios.length)S.servicios=giro().catalogo.map(c=>({id:uid(),nombre:c[0],precio:c[1],desc:""}));
+ n.registrado=true;
+ if(!n.pruebaHasta)n.pruebaHasta=new Date(Date.now()+(S.config.prueba_dias||7)*86400000).toISOString();
+ n.estado="prueba";guardar();beep(880);
+ try{
+  const r=await rpc("empleado_registrar_negocio",{p_id:n.id,p_nombre:n.nombre,p_giro:n.giro,p_whatsapp:n.whatsapp,p_correo:n.correo,p_ciudad:n.ciudad,p_referido_por:n.referidoPor||null});
+  if(r){if(r.prueba_hasta)n.pruebaHasta=r.prueba_hasta;if(r.codigo_referido)n.codigoReferido=r.codigo_referido;if(r.estado)n.estado=r.estado;guardar();
+   toast(r.mensaje||"🎉 ¡Negocio registrado! Tu prueba ya empezó");}
+  else toast("🎉 ¡Negocio registrado! Tu prueba ya empezó");
+ }catch(e){S.colaSync=true;guardar();toast("🎉 Registrado en este celular. Se sincroniza cuando haya servidor");}
+ go("entrena");
+}
+/* ---------- servicios ---------- */
+function vServicios(){
+ if(esBasico())return gateBasico("Servicios y precios");
+ let h='<div class="card"><h2>🧺 Servicios y precios</h2><p class="mut">Precio vacío = «por confirmar». Nunca inventamos precios.</p>';
+ S.servicios.forEach((s,i)=>{h+='<div class="item"><label>Nombre</label><input id="sv_n_'+i+'" value="'+esc(s.nombre)+'">'
+  +'<div class="row"><div><label>Precio $ (vacío = por confirmar)</label><input id="sv_p_'+i+'" inputmode="decimal" value="'+esc(s.precio)+'" placeholder="por confirmar"></div>'
+  +'<div><label>Nota corta</label><input id="sv_d_'+i+'" value="'+esc(s.desc||"")+'" placeholder="Ej. incluye…"></div></div>'
+  +'<button class="btn smallb danger" onclick="borrarServicio('+i+')">🗑️ Quitar</button></div>';});
+ h+='<button class="btn" onclick="agregarServicio()">➕ Agregar servicio/producto</button>'
+ +'<button class="btn primary" onclick="guardarServicios()">💾 Guardar servicios</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+function leerServicios(){S.servicios=S.servicios.map((s,i)=>({id:s.id,nombre:($("#sv_n_"+i)||{}).value||s.nombre,precio:(($("#sv_p_"+i)||{}).value||"").trim(),desc:(($("#sv_d_"+i)||{}).value||"").trim()}));}
+function agregarServicio(){leerServicios();S.servicios.push({id:uid(),nombre:"",precio:"",desc:""});guardar();render();}
+function borrarServicio(i){leerServicios();S.servicios.splice(i,1);guardar();render();}
+function guardarServicios(){leerServicios();S.servicios=S.servicios.filter(s=>s.nombre.trim());guardar();sincronizar();toast("✅ Servicios guardados");go("inicio");}
+/* ---------- entrena ---------- */
+let parsePendiente=null;
+function vEntrena(){
+ if(esBasico())return gateBasico("Entrena a tu empleado");
+ const n=S.negocio;
+ return '<div class="card"><h2>🎓 Entrena a tu empleado</h2>'
+ +'<p>Háblale o escríbele, como a un empleado nuevo. Ejemplos:</p>'
+ +'<div class="chips"><button class="chip" onclick="ejemploFrase(this)">corte 150</button><button class="chip" onclick="ejemploFrase(this)">abro de 10 a 5</button><button class="chip" onclick="ejemploFrase(this)">tono amable</button></div>'
+ +'<label>Frase para enseñarle</label><textarea id="e_frase" placeholder="Ej. corte de cabello 150, o: abro de lunes a sábado de 10 a 5"></textarea>'
+ +'<button class="btn goldb" id="btnDictar" onclick="dictar()">🎤 Dictar por voz</button>'
+ +'<button class="btn" onclick="probarMicrofono()">🎙️ Probar micrófono</button>'
+ +'<p class="small mut">Al tocar «Dictar», tu celular te pedirá permiso para el micrófono: toca <b>Permitir</b>. Solo escucha mientras dictas. Si no quieres, escribe con el teclado: siempre funciona.</p>'
+ +'<button class="btn primary" onclick="interpretarFrase()">🧠 Enseñarle esto</button>'
+ +'<div id="e_parse"></div></div>'
+ +'<div class="card"><h3>⚙️ Cómo debe comportarse</h3>'
+ +'<label>Tono</label><select id="e_tono"><option value="amable"'+(n.tono==="amable"?" selected":"")+'>😊 Amable</option><option value="formal"'+(n.tono==="formal"?" selected":"")+'>🎩 Formal</option><option value="divertido"'+(n.tono==="divertido"?" selected":"")+'>😄 Divertido</option></select>'
+ +'<label>Horario</label><input id="e_horario" value="'+esc(n.horario)+'" placeholder="Ej. Lun a sáb 10:00–17:00">'
+ +'<label>Ubicación (texto, como la dirías tú)</label><input id="e_ubic" value="'+esc(n.ubicacion)+'" placeholder="Ej. Av. Hidalgo 123, Tampico">'
+ +'<label>Reglas del empleado</label><textarea id="e_reglas">'+esc(n.reglas)+'</textarea>'
+ +'<p class="small mut">Regla fija: sin descuentos sin permiso del dueño, y lo delicado siempre se pasa al dueño.</p>'
+ +'<button class="btn primary" onclick="guardarEntrena()">💾 Guardar entrenamiento</button>'
+ +'<button class="btn" onclick="go(\'servicios\')">🧺 Editar servicios y precios</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+}
+function ejemploFrase(b){$("#e_frase").value=b.textContent;interpretarFrase();}
+function guardarEntrena(){const n=S.negocio;n.tono=$("#e_tono").value;n.horario=$("#e_horario").value.trim();
+ n.ubicacion=$("#e_ubic").value.trim();n.reglas=$("#e_reglas").value.trim();guardar();sincronizar();toast("✅ Empleado entrenado");go("mensajes");}
+function interpretarFrase(){
+ const f=$("#e_frase").value.trim();if(!f){toast("Escribe o dicta una frase primero");return;}
+ const low=f.toLowerCase();let p=null;
+ const mHor=low.match(/(?:abro|abrimos|horario|de)\s*(?:de\s*)?(\d{1,2})(?::(\d{2}))?\s*(?:am|pm)?\s*(?:a|-|–)\s*(\d{1,2})(?::(\d{2}))?\s*(?:pm|am)?/);
+ const mPrecio=f.match(/^(.+?)\s+(?:cuesta\s+|vale\s+|a\s+|\$)?(\d+(?:\.\d+)?)\s*(?:pesos)?$/i);
+ if(/tono/.test(low)){const t=/formal/.test(low)?"formal":/divertido|gracioso/.test(low)?"divertido":"amable";p={tipo:"tono",valor:t,texto:"Tono del empleado: "+t};}
+ else if(mHor&&/(abro|abrimos|horario)/.test(low)){const dias=f.match(/(lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)(\s*a\s*(lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo))?/i);
+  const val=(dias?dias[0].replace(/\b\w/g,c=>c.toUpperCase())+" ":"")+mHor[1]+":"+(mHor[2]||"00")+"–"+mHor[3]+":"+(mHor[4]||"00");
+  p={tipo:"horario",valor:val,texto:"Horario: "+val};}
+ else if(mPrecio&&mPrecio[1].length>1){const nombre=mPrecio[1].replace(/^(agrega|añade|servicio|producto)\s+/i,"").trim();
+  p={tipo:"servicio",nombre:nombre.charAt(0).toUpperCase()+nombre.slice(1),precio:mPrecio[2],texto:"Servicio «"+nombre+"» — $"+mPrecio[2]};}
+ else p={tipo:"regla",valor:f,texto:"Regla/nota: "+f};
+ parsePendiente=p;
+ let campos="";
+ if(p.tipo==="servicio")campos='<label>Nombre</label><input id="p_nombre" value="'+esc(p.nombre)+'"><label>Precio $</label><input id="p_precio" inputmode="decimal" value="'+esc(p.precio)+'">';
+ else campos='<label>Texto (puedes corregirlo)</label><input id="p_valor" value="'+esc(p.valor)+'">';
+ $("#e_parse").innerHTML='<div class="item"><b>Entendí esto:</b><p>'+esc(p.texto)+'</p>'+campos
+  +'<button class="btn primary" onclick="confirmarParse()">✅ Sí, guárdalo</button>'
+  +'<button class="btn" onclick="document.getElementById(\'e_parse\').innerHTML=\'\'">✖️ No, cancelar</button></div>';
+}
+function confirmarParse(){const p=parsePendiente;if(!p)return;
+ if(p.tipo==="servicio"){const nombre=$("#p_nombre").value.trim(),precio=$("#p_precio").value.trim();
+  const ex=S.servicios.find(s=>s.nombre.toLowerCase()===nombre.toLowerCase());
+  if(ex)ex.precio=precio;else S.servicios.push({id:uid(),nombre,precio,desc:""});toast("✅ Servicio guardado: "+nombre);}
+ else if(p.tipo==="horario"){S.negocio.horario=$("#p_valor").value.trim();toast("✅ Horario guardado");}
+ else if(p.tipo==="tono"){S.negocio.tono=$("#p_valor").value.trim();toast("✅ Tono guardado");}
+ else{S.negocio.reglas=(S.negocio.reglas?S.negocio.reglas+"\n":"")+$("#p_valor").value.trim();toast("✅ Regla guardada");}
+ guardar();sincronizar();parsePendiente=null;render();}
+window.__dictado=function(texto,error){
+ if(error){toast("🎤 "+error+" — puedes escribir con el teclado");return;}
+ if(texto){const el=$("#e_frase");if(el){el.value=texto;interpretarFrase();}toast("🎤 Te escuché");}
+};
+function dictar(){
+ if(window.EmpleadoNative&&typeof window.EmpleadoNative.dictar==="function"){try{window.EmpleadoNative.dictar();toast("🎤 Habla ahora…");return;}catch(e){}}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("Este navegador no dicta por voz. Escribe con el teclado, funciona igual.");return;}
+ try{recog=new SR();recog.lang="es-MX";recog.interimResults=false;
+  recog.onresult=e=>{const t=e.results[0][0].transcript;window.__dictado(t,null);};
+  recog.onerror=e=>{window.__dictado(null,e.error==="not-allowed"?"Permiso de micrófono negado. Actívalo en ajustes del navegador":"No te escuché bien");};
+  recog.start();toast("🎤 Habla ahora…");}catch(e){toast("No se pudo abrir el micrófono");}
+}
+function probarMicrofono(){
+ if(window.EmpleadoNative&&typeof window.EmpleadoNative.dictar==="function"){toast("🎤 Micrófono de la app listo. Toca «Dictar por voz»");return;}
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{st.getTracks().forEach(t=>t.stop());toast("✅ Micrófono funcionando. Ya puedes dictar");beep(880);})
+  .catch(()=>toast("🎤 Sin permiso de micrófono. Toca Permitir cuando el celular pregunte, o escribe con el teclado"));
+ }else toast("Este navegador no da acceso al micrófono. Escribe con el teclado");
+}
+/* ---------- mensajes / empleado virtual ---------- */
+function saludo(){const n=S.negocio.nombre||"nuestro negocio";
+ if(S.negocio.tono==="formal")return "Buenas tardes, le atiende "+n+". ¿En qué puedo servirle?";
+ if(S.negocio.tono==="divertido")return "¡Hola, hola! 😄 Soy el empleado virtual de "+n+". ¿Qué se te ofrece?";
+ return "¡Hola! 😊 Soy el empleado virtual de "+n+". ¿En qué te ayudo?";}
+function listaServicios(){if(!S.servicios.length)return "Todavía no tengo servicios cargados; el dueño te confirma en un momento.";
+ return S.servicios.map(s=>"• "+s.nombre+": "+(s.precio?fmt$(s.precio)+" MXN":"por confirmar")+(s.desc?" ("+s.desc+")":"")).join("\n");}
+function responderEmpleado(q){
+ const low=q.toLowerCase(),n=S.negocio,g=giro();
+ const serv=S.servicios.find(s=>s.nombre&&low.includes(s.nombre.toLowerCase().split(" ")[0])&&s.nombre.length>2);
+ if(/(hola|buenas|buenos)/.test(low)&&low.length<30)return saludo();
+ if(/(precio|cuesta|cuánto|cuanto|vale|cobran|tarifa)/.test(low)){
+  if(serv)return serv.nombre+": "+(serv.precio?fmt$(serv.precio)+" MXN":"precio por confirmar con el dueño")+". ¿Quieres "+g.verbo+"?";
+  return "Estos son nuestros precios:\n"+listaServicios();}
+ if(/(horario|hora|abren|cierran|abierto)/.test(low))
+  return n.horario?"Nuestro horario es: "+n.horario+". ¿Quieres "+g.verbo+"?":"El horario está por confirmar; el dueño te lo confirma en un momento.";
+ if(/(dónde|donde|ubicación|ubicacion|dirección|direccion|llegar)/.test(low))
+  return n.ubicacion?"Estamos en: "+n.ubicacion+(n.ciudad?", "+n.ciudad:"")+". ¡Te esperamos!":"La ubicación está por confirmar; el dueño te la pasa en un momento.";
+ if(/(cita|agendar|agenda|pedido|apartar|reservar|visita|sesión|sesion|quiero)/.test(low))
+  return "¡Claro! Para "+g.verbo+" dime tu nombre, qué necesitas y qué día y hora te queda bien. El dueño confirma tu "+g.unidad+" en un momento. ✅";
+ if(/(pago|pagar|transferencia|tarjeta|efectivo)/.test(low))
+  return "El dueño te confirma la forma de pago al cerrar tu "+g.unidad+". Sin cargos sorpresa. 💰";
+ if(/(descuento|rebaja|oferta|promoción|promocion)/.test(low))
+  return "Los descuentos solo los autoriza el dueño. Le paso tu mensaje y te confirma. 🙏";
+ if(/(gracias)/.test(low))return "¡Con gusto! 😊 Aquí estoy para lo que necesites.";
+ if(serv)return serv.nombre+": "+(serv.precio?fmt$(serv.precio)+" MXN":"precio por confirmar")+". ¿Quieres "+g.verbo+"?";
+ return "Eso no lo tengo confirmado y no quiero inventarte. Se lo paso al dueño y te responde en un momento. 🙏\n\nMientras, puedo ayudarte con precios, horario, ubicación o para "+g.verbo+".";
+}
+function vMensajes(){
+ const basico=esBasico();
+ if(S.msgDia.fecha!==hoy()){S.msgDia={fecha:hoy(),n:0};guardar();}
+ let h='<div class="card"><h2>💬 Mensajes</h2><p class="mut">Prueba a tu empleado: pregúntale como cliente. Responde con los datos reales de tu negocio.</p>';
+ if(basico)h+='<div class="banner">🔒 Modo básico: mensajes limitados ('+S.msgDia.n+'/5 hoy). <button class="btn smallb goldb" onclick="go(\'negocio\')">Activar completo</button></div>';
+ h+='<div class="chat" id="chat">';
+ if(!S.mensajes.length)h+='<div class="msg bot">'+esc(saludo())+'</div>';
+ S.mensajes.forEach(m=>{h+='<div class="msg '+(m.de==="yo"?"me":"bot")+'">'+esc(m.texto)+'</div>';});
+ h+='</div><div class="chips">'+giro().faq.map(f=>'<button class="chip" onclick="preguntar(this.textContent)">'+esc(f)+'</button>').join("")+'</div>'
+ +'<label>Escribe como si fueras el cliente</label><textarea id="m_txt" placeholder="Ej. ¿Cuánto cuesta?"></textarea>'
+ +'<button class="btn primary" onclick="preguntar()">📩 Preguntarle a mi empleado</button>'
+ +'<button class="btn" onclick="S.mensajes=[];guardar();render()">🧹 Limpiar conversación</button></div>'
+ +'<div class="card"><h3>📲 Respuesta lista para WhatsApp</h3>'
+ +'<p class="small mut">WhatsApp automático solo con cuenta oficial y permiso del negocio; aquí la respuesta queda lista para enviar con un toque.</p>'
+ +'<label>WhatsApp del cliente (10 dígitos)</label><input id="m_wa" inputmode="tel" placeholder="833 000 0000">'
+ +'<label>Respuesta a enviar</label><textarea id="m_resp">'+esc(lastAnswer||saludo())+'</textarea>'
+ +'<button class="btn primary" onclick="enviarWA()">💬 Enviar por WhatsApp (un toque)</button>'
+ +'<button class="btn" onclick="copiarTexto(document.getElementById(\'m_resp\').value)">📋 Copiar respuesta</button>'
+ +'<h3>💰 Cobrar (recordatorio amable)</h3>'
+ +'<div class="row"><div><label>Monto $</label><input id="m_monto" inputmode="decimal" placeholder="150"></div>'
+ +'<div><label>Concepto</label><input id="m_concepto" placeholder="tu servicio"></div></div>'
+ +'<button class="btn goldb" onclick="cobrarWA()">💰 Generar recordatorio de pago</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+function preguntar(txt){
+ const q=(txt||($("#m_txt")||{}).value||"").trim();if(!q){toast("Escribe una pregunta");return;}
+ if(esBasico()&&S.msgDia.n>=5){toast("🔒 Límite del modo básico por hoy. Activa tu negocio para mensajes sin límite");return;}
+ S.msgDia.n++;S.mensajes.push({de:"yo",texto:q});
+ lastAnswer=responderEmpleado(q);S.mensajes.push({de:"bot",texto:lastAnswer});
+ if(S.mensajes.length>60)S.mensajes=S.mensajes.slice(-60);
+ guardar();beep(760);render();
+ const ch=$("#chat");if(ch)ch.scrollTop=ch.scrollHeight;
+}
+function enviarWA(){const num=$("#m_wa").value.trim();const txt=$("#m_resp").value;
+ if(!num.replace(/\D/g,"")){toast("Escribe el WhatsApp del cliente");return;}
+ window.open(waLink(num,txt),"_blank");}
+function cobrarWA(){const num=$("#m_wa").value.trim();const monto=$("#m_monto").value.trim();
+ const concepto=$("#m_concepto").value.trim()||"tu servicio";
+ const txt="Hola 😊 Te escribo de "+(S.negocio.nombre||"tu negocio")+". Te recuerdo con cariño el pago de "+(monto?fmt$(monto)+" MXN":"el monto acordado")+" por "+concepto+". Cuando puedas me confirmas, ¡gracias!";
+ $("#m_resp").value=txt;lastAnswer=txt;
+ if(num.replace(/\D/g,""))window.open(waLink(num,txt),"_blank");else toast("✅ Recordatorio listo. Escribe el WhatsApp y toca Enviar");}
+function copiarTexto(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("📋 Copiado"));else toast("Mantén presionado el texto para copiarlo");}
+/* ---------- agenda / pedidos ---------- */
+function vAgenda(){
+ if(esBasico())return gateBasico(giro().agenda);
+ const g=giro();
+ const opts=S.servicios.map(s=>'<option>'+esc(s.nombre)+'</option>').join("");
+ const lista=[...S.agenda].sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+ const deHoy=lista.filter(a=>a.fecha===hoy()&&a.estado!=="cancelada");
+ const prox=lista.filter(a=>a.fecha>hoy()&&a.estado!=="cancelada");
+ const pasadas=lista.filter(a=>a.fecha<hoy()||a.estado==="cancelada").slice(-8).reverse();
+ const item=a=>'<div class="item"><b>'+esc(a.cliente)+'</b> · '+esc(a.servicio)+'<br>'
+  +'<span class="mut">📅 '+fmtFecha(a.fecha)+' · 🕐 '+esc(a.hora||"hora por confirmar")+'</span> '
+  +'<span class="pill '+(a.estado==="confirmada"?"ok":a.estado==="cancelada"?"bad":"")+'">'+esc(a.estado)+'</span>'
+  +(a.nota?'<br><span class="small mut">'+esc(a.nota)+'</span>':"")
+  +'<div><button class="btn smallb" onclick="confirmarWA(\''+a.id+'\',\'antes\')">📩 Confirmar un día antes</button>'
+  +'<button class="btn smallb" onclick="confirmarWA(\''+a.id+'\',\'hoy\')">📩 Confirmar hoy</button></div>'
+  +'<div><button class="btn smallb" onclick="estadoAgenda(\''+a.id+'\',\'confirmada\')">✅ Confirmada</button>'
+  +'<button class="btn smallb" onclick="estadoAgenda(\''+a.id+'\',\'terminada\')">🏁 Terminada</button>'
+  +'<button class="btn smallb danger" onclick="estadoAgenda(\''+a.id+'\',\'cancelada\')">✖️ Cancelar</button></div></div>';
+ return '<div class="card"><h2>'+esc(g.agenda)+'</h2>'
+ +'<p class="small mut">Anti-plantones: manda la confirmación «un día antes» y «hoy» con un toque por WhatsApp. Los recordatorios automáticos con la app cerrada están <b>por conectar</b>; por ahora se envían con un toque, sin fingir.</p>'
+ +'<label>Nombre del cliente *</label><input id="a_cliente" placeholder="Nombre">'
+ +'<label>WhatsApp del cliente</label><input id="a_wa" inputmode="tel" placeholder="833 000 0000">'
+ +'<label>'+(S.negocio.giro==="comida"?"Pedido":"Servicio")+'</label>'+(opts?'<select id="a_servicio">'+opts+'</select>':'<input id="a_servicio" placeholder="Qué necesita">')
+ +'<div class="row"><div><label>Fecha</label><input id="a_fecha" type="date" value="'+hoy()+'"></div>'
+ +'<div><label>Hora</label><input id="a_hora" type="time"></div></div>'
+ +'<label>Nota (opcional)</label><input id="a_nota" placeholder="Ej. recoger en el local">'
+ +'<button class="btn primary" onclick="agregarAgenda()">➕ Guardar '+esc(g.unidad)+'</button></div>'
+ +'<div class="card"><h3>📌 Hoy ('+deHoy.length+')</h3>'+(deHoy.map(item).join("")||'<p class="mut">Nada para hoy todavía.</p>')
+ +'<h3>🔜 Próximos ('+prox.length+')</h3>'+(prox.map(item).join("")||'<p class="mut">Sin próximos.</p>')
+ +(pasadas.length?'<h3>🗂️ Anteriores</h3>'+pasadas.map(item).join(""):"")
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+}
+function agregarAgenda(){const cliente=$("#a_cliente").value.trim();if(!cliente){toast("Escribe el nombre del cliente");return;}
+ S.agenda.push({id:uid(),cliente,whatsapp:$("#a_wa").value.trim(),servicio:$("#a_servicio").value,fecha:$("#a_fecha").value||hoy(),hora:$("#a_hora").value,nota:$("#a_nota").value.trim(),estado:"pendiente"});
+ upsertCliente(cliente,$("#a_wa").value.trim(),"Agendó: "+$("#a_servicio").value);
+ guardar();sincronizar();toast("✅ Guardado en tu agenda");render();}
+function estadoAgenda(id,est){const a=S.agenda.find(x=>x.id===id);if(a)a.estado=est;guardar();sincronizar();render();}
+function confirmarWA(id,cuando){const a=S.agenda.find(x=>x.id===id);if(!a)return;
+ const g=giro();
+ const txt=cuando==="hoy"
+  ?"Hola "+a.cliente+" 😊 Te confirmamos tu "+g.unidad+" de HOY ("+a.servicio+") a las "+(a.hora||"hora acordada")+" en "+(S.negocio.nombre||"nuestro negocio")+". ¿Nos confirmas que vienes? ¡Gracias!"
+  :"Hola "+a.cliente+" 😊 Te recordamos tu "+g.unidad+" de mañana "+fmtFecha(a.fecha)+" ("+a.servicio+") a las "+(a.hora||"hora acordada")+" en "+(S.negocio.nombre||"nuestro negocio")+". ¿Nos confirmas? ¡Gracias!";
+ if(a.whatsapp)window.open(waLink(a.whatsapp,txt),"_blank");
+ else{copiarTexto(txt);toast("📋 Mensaje copiado (este cliente no tiene WhatsApp guardado)");}}
+/* ---------- cuentas ---------- */
+function sumaCuentas(tipo,desde){return S.cuentas.filter(c=>c.tipo===tipo&&c.fecha>=desde).reduce((s,c)=>s+(+c.monto||0),0);}
+function vCuentas(){
+ const h0=hoy(),sem=new Date(Date.now()-6*86400000).toISOString().slice(0,10),mes=h0.slice(0,8)+"01";
+ const vHoy=sumaCuentas("venta",h0),gHoy=sumaCuentas("gasto",h0);
+ const fiados=S.fiados.filter(f=>!f.pagado);
+ let h='<div class="card"><h2>💰 Cuentas</h2><div class="kpis">'
+ +'<div class="kpi"><div class="n">'+fmt$(vHoy)+'</div><div class="t">Ventas de hoy</div></div>'
+ +'<div class="kpi"><div class="n">'+fmt$(vHoy-gHoy)+'</div><div class="t">Corte de hoy (ventas − gastos)</div></div>'
+ +'<div class="kpi"><div class="n">'+fmt$(sumaCuentas("venta",sem))+'</div><div class="t">Ventas 7 días</div></div>'
+ +'<div class="kpi"><div class="n">'+fmt$(sumaCuentas("venta",mes))+'</div><div class="t">Ventas del mes</div></div></div>'
+ +'<button class="btn goldb" onclick="corteVoz()">🔊 Escuchar mi corte del día</button></div>';
+ if(!esBasico()){
+ h+='<div class="card"><h3>➕ Registrar movimiento</h3>'
+ +'<label>Tipo</label><select id="c_tipo"><option value="venta">💵 Venta</option><option value="gasto">🧾 Gasto</option></select>'
+ +'<label>Concepto</label><input id="c_concepto" placeholder="Ej. corte, pollo entero, renta…">'
+ +'<div class="row"><div><label>Monto $</label><input id="c_monto" inputmode="decimal" placeholder="150"></div>'
+ +'<div><label>Cliente (opcional)</label><input id="c_cliente" placeholder="Nombre"></div></div>'
+ +'<button class="btn primary" onclick="agregarCuenta()">💾 Guardar movimiento</button>'
+ +'<h3>📒 Fiado nuevo</h3><label>¿Quién debe?</label><input id="f_nombre" placeholder="Nombre">'
+ +'<div class="row"><div><label>¿Cuánto $?</label><input id="f_monto" inputmode="decimal"></div>'
+ +'<div><label>Su WhatsApp</label><input id="f_wa" inputmode="tel"></div></div>'
+ +'<button class="btn" onclick="agregarFiado()">📒 Anotar fiado</button></div>';
+ }else h+='<div class="banner">🔒 Modo básico: puedes ver tus cuentas. Activa tu negocio para registrar movimientos.</div>';
+ h+='<div class="card"><h3>📒 Fiados por cobrar ('+fiados.length+')</h3>';
+ h+=fiados.length?fiados.map(f=>'<div class="item"><b>'+esc(f.nombre)+'</b> debe <b class="gold">'+fmt$(f.monto)+'</b><br><span class="mut small">desde '+fmtFecha(f.desde)+'</span>'
+  +'<div><button class="btn smallb" onclick="recordarFiado(\''+f.id+'\')">💬 Recordar por WhatsApp</button>'
+  +'<button class="btn smallb" onclick="pagarFiado(\''+f.id+'\')">✅ Ya pagó</button></div></div>').join("")
+  :'<p class="mut">Nadie te debe. 🎉</p>';
+ const ult=[...S.cuentas].reverse().slice(0,15);
+ h+='<h3>🧾 Últimos movimientos</h3>'+(ult.length?ult.map(c=>'<div class="item">'+(c.tipo==="venta"?"💵":"🧾")+' <b>'+fmt$(c.monto)+'</b> · '+esc(c.concepto)+(c.cliente?" · "+esc(c.cliente):"")+'<br><span class="mut small">'+fmtFecha(c.fecha)+'</span></div>').join(""):'<p class="mut">Sin movimientos todavía.</p>')
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+function agregarCuenta(){const monto=parseFloat($("#c_monto").value);if(!monto||monto<=0){toast("Escribe el monto");return;}
+ const cli=$("#c_cliente").value.trim();
+ S.cuentas.push({id:uid(),tipo:$("#c_tipo").value,concepto:$("#c_concepto").value.trim()||"Movimiento",monto,fecha:hoy(),cliente:cli});
+ if(cli&&$("#c_tipo").value==="venta")upsertCliente(cli,"","Compra "+fmt$(monto),1);
+ guardar();sincronizar();toast("✅ Movimiento guardado");render();}
+function agregarFiado(){const nombre=$("#f_nombre").value.trim(),monto=parseFloat($("#f_monto").value);
+ if(!nombre||!monto){toast("Escribe quién y cuánto debe");return;}
+ S.fiados.push({id:uid(),nombre,monto,whatsapp:$("#f_wa").value.trim(),desde:hoy(),pagado:false});
+ guardar();sincronizar();toast("📒 Fiado anotado");render();}
+function recordarFiado(id){const f=S.fiados.find(x=>x.id===id);if(!f)return;
+ const txt="Hola "+f.nombre+" 😊 Te escribo de "+(S.negocio.nombre||"tu negocio")+". Te recuerdo con cariño tu saldo de "+fmt$(f.monto)+" MXN desde el "+fmtFecha(f.desde)+". Cuando puedas me confirmas, ¡gracias!";
+ if(f.whatsapp)window.open(waLink(f.whatsapp,txt),"_blank");else{copiarTexto(txt);toast("📋 Recordatorio copiado");}}
+function pagarFiado(id){const f=S.fiados.find(x=>x.id===id);if(!f)return;f.pagado=true;
+ S.cuentas.push({id:uid(),tipo:"venta",concepto:"Pago de fiado",monto:f.monto,fecha:hoy(),cliente:f.nombre});
+ guardar();sincronizar();toast("✅ Fiado cobrado");render();}
+function corteVoz(){const v=sumaCuentas("venta",hoy()),g=sumaCuentas("gasto",hoy());
+ const nAg=S.agenda.filter(a=>a.fecha===hoy()&&a.estado!=="cancelada").length;
+ const fi=S.fiados.filter(f=>!f.pagado).reduce((s,f)=>s+(+f.monto||0),0);
+ hablar("Corte del día de "+(S.negocio.nombre||"tu negocio")+". Ventas: "+v+" pesos. Gastos: "+g+" pesos. Quedan "+(v-g)+" pesos. Hoy tienes "+nAg+" en agenda. Fiados por cobrar: "+fi+" pesos.");}
+/* ---------- clientes ---------- */
+function upsertCliente(nombre,wa,nota,puntos){
+ let c=S.clientes.find(x=>x.nombre.toLowerCase()===nombre.toLowerCase());
+ if(!c){c={id:uid(),nombre,whatsapp:wa||"",puntos:0,historial:[]};S.clientes.push(c);}
+ if(wa)c.whatsapp=wa;if(puntos)c.puntos=(c.puntos||0)+puntos;
+ if(nota)c.historial.push({fecha:hoy(),nota});return c;}
+function vClientes(){
+ const umbral=Math.max(1,+S.cupon.umbral||10);
+ let h='<div class="card"><h2>👥 Clientes</h2>'
+ +'<label>Nombre</label><input id="cl_nombre" placeholder="Nombre del cliente">'
+ +'<label>WhatsApp</label><input id="cl_wa" inputmode="tel" placeholder="833 000 0000">'
+ +'<button class="btn primary" onclick="agregarCliente()">➕ Agregar cliente</button>'
+ +'<h3>🎟️ Cupón por puntos (lo defines tú)</h3>'
+ +'<div class="row"><div><label>Puntos para el premio</label><input id="cup_umbral" inputmode="numeric" value="'+umbral+'"></div>'
+ +'<div><label>Premio</label><input id="cup_premio" value="'+esc(S.cupon.premio)+'"></div></div>'
+ +'<button class="btn" onclick="guardarCupon()">💾 Guardar cupón</button>'
+ +'<p class="small mut">El premio cuesta llegar: pon un umbral que te convenga. Cada venta suma 1 punto.</p></div><div class="card">';
+ h+=S.clientes.length?S.clientes.map(c=>{const pct=Math.min(100,Math.round((c.puntos||0)/umbral*100));
+  return '<div class="item"><b>'+esc(c.nombre)+'</b>'+(c.whatsapp?' · <span class="mut">'+esc(c.whatsapp)+'</span>':"")
+  +'<br>⭐ '+(c.puntos||0)+' / '+umbral+' puntos para: '+esc(S.cupon.premio)
+  +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+  +'<div><button class="btn smallb" onclick="puntosCliente(\''+c.id+'\',1)">⭐ +1 punto</button>'
+  +(c.puntos>=umbral?'<button class="btn smallb goldb" onclick="canjearCupon(\''+c.id+'\')">🎟️ Canjear cupón</button>':"")
+  +(c.whatsapp?'<button class="btn smallb" onclick="window.open(waLink(\''+esc(c.whatsapp)+'\',\'Hola '+esc(c.nombre)+' 😊 Te escribo de \'+(S.negocio.nombre||\'tu negocio\')+\'.\'),\'_blank\')">💬 WhatsApp</button>':"")
+  +'</div>'+(c.historial&&c.historial.length?'<div class="small mut">'+c.historial.slice(-4).reverse().map(x=>fmtFecha(x.fecha)+" · "+esc(x.nota)).join("<br>")+'</div>':"")
+  +'</div>';}).join(""):'<p class="mut">Todavía no tienes clientes guardados. Se agregan solos al agendar o vender.</p>';
+ h+='<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+function agregarCliente(){const n=$("#cl_nombre").value.trim();if(!n){toast("Escribe el nombre");return;}
+ upsertCliente(n,$("#cl_wa").value.trim(),"Cliente registrado");guardar();sincronizar();toast("✅ Cliente guardado");render();}
+function guardarCupon(){S.cupon.umbral=Math.max(1,parseInt($("#cup_umbral").value)||10);S.cupon.premio=$("#cup_premio").value.trim()||"Premio por confirmar";guardar();toast("✅ Cupón guardado");render();}
+function puntosCliente(id,d){const c=S.clientes.find(x=>x.id===id);if(c)c.puntos=Math.max(0,(c.puntos||0)+d);guardar();render();}
+function canjearCupon(id){const c=S.clientes.find(x=>x.id===id);if(!c)return;
+ c.puntos=Math.max(0,c.puntos-(+S.cupon.umbral||10));c.historial.push({fecha:hoy(),nota:"Canjeó cupón: "+S.cupon.premio});
+ guardar();toast("🎟️ Cupón canjeado para "+c.nombre);render();}
+/* ---------- cotización ---------- */
+let partidas=[{concepto:"",monto:""}];
+function vCotizacion(){
+ if(esBasico())return gateBasico("Cotización");
+ return '<div class="card"><h2>🧾 Cotización bonita</h2>'
+ +'<label>Cliente</label><input id="q_cliente" placeholder="Nombre del cliente">'
+ +'<label>Concepto general</label><input id="q_concepto" placeholder="Ej. Servicio completo">'
+ +'<h3>Partidas</h3><div id="q_partidas"></div>'
+ +'<button class="btn" onclick="agregarPartida()">➕ Agregar partida</button>'
+ +'<label>Nota (opcional)</label><input id="q_nota" placeholder="Ej. Vigencia 15 días">'
+ +'<button class="btn primary" onclick="dibujarCotizacion()">🎨 Generar imagen (incluida)</button>'
+ +'<button class="btn goldb" onclick="cotizacionPremium()">⭐ Cotización premium (5 créditos)</button>'
+ +'<p class="small mut">La cotización normal va incluida en tu mensualidad y no gasta créditos. La premium es un extra con diseño dorado especial.</p>'
+ +'<canvas id="q_canvas" class="art" width="900" height="1150" style="display:none"></canvas>'
+ +'<button class="btn goldb" id="q_descargar" style="display:none" onclick="descargarCanvas(\'q_canvas\',\'cotizacion.png\')">⬇️ Descargar imagen PNG</button>'
+ +'<button class="btn" id="q_compartir" style="display:none" onclick="compartirCanvas(\'q_canvas\',\'Cotización de \'+(S.negocio.nombre||\'mi negocio\'))">📲 Compartir</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+}
+function postCotizacion(){pintarPartidas();}
+function pintarPartidas(){const el=$("#q_partidas");if(!el)return;
+ el.innerHTML=partidas.map((p,i)=>'<div class="row"><div style="flex:2"><input id="qp_c_'+i+'" placeholder="Concepto" value="'+esc(p.concepto)+'"></div>'
+ +'<div><input id="qp_m_'+i+'" inputmode="decimal" placeholder="$" value="'+esc(p.monto)+'"></div>'
+ +'<button class="iconbtn" aria-label="Quitar partida" onclick="quitarPartida('+i+')">✖️</button></div>').join("");}
+function leerPartidas(){partidas=partidas.map((p,i)=>({concepto:(($("#qp_c_"+i)||{}).value||"").trim(),monto:(($("#qp_m_"+i)||{}).value||"").trim()}));}
+function agregarPartida(){leerPartidas();partidas.push({concepto:"",monto:""});pintarPartidas();}
+function quitarPartida(i){leerPartidas();partidas.splice(i,1);if(!partidas.length)partidas=[{concepto:"",monto:""}];pintarPartidas();}
+function fondoCanvas(ctx,W,H,titulo){
+ const gr=ctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#0b1220");gr.addColorStop(1,"#16233f");
+ ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#f5c542";ctx.fillRect(0,0,W,14);ctx.fillRect(0,H-14,W,14);
+ ctx.textAlign="center";ctx.fillStyle="#f5c542";ctx.font="900 54px system-ui,Arial";
+ ctx.fillText(titulo,W/2,110);
+ ctx.fillStyle="#f4f7ff";ctx.font="800 44px system-ui,Arial";
+ ctx.fillText(S.negocio.nombre||"Mi negocio",W/2,175);
+ ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";
+ const sub=[S.negocio.ciudad,S.negocio.whatsapp?"WhatsApp "+S.negocio.whatsapp:"",S.negocio.horario].filter(Boolean).join(" · ");
+ ctx.fillText(sub,W/2,222);
+}
+let premiumCot=false;
+async function cotizacionPremium(){
+ if(!await gastarCreditos(5,"Cotización premium"))return;
+ premiumCot=true;dibujarCotizacion();premiumCot=false;
+}
+function dibujarCotizacion(){
+ leerPartidas();
+ const cv=$("#q_canvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+ fondoCanvas(ctx,W,H,premiumCot?"⭐ COTIZACIÓN PREMIUM":"🧾 COTIZACIÓN");
+ if(premiumCot){ctx.strokeStyle="#f5c542";ctx.lineWidth=10;ctx.strokeRect(24,24,W-48,H-48);}
+ ctx.textAlign="left";ctx.fillStyle="#f4f7ff";ctx.font="700 36px system-ui,Arial";
+ ctx.fillText("Cliente: "+($("#q_cliente").value.trim()||"—"),70,300);
+ ctx.font="400 34px system-ui,Arial";ctx.fillStyle="#a9b8d8";
+ ctx.fillText($("#q_concepto").value.trim()||"",70,352);
+ ctx.fillText("Fecha: "+fmtFecha(hoy()),70,402);
+ let y=480,total=0;ctx.font="400 36px system-ui,Arial";
+ partidas.filter(p=>p.concepto||p.monto).forEach(p=>{
+  ctx.fillStyle="#f4f7ff";ctx.textAlign="left";ctx.fillText("• "+(p.concepto||"Partida"),70,y);
+  ctx.textAlign="right";ctx.fillStyle="#f5c542";
+  ctx.fillText(p.monto?fmt$(p.monto):"por confirmar",W-70,y);
+  total+=parseFloat(p.monto)||0;y+=62;});
+ ctx.strokeStyle="#2a3d66";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(70,y+6);ctx.lineTo(W-70,y+6);ctx.stroke();
+ ctx.textAlign="left";ctx.fillStyle="#f4f7ff";ctx.font="900 46px system-ui,Arial";ctx.fillText("TOTAL",70,y+84);
+ ctx.textAlign="right";ctx.fillStyle="#22c55e";ctx.fillText(fmt$(total)+" MXN",W-70,y+84);
+ const nota=$("#q_nota").value.trim();
+ if(nota){ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 30px system-ui,Arial";ctx.fillText(nota,W/2,y+160);}
+ ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 27px system-ui,Arial";
+ ctx.fillText("Tu Empleado Virtual · © 2026 Héctor Valencia",W/2,H-52);
+ const fin=()=>{cv.style.display="block";$("#q_descargar").style.display="flex";$("#q_compartir").style.display="flex";
+  cv.scrollIntoView({behavior:"smooth"});toast("🎨 Cotización lista");};
+ if(S.negocio.logo){const img=new Image();img.onload=()=>{ctx.save();ctx.beginPath();ctx.arc(W/2,1010,52,0,7);ctx.clip();ctx.drawImage(img,W/2-52,958,104,104);ctx.restore();fin();};img.onerror=fin;img.src=S.negocio.logo;}
+ else fin();
+}
+function descargarCanvas(id,nombre){const cv=document.getElementById(id);if(!cv)return;
+ const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=nombre;a.click();toast("⬇️ Imagen descargada");}
+async function compartirCanvas(id,titulo){const cv=document.getElementById(id);if(!cv)return;
+ try{const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  const file=new File([blob],"imagen.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:titulo,files:[file]});return;}
+  throw new Error("no share");
+ }catch(e){descargarCanvas(id,"imagen.png");toast("Se descargó la imagen para que la compartas");}}
+/* ---------- QR ---------- */
+function idCorto(){return (S.negocio.id||"demo").replace(/^neg-/,"").slice(0,10);}
+function enlaceNegocio(){return SITE+"?negocio="+encodeURIComponent(idCorto());}
+function vQR(){
+ return '<div class="card" style="text-align:center"><h2>📲 Mi QR</h2>'
+ +'<p class="mut">Ponlo en tu local: tus clientes lo escanean y llegan a tu negocio.</p>'
+ +'<div id="qrbox"></div>'
+ +'<p class="small" style="word-break:break-all">'+esc(enlaceNegocio())+'</p>'
+ +'<button class="btn" onclick="copiarTexto(enlaceNegocio())">📋 Copiar enlace</button>'
+ +'<button class="btn primary" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Conoce \'+(S.negocio.nombre||\'mi negocio\')+\': \'+enlaceNegocio()),\'_blank\')">💬 Compartir por WhatsApp</button>'
+ +'<button class="btn goldb" onclick="cartelQR()">🖼️ Generar cartel descargable</button>'
+ +'<canvas id="qr_canvas" class="art" width="900" height="1200" style="display:none"></canvas>'
+ +'<button class="btn" id="qr_descargar" style="display:none" onclick="descargarCanvas(\'qr_canvas\',\'cartel-qr.png\')">⬇️ Descargar cartel PNG</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+}
+function postQR(){const box=$("#qrbox");if(!box)return;
+ if(window.QRCode){try{new QRCode(box,{text:enlaceNegocio(),width:240,height:240,correctLevel:QRCode.CorrectLevel.M});return;}catch(e){}}
+ box.innerHTML='<div style="color:#111;padding:10px"><b>QR no cargó (sin internet).</b><br>Usa este enlace:<br><span style="word-break:break-all">'+esc(enlaceNegocio())+'</span></div>';}
+function cartelQR(){
+ const cv=$("#qr_canvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+ fondoCanvas(ctx,W,H,"📲 ESCANÉAME");
+ ctx.textAlign="center";ctx.fillStyle="#f4f7ff";ctx.font="700 38px system-ui,Arial";
+ ctx.fillText("Precios, horario y "+giro().unidad,W/2,300);
+ ctx.fillStyle="#fff";const bx=W/2-260,by=360,bs=520;
+ ctx.beginPath();ctx.roundRect(bx,by,bs,bs,28);ctx.fill();
+ const src=$("#qrbox canvas")||$("#qrbox img");
+ const fin=()=>{ctx.fillStyle="#a9b8d8";ctx.font="400 29px system-ui,Arial";
+  ctx.fillText(enlaceNegocio(),W/2,by+bs+70);
+  ctx.fillText("Tu Empleado Virtual · © 2026 Héctor Valencia",W/2,H-52);
+  cv.style.display="block";$("#qr_descargar").style.display="flex";cv.scrollIntoView({behavior:"smooth"});toast("🖼️ Cartel listo");};
+ if(src){try{ctx.drawImage(src,bx+30,by+30,bs-60,bs-60);}catch(e){}
+  fin();}
+ else{ctx.fillStyle="#111";ctx.font="700 32px system-ui,Arial";
+  ctx.fillText("Abre este enlace:",W/2,by+240);ctx.font="400 28px system-ui,Arial";
+  ctx.fillText(enlaceNegocio(),W/2,by+300);fin();}
+}
+/* ---------- referidos ---------- */
+function vReferidos(){
+ const cod=S.negocio.codigoReferido||"";
+ return '<div class="card"><h2>🎁 Referidos</h2>'
+ +'<p>Invita a otro negocio: cuando se active, <b class="gold">tú ganas un mes de descuento</b>. Así de simple.</p>'
+ +(cod?'<p>Tu código:</p><p class="bigprice" style="text-align:center">'+esc(cod)+'</p>'
+   +'<button class="btn" onclick="copiarTexto(\''+esc(cod)+'\')">📋 Copiar mi código</button>'
+   +'<button class="btn primary" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Te invito a Tu Empleado Virtual 🤖 Descarga gratis y prueba 7 días. Usa mi código \'+S.negocio.codigoReferido+\': \'+SITE),\'_blank\')">💬 Invitar por WhatsApp</button>'
+  :'<div class="banner">Tu código de referido se genera al registrar tu negocio con el servidor conectado. '+(S.negocio.registrado?"Se sincroniza en cuanto haya conexión.":"Registra tu negocio para tener el tuyo.")+'</div>'
+   +(S.negocio.registrado?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio</button>'))
+ +'<div id="ref_estado"><p class="mut">Consultando tu estado…</p></div>'
+ +'<h3>📜 Reglas claras</h3><p class="small">• El descuento es de un mes y se aplica cuando tu referido paga su activación.<br>• Un código por negocio; no vale referirte a ti mismo ni crear negocios falsos.<br>• Si hay abuso, el dueño puede cancelar el descuento. Sin letras chiquitas escondidas.</p>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>'+bannerServidor();
+}
+async function postReferidos(){const el=$("#ref_estado");if(!el||!S.negocio.id)return;
+ try{const r=await rpc("empleado_referido_estado",{p_id:S.negocio.id});
+  if(r){if(r.codigo&&!S.negocio.codigoReferido){S.negocio.codigoReferido=r.codigo;guardar();}
+   el.innerHTML='<div class="kpis"><div class="kpi"><div class="n">'+(r.referidos||0)+'</div><div class="t">Negocios referidos</div></div>'
+   +'<div class="kpi"><div class="n">'+(r.descuento_disponible?"1 mes":"—")+'</div><div class="t">Descuento disponible</div></div></div>';}
+ }catch(e){el.innerHTML='<p class="mut">Estado por conectar: se consulta cuando haya servidor.</p>';}}
+/* ---------- mi negocio / sync / activación ---------- */
+function datosSync(){const c=JSON.parse(JSON.stringify(S));delete c.paseLibre;delete c.demo;return c;}
+async function sincronizar(silencioso){
+ if(!S.negocio.id||S.demo)return false;
+ try{await rpc("empleado_sincronizar",{p_id:S.negocio.id,p_datos:datosSync()});
+  S.colaSync=false;guardar();if(!silencioso)toast("☁️ Respaldo sincronizado");return true;}
+ catch(e){S.colaSync=true;guardar();if(!silencioso)toast("📴 Sin conexión: queda en cola y se sincroniza al volver internet");return false;}
+}
+function vNegocio(){
+ const n=S.negocio,c=S.config,p=planActual();
+ return '<div class="card"><h2>⚙️ Mi negocio</h2><p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":"")+'">'+esc(p.texto)+'</span></p>'
+ +bannerServidor()
+ +'<label>Nombre</label><input id="n_nombre" value="'+esc(n.nombre)+'">'
+ +'<label>Giro</label><select id="n_giro">'+Object.keys(GIROS).map(k=>'<option value="'+k+'"'+(n.giro===k?" selected":"")+'>'+esc(GIROS[k].nombre)+'</option>').join("")+'</select>'
+ +'<div class="row"><div><label>WhatsApp</label><input id="n_wa" inputmode="tel" value="'+esc(n.whatsapp)+'"></div>'
+ +'<div><label>Ciudad</label><input id="n_ciudad" value="'+esc(n.ciudad)+'"></div></div>'
+ +'<label>Correo</label><input id="n_correo" type="email" value="'+esc(n.correo)+'">'
+ +'<label>Horario</label><input id="n_horario" value="'+esc(n.horario)+'" placeholder="Ej. Lun a sáb 10:00–17:00">'
+ +'<label>Ubicación (texto)</label><input id="n_ubic" value="'+esc(n.ubicacion)+'">'
+ +'<label>Logo de tu negocio (imagen de tu celular)</label><input id="n_logo" type="file" accept="image/*" onchange="subirLogo(this)">'
+ +(n.logo?'<p><img src="'+n.logo+'" alt="Logo" style="width:80px;height:80px;border-radius:16px;object-fit:cover"></p>':"")
+ +'<button class="btn primary" onclick="guardarNegocio()">💾 Guardar datos</button>'
+ +'<button class="btn" onclick="go(\'servicios\')">🧺 Servicios y precios</button></div>'
+ +'<div class="card"><h3>🔑 Activar con código</h3>'
+ +'<p class="small mut">Si Héctor te dio un código de activación, escríbelo aquí. El código es único para tu negocio, no se comparte.</p>'
+ +'<label>Código de activación</label><input id="n_codigo" placeholder="Ej. HV-XXXX-XXXX" style="text-transform:uppercase">'
+ +'<button class="btn goldb" onclick="activarCodigo()">🔑 Activar mi negocio</button>'
+ +preciosHTML()
+ +'<h3>💳 Cómo pagar</h3>'
+ +(c.enlace_pago?'<a class="btn primary" href="'+esc(c.enlace_pago)+'" target="_blank" rel="noopener">💳 Pagar en línea</a>':"")
+ +(c.transferencia?'<p>Transferencia: <b>'+esc(c.transferencia)+'</b></p>':"")
+ +(!c.enlace_pago&&!c.transferencia?'<p>Datos de cobro: <b>por confirmar</b> con Héctor.</p>':"")
+ +(c.whatsapp_hector?'<button class="btn" onclick="window.open(waLink(\''+esc(c.whatsapp_hector)+'\',\'Hola Héctor, quiero activar Tu Empleado Virtual para \'+(S.negocio.nombre||\'mi negocio\')+\'.\'),\'_blank\')">💬 WhatsApp a Héctor</button>':'<p class="small mut">Pídele a Héctor tu código de activación al pagar.</p>')
+ +'</div>'
+ +creditosHTML()
+ +'<div class="card"><h3>☁️ Respaldo y modo sin internet</h3>'
+ +'<p class="small mut">Todo funciona sin internet en este celular. '+(S.colaSync?"⏳ Hay cambios en cola: se sincronizan al volver la conexión.":"✅ Sin cambios pendientes de sincronizar.")+'</p>'
+ +'<button class="btn" onclick="sincronizar()">☁️ Sincronizar ahora</button>'
+ +'<button class="btn" onclick="exportarRespaldo()">⬇️ Exportar respaldo (JSON)</button>'
+ +'<label>Importar respaldo</label><input type="file" accept="application/json,.json" onchange="importarRespaldo(this)">'
+ +'<button class="btn" onclick="restaurarServidor()">☁️ Restaurar desde el servidor</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+}
+function guardarNegocio(){const n=S.negocio;
+ n.nombre=$("#n_nombre").value.trim()||n.nombre;n.giro=$("#n_giro").value;
+ n.whatsapp=$("#n_wa").value.trim();n.ciudad=$("#n_ciudad").value.trim();
+ n.correo=$("#n_correo").value.trim();n.horario=$("#n_horario").value.trim();n.ubicacion=$("#n_ubic").value.trim();
+ guardar();sincronizar(true);toast("✅ Datos guardados");render();}
+function subirLogo(input){const f=input.files&&input.files[0];if(!f)return;
+ const img=new Image();const url=URL.createObjectURL(f);
+ img.onload=()=>{const cv=document.createElement("canvas");const max=256;
+  const esc2=Math.min(1,max/Math.max(img.width,img.height));
+  cv.width=Math.round(img.width*esc2);cv.height=Math.round(img.height*esc2);
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  S.negocio.logo=cv.toDataURL("image/jpeg",.82);URL.revokeObjectURL(url);
+  guardar();toast("✅ Logo guardado");render();};
+ img.onerror=()=>toast("No se pudo leer esa imagen");img.src=url;}
+async function activarCodigo(){const cod=$("#n_codigo").value.trim().toUpperCase();
+ if(!cod){toast("Escribe tu código");return;}
+ if(!S.negocio.id){toast("Primero registra tu negocio");go("registro");return;}
+ try{const r=await rpc("empleado_activar_con_codigo",{p_id:S.negocio.id,p_codigo:cod});
+  if(r&&r.ok){S.negocio.activoHasta=r.activo_hasta||S.negocio.activoHasta;S.negocio.estado="activo";guardar();
+   toast("🎉 "+(r.mensaje||"¡Negocio activado!"));render();}
+  else toast("⚠️ "+((r&&r.mensaje)||"Código no válido"));
+ }catch(e){toast("📴 Servidor por conectar: inténtalo cuando haya conexión");}
+}
+function exportarRespaldo(){const blob=new Blob([JSON.stringify(datosSync(),null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respaldo-mi-negocio.json";a.click();
+ toast("⬇️ Respaldo descargado");}
+function importarRespaldo(input){const f=input.files&&input.files[0];if(!f)return;
+ f.text().then(t=>{try{const d=JSON.parse(t);const pase=S.paseLibre;
+  S=Object.assign(estadoInicial(),d);S.paseLibre=pase;guardar();toast("✅ Respaldo importado");render();}
+ catch(e){toast("⚠️ Ese archivo no es un respaldo válido");}});}
+async function restaurarServidor(){if(!S.negocio.id){toast("Primero registra tu negocio");return;}
+ try{const r=await rpc("empleado_respaldo",{p_id:S.negocio.id});
+  if(r&&r.negocio){const pase=S.paseLibre;S=Object.assign(estadoInicial(),r);S.paseLibre=pase;guardar();toast("☁️ Restaurado desde el servidor");render();}
+  else toast("No hay respaldo en el servidor todavía");
+ }catch(e){toast("📴 Servidor por conectar");}}
+/* ---------- créditos extra (solo extras, nunca lo básico) ---------- */
+function creditosIlimitados(){const t=planActual().tipo;return t==="dueno"||t==="demo"||t==="prueba";}
+function creditosHTML(){
+ const c=S.config,cr=S.creditos||{saldo:null,movimientos:[]};
+ let h='<div class="card"><h3>⭐ Créditos extra</h3>'
+ +'<p>Tu mensualidad incluye <b>todo lo básico</b>: mensajes, agenda, cuentas, clientes, cotización normal y QR. Eso <b>nunca gasta créditos</b>.</p>'
+ +'<p class="small">Los créditos son solo para extras: mensajes automáticos cuando se conecte WhatsApp oficial, cotización premium (5 créditos), anuncio a clientes (10 créditos), sucursal o empleado extra.</p>';
+ if(creditosIlimitados())h+='<p><span class="pill ok">'+(S.paseLibre?"👑 Pase libre: extras ilimitados sin cobro":"🎁 En prueba/demo: extras ilimitados sin cobro")+'</span></p>';
+ else h+='<p>Tu saldo: <span class="bigprice">'+(cr.saldo==null?"por conectar":cr.saldo)+'</span> créditos</p>';
+ h+='<div class="row"><div class="kpi"><div class="n">50</div><div class="t">créditos · '+fmt$(c.precio_creditos_50||49)+' MXN</div></div>'
+ +'<div class="kpi"><div class="n">150</div><div class="t">créditos · '+fmt$(c.precio_creditos_150||99)+' MXN</div></div></div>'
+ +'<h3>💳 Cómo comprar</h3>'
+ +(c.enlace_pago?'<a class="btn primary" href="'+esc(c.enlace_pago)+'" target="_blank" rel="noopener">💳 Comprar créditos en línea</a>':"")
+ +(c.transferencia?'<p>Transferencia: <b>'+esc(c.transferencia)+'</b>. Al confirmar tu pago, Héctor abona tus créditos.</p>':"")
+ +(!c.enlace_pago&&!c.transferencia?'<p>Datos de cobro: <b>por confirmar</b> con Héctor. Al confirmar tu pago, él abona tus créditos a tu negocio.</p>':"")
+ +(c.whatsapp_hector?'<button class="btn" onclick="window.open(waLink(\''+esc(c.whatsapp_hector)+'\',\'Hola Héctor, quiero comprar créditos para \'+(S.negocio.nombre||\'mi negocio\')+\'.\'),\'_blank\')">💬 Pedir créditos por WhatsApp</button>':"")
+ +'<h3>📣 Anuncio a clientes (10 créditos)</h3>'
+ +'<label>Texto de tu anuncio</label><textarea id="cr_anuncio" placeholder="Ej. ¡Este fin de semana tenemos promoción!"></textarea>'
+ +'<button class="btn goldb" onclick="anuncioClientes()">📣 Enviar anuncio (10 créditos)</button>'
+ +'<p class="small mut">Se prepara listo para compartir por WhatsApp con un toque. El envío automático llegará con WhatsApp oficial.</p>';
+ if(cr.movimientos&&cr.movimientos.length){
+  h+='<h3>🧾 Historial de créditos</h3><div class="scrollx"><table><tr><th>Fecha</th><th>Movimiento</th><th>Detalle</th></tr>'
+  +cr.movimientos.slice(0,15).map(m=>'<tr><td>'+fmtFecha(m.creado)+'</td><td>'+esc(m.tipo)+' '+(m.cantidad>0?"+":"")+esc(m.cantidad)+'</td><td>'+esc(m.nota||"")+'</td></tr>').join("")
+  +'</table></div>';
+ }
+ return h+'</div>';
+}
+async function postNegocio(){
+ if(!S.negocio.id||S.demo)return;
+ try{const r=await rpc("empleado_creditos_estado",{p_id:S.negocio.id});
+  if(r){S.creditos={saldo:r.saldo,movimientos:r.movimientos||[]};guardar();
+   if(view==="negocio")render();}
+ }catch(e){}
+}
+async function gastarCreditos(cantidad,concepto){
+ if(creditosIlimitados()){toast("⭐ Extra incluido en tu prueba/pase libre, sin cobro");return true;}
+ if(!S.negocio.id){toast("Primero registra tu negocio");go("registro");return false;}
+ if(!confirm("Este extra cuesta "+cantidad+" créditos ("+concepto+"). ¿Lo hacemos?"))return false;
+ try{const r=await rpc("empleado_gastar_creditos",{p_id:S.negocio.id,p_cantidad:cantidad,p_concepto:concepto});
+  if(r&&r.ok){S.creditos.saldo=r.saldo;guardar();toast("⭐ Listo. Te quedan "+r.saldo+" créditos");return true;}
+  toast("⚠️ "+((r&&r.mensaje)||"No tienes créditos suficientes")+". Compra un paquete en Mi negocio ⭐");
+  go("negocio");return false;
+ }catch(e){toast("📴 Servidor por conectar: los extras con créditos necesitan conexión para validar tu saldo");return false;}
+}
+async function anuncioClientes(){
+ const txt=($("#cr_anuncio")||{}).value.trim();
+ if(!txt){toast("Escribe tu anuncio primero");return;}
+ if(!await gastarCreditos(10,"Anuncio a clientes"))return;
+ const msg="📣 "+(S.negocio.nombre||"Mi negocio")+": "+txt;
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+async function adminCreditos(id,i){
+ const cantidad=parseInt(($("#cr_cant_"+i)||{}).value)||50;
+ const monto=parseFloat(($("#cr_monto_"+i)||{}).value)||null;
+ if(!confirm("¿Ya confirmaste el pago? Se abonarán "+cantidad+" créditos a este negocio."))return;
+ try{const r=await rpc("empleado_admin_creditos",{p_pin_hash:ownerHash,p_id:id,p_cantidad:cantidad,p_monto:monto,p_nota:"Compra de créditos"});
+  if(r&&r.ok){toast("⭐ Créditos abonados. Saldo: "+r.saldo);cargarPanel();}
+  else toast("⚠️ No se pudo abonar");
+ }catch(e){toast("📴 Servidor por conectar");}
+}
+/* ---------- demos separadas ---------- */
+function vDemos(){
+ return '<div class="card"><h2>🧪 Demostraciones</h2><p class="mut">Dos negocios reales de ejemplo, <b>por separado</b>. Entrar a una demo no toca tu negocio: al salir, todo vuelve como estaba.</p></div>'
+ +'<div class="card" style="border-color:#f472b6"><h2>🐶 ConsentiDogs Tampico</h2><p><span class="pill">DEMOSTRACIÓN</span></p>'
+ +'<p>Estética canina · Tampico<br>🕐 Lun a sáb 10:00–17:00<br>💲 Precios: por confirmar</p>'
+ +'<button class="btn primary" onclick="entrarDemo(\'consentidogs\')">▶️ Probar demo ConsentiDogs</button></div>'
+ +'<div class="card" style="border-color:#fb923c"><h2>🍗 Pollos EL CORDERO</h2><p><span class="pill">DEMOSTRACIÓN</span></p>'
+ +'<p>Pollos rostizados, pedidos para recoger<br>🕐 Mié a dom 11:00–17:00<br>💲 Entero $180 · Medio $100</p>'
+ +'<button class="btn primary" onclick="entrarDemo(\'pollos\')">▶️ Probar demo Pollos EL CORDERO</button></div>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button>';
+}
+function entrarDemo(cual){
+ if(!S.demo){try{localStorage.setItem("tev_backup",JSON.stringify(S));}catch(e){}}
+ const base=estadoInicial();base.sonido=S.sonido;base.paseLibre=S.paseLibre;base.config=S.config;base.demo=cual;
+ if(cual==="consentidogs"){
+  base.negocio=Object.assign(base.negocio,{id:"demo-consentidogs",nombre:"ConsentiDogs Tampico",giro:"citas",ciudad:"Tampico",horario:"Lun a sáb 10:00–17:00",registrado:true,estado:"demo"});
+  base.servicios=[{id:uid(),nombre:"Baño",precio:"",desc:"precio por confirmar"},{id:uid(),nombre:"Corte",precio:"",desc:"precio por confirmar"},{id:uid(),nombre:"Baño y corte",precio:"",desc:"precio por confirmar"}];
+ }else{
+  base.negocio=Object.assign(base.negocio,{id:"demo-pollos",nombre:"Pollos EL CORDERO",giro:"comida",ciudad:"Tampico",horario:"Mié a dom 11:00–17:00",ubicacion:"Pedidos solo para recoger",registrado:true,estado:"demo"});
+  base.servicios=[{id:uid(),nombre:"Pollo entero",precio:"180",desc:"para recoger"},{id:uid(),nombre:"Medio pollo",precio:"100",desc:"para recoger"}];
+ }
+ S=base;guardar();toast("🧪 DEMOSTRACIÓN: "+S.negocio.nombre);go("inicio");
+}
+function salirDemo(){
+ try{const raw=localStorage.getItem("tev_backup");
+  if(raw){S=JSON.parse(raw);localStorage.removeItem("tev_backup");}
+  else{S=estadoInicial();}
+ }catch(e){S=estadoInicial();}
+ guardar();toast("✅ Saliste de la demo. Tu negocio está como estaba");go("inicio");
+}
+/* ---------- panel dueño Héctor ---------- */
+let duenoEstado=null, panelData=null; // null=consultando, true=hay dueño, false=sin reclamar, "local"=sin servidor
+function vDueno(){
+ if(ownerHash)return vPanel();
+ let h='<div class="card"><h2>👑 Panel del dueño</h2>'+bannerServidor();
+ if(duenoEstado===null)h+='<p class="mut">Consultando el servidor…</p>';
+ else if(duenoEstado===false){
+  h+='<div class="banner">⚠️ <b>Solo Héctor:</b> crea tu PIN de dueño (6 a 8 dígitos). Al crearlo, el registro de dueño se cierra para siempre y solo tú entras con ese PIN. No lo compartas ni lo mandes por chat.</div>'
+  +'<label>PIN nuevo (6–8 dígitos)</label><input id="d_pin1" type="password" inputmode="numeric" autocomplete="new-password">'
+  +'<label>Repite tu PIN</label><input id="d_pin2" type="password" inputmode="numeric" autocomplete="new-password">'
+  +'<button class="btn goldb" onclick="reclamarDueno()">👑 Crear mi PIN de dueño</button>';
+ }else if(duenoEstado==="local"){
+  h+='<div class="banner">📴 Servidor por conectar: el panel completo (negocios e ingresos) necesita el servidor. Puedes entrar en <b>modo local de esta sesión</b> con un PIN temporal para tu pase libre en este celular; cuando el servidor conecte, reclamas tu PIN definitivo aquí mismo.</div>'
+  +'<label>PIN de esta sesión (6–8 dígitos)</label><input id="d_pin1" type="password" inputmode="numeric">'
+  +'<button class="btn goldb" onclick="entrarLocal()">👑 Entrar en modo local</button>';
+ }else{
+  h+='<p class="mut">Escribe tu PIN de dueño. Sin el PIN correcto no se ve ningún dato.</p>'
+  +'<label>PIN de dueño</label><input id="d_pin1" type="password" inputmode="numeric" autocomplete="current-password">'
+  +'<button class="btn goldb" onclick="entrarDueno()">👑 Entrar a mi panel</button>';
+ }
+ h+='<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+async function postDueno(){if(ownerHash){cargarPanel();return;}
+ try{duenoEstado=await rpc("empleado_estado_dueno",{});duenoEstado=!!duenoEstado;}
+ catch(e){duenoEstado="local";}
+ if(view==="dueno"&&!ownerHash)render();}
+function pinValido(p){return /^\d{6,8}$/.test(p||"");}
+async function reclamarDueno(){
+ const p1=$("#d_pin1").value,p2=$("#d_pin2").value;
+ if(!pinValido(p1)){toast("El PIN debe ser de 6 a 8 dígitos");return;}
+ if(p1!==p2){toast("Los PIN no coinciden");return;}
+ const hash=await shaPin(p1);
+ try{const ok=await rpc("empleado_reclamar_dueno",{p_pin_hash:hash});
+  if(ok){ownerHash=hash;S.paseLibre=true;guardar();toast("👑 ¡Listo, Héctor! Panel reclamado y pase libre activo");render();}
+  else toast("⚠️ Ya hay un dueño reclamado");
+ }catch(e){toast("📴 Servidor por conectar: no se pudo reclamar");}
+}
+async function entrarDueno(){
+ const p=$("#d_pin1").value;if(!pinValido(p)){toast("PIN de 6 a 8 dígitos");return;}
+ const hash=await shaPin(p);
+ try{const ok=await rpc("empleado_es_dueno",{p_pin_hash:hash});
+  if(ok){ownerHash=hash;S.paseLibre=true;guardar();beep(880);toast("👑 Bienvenido, Héctor. Pase libre activo");render();}
+  else toast("⚠️ PIN incorrecto");
+ }catch(e){toast("📴 Servidor por conectar");}
+}
+async function entrarLocal(){
+ const p=$("#d_pin1").value;if(!pinValido(p)){toast("PIN de 6 a 8 dígitos");return;}
+ ownerHash=await shaPin(p);S.paseLibre=true;guardar();
+ toast("👑 Modo local: pase libre en este celular");render();
+}
+function salirPanel(){ownerHash=null;panelData=null;duenoEstado=null;toast("🔒 Panel cerrado");go("inicio");}
+async function cargarPanel(){
+ if(duenoEstado==="local"||serverOk===false){panelData=null;return;}
+ try{panelData=await rpc("empleado_panel",{p_pin_hash:ownerHash});
+  if(view==="dueno")render();}
+ catch(e){panelData=null;}
+}
+function vPanel(){
+ const c=S.config;let h='<div class="card"><h2>👑 Panel de Héctor</h2>'
+ +'<p><span class="pill ok">Pase libre total: todo gratis para ti</span></p>'+bannerServidor();
+ if(panelData&&panelData.totales){const t=panelData.totales;
+  h+='<div class="kpis">'
+  +'<div class="kpi"><div class="n">'+fmt$(t.ingreso_mes)+'</div><div class="t">Ingresos del mes</div></div>'
+  +'<div class="kpi"><div class="n">'+(t.descargas||0)+'</div><div class="t">Descargas</div></div>'
+  +'<div class="kpi"><div class="n">'+(t.registrados||0)+'</div><div class="t">Registrados</div></div>'
+  +'<div class="kpi"><div class="n">'+(t.activos||0)+'</div><div class="t">Activos</div></div>'
+  +'<div class="kpi"><div class="n">'+(t.prueba||0)+'</div><div class="t">En prueba</div></div>'
+  +'<div class="kpi"><div class="n">'+(t.vencidos||0)+'</div><div class="t">Vencidos</div></div>'
+  +'<div class="kpi"><div class="n">'+fmt$(t.creditos_vendidos_mes||0)+'</div><div class="t">Créditos vendidos (mes)</div></div></div>';
+ }else h+='<p class="mut">📴 Sin datos del servidor todavía (por conectar). En cuanto conecte, aquí ves ingresos, registrados y descargas.</p>';
+ h+='<button class="btn" onclick="cargarPanel();toast(\'Actualizando…\')">🔄 Actualizar datos</button></div>';
+ if(panelData&&panelData.vencen_semana&&panelData.vencen_semana.length){
+  h+='<div class="card"><h3>⏰ Vencen esta semana</h3>'+panelData.vencen_semana.map(n=>
+   '<div class="item"><b>'+esc(n.nombre)+'</b> · vence '+fmtFecha(n.activo_hasta||n.prueba_hasta)
+   +(n.whatsapp?'<div><button class="btn smallb" onclick="window.open(waLink(\''+esc(n.whatsapp)+'\',\'Hola '+esc(n.nombre)+' 😊 Tu Empleado Virtual vence pronto. Renueva por \'+fmt$(S.config.precio_mes)+\'/mes y sigue completo.\'),\'_blank\')">💬 Recordar renovación</button></div>':"")
+   +'</div>').join("")+'</div>';
+ }
+ if(panelData&&panelData.negocios){
+  h+='<div class="card"><h3>🏪 Negocios ('+panelData.negocios.length+')</h3>';
+  h+=panelData.negocios.length?panelData.negocios.map((n,i)=>
+   '<div class="item"><b>'+esc(n.nombre)+'</b> · '+esc((GIROS[n.giro]||{}).nombre||n.giro||"")+'<br>'
+   +'<span class="pill '+(n.estado==="activo"?"ok":n.estado==="vencido"||n.estado==="pausado"?"bad":"")+'">'+esc(n.estado||"")+'</span> '
+   +'<span class="mut small">'+esc(n.ciudad||"")+(n.whatsapp?" · "+esc(n.whatsapp):"")+(n.correo?" · "+esc(n.correo):"")+'</span><br>'
+   +'<span class="mut small">⭐ Créditos: <b>'+(n.saldo_creditos==null?"—":n.saldo_creditos)+'</b></span><br>'
+   +'<span class="mut small">Registrado: '+fmtFecha(n.creado)+' · Prueba hasta: '+fmtFecha(n.prueba_hasta)+' · Activo hasta: '+fmtFecha(n.activo_hasta)+' · Último uso: '+fmtFecha(n.ultimo_uso)+'</span>'
+   +'<div class="row"><div><label>Meses</label><input id="adm_meses_'+i+'" inputmode="numeric" value="1"></div>'
+   +'<div><label>Monto $</label><input id="adm_monto_'+i+'" inputmode="decimal" placeholder="99"></div></div>'
+   +'<div><button class="btn smallb" onclick="adminNegocio(\''+esc(n.id)+'\',\'activar\','+i+')">✅ Activar</button>'
+   +'<button class="btn smallb goldb" onclick="adminNegocio(\''+esc(n.id)+'\',\'registrar_pago\','+i+')">💰 Registrar pago</button>'
+   +'<button class="btn smallb" onclick="adminNegocio(\''+esc(n.id)+'\',\'reactivar\','+i+')">▶️ Reactivar</button>'
+   +'<button class="btn smallb danger" onclick="adminNegocio(\''+esc(n.id)+'\',\'pausar\','+i+')">⏸️ Pausar</button></div>'
+   +'<div class="row"><div><label>Abonar créditos</label><select id="cr_cant_'+i+'"><option value="50">50 créditos</option><option value="150">150 créditos</option></select></div>'
+   +'<div><label>Monto pagado $</label><input id="cr_monto_'+i+'" inputmode="decimal" placeholder="49"></div></div>'
+   +'<button class="btn smallb goldb" onclick="adminCreditos(\''+esc(n.id)+'\','+i+')">⭐ Abonar créditos (pago confirmado)</button></div>').join("")
+   :'<p class="mut">Aún no hay negocios registrados.</p>';
+  h+='</div>';
+ }
+ h+='<div class="card"><h3>🔑 Códigos de activación</h3>'
+ +'<div class="row"><div><label>Meses que da</label><input id="cod_meses" inputmode="numeric" value="1"></div>'
+ +'<div><label>Nota</label><input id="cod_nota" placeholder="Para quién"></div></div>'
+ +'<button class="btn goldb" onclick="generarCodigo()">🔑 Generar código</button><div id="cod_nuevo"></div>';
+ if(panelData&&panelData.codigos&&panelData.codigos.length){
+  h+='<div class="scrollx"><table><tr><th>Código</th><th>Meses</th><th>Usado</th><th>Negocio</th></tr>'
+  +panelData.codigos.map(x=>'<tr><td>'+esc(x.codigo)+'</td><td>'+esc(x.meses)+'</td><td>'+(x.usado?"sí":"no")+'</td><td>'+esc(x.negocio||"—")+'</td></tr>').join("")
+  +'</table></div>';
+ }
+ h+='</div><div class="card"><h3>💲 Precios, anuncio y cobro</h3>'
+ +'<label>Anuncio para todos (vacío = sin anuncio)</label><input id="cfg_anuncio" value="'+esc(c.anuncio||"")+'">'
+ +'<p class="small mut">Sin cobro de instalación. Créditos extra opcionales, solo para extras; lo básico nunca gasta créditos.</p>'
+ +'<div class="row"><div><label>Mensual $</label><input id="cfg_mes" inputmode="decimal" value="'+esc(c.precio_mes)+'"></div>'
+ +'<div><label>Anual $</label><input id="cfg_anual" inputmode="decimal" value="'+esc(c.precio_anual)+'"></div></div>'
+ +'<div class="row"><div><label>50 créditos $</label><input id="cfg_cr50" inputmode="decimal" value="'+esc(c.precio_creditos_50||49)+'"></div>'
+ +'<div><label>150 créditos $</label><input id="cfg_cr150" inputmode="decimal" value="'+esc(c.precio_creditos_150||99)+'"></div></div>'
+ +'<label>Enlace de pago (vacío = por confirmar)</label><input id="cfg_enlace" value="'+esc(c.enlace_pago||"")+'" placeholder="https://…">'
+ +'<label>Datos de transferencia (se muestran a los negocios)</label><input id="cfg_transf" value="'+esc(c.transferencia||"")+'" placeholder="Banco, CLABE, nombre…">'
+ +'<button class="btn primary" onclick="guardarConfig()">💾 Guardar precios y anuncio</button></div>'
+ +'<div class="card"><h3>🔐 Cambiar mi PIN</h3>'
+ +'<label>PIN nuevo (6–8 dígitos)</label><input id="pin_nuevo" type="password" inputmode="numeric" autocomplete="new-password">'
+ +'<button class="btn" onclick="cambiarPin()">🔐 Cambiar PIN</button>'
+ +'<button class="btn danger" onclick="salirPanel()">🔒 Cerrar panel</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+async function adminNegocio(id,accion,i){
+ const meses=parseInt(($("#adm_meses_"+i)||{}).value)||1;
+ const monto=parseFloat(($("#adm_monto_"+i)||{}).value)||null;
+ try{const r=await rpc("empleado_admin_negocio",{p_pin_hash:ownerHash,p_id:id,p_accion:accion,p_meses:meses,p_monto:monto,p_nota:null});
+  toast(r&&r.mensaje?r.mensaje:(r&&r.ok?"✅ Hecho":"⚠️ No se pudo"));cargarPanel();}
+ catch(e){toast("📴 Servidor por conectar");}
+}
+async function generarCodigo(){
+ const meses=parseInt($("#cod_meses").value)||1,nota=$("#cod_nota").value.trim();
+ try{const r=await rpc("empleado_generar_codigo",{p_pin_hash:ownerHash,p_meses:meses,p_nota:nota||null});
+  if(r&&r.ok&&r.codigo){$("#cod_nuevo").innerHTML='<div class="item" style="text-align:center"><b>Código nuevo ('+meses+' mes'+(meses===1?"":"es")+'):</b><p class="bigprice">'+esc(r.codigo)+'</p>'
+   +'<button class="btn smallb" onclick="copiarTexto(\''+esc(r.codigo)+'\')">📋 Copiar</button>'
+   +'<button class="btn smallb" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Tu código de activación de Tu Empleado Virtual: \'+ \''+esc(r.codigo)+'\'),\'_blank\')">💬 Enviar por WhatsApp</button></div>';
+   cargarPanel();}
+  else toast("⚠️ No se pudo generar el código");
+ }catch(e){toast("📴 Servidor por conectar");}
+}
+async function guardarConfig(){
+ const datos={anuncio:$("#cfg_anuncio").value.trim(),
+  precio_mes:parseFloat($("#cfg_mes").value)||99,
+  precio_anual:parseFloat($("#cfg_anual").value)||990,
+  precio_creditos_50:parseFloat($("#cfg_cr50").value)||49,
+  precio_creditos_150:parseFloat($("#cfg_cr150").value)||99,
+  enlace_pago:$("#cfg_enlace").value.trim(),transferencia:$("#cfg_transf").value.trim()};
+ Object.assign(S.config,datos);guardar();
+ try{const ok=await rpc("empleado_guardar_config",{p_pin_hash:ownerHash,p_anuncio:datos.anuncio,p_precio_mes:datos.precio_mes,p_precio_anual:datos.precio_anual,p_precio_creditos_50:datos.precio_creditos_50,p_precio_creditos_150:datos.precio_creditos_150,p_enlace_pago:datos.enlace_pago,p_transferencia:datos.transferencia});
+  toast(ok?"✅ Precios guardados para todos":"⚠️ Guardado solo en este celular");}
+ catch(e){toast("📴 Guardado en este celular; se publica al conectar el servidor");}
+}
+async function cambiarPin(){
+ const p=$("#pin_nuevo").value;if(!pinValido(p)){toast("PIN nuevo de 6 a 8 dígitos");return;}
+ const nuevo=await shaPin(p);
+ try{const ok=await rpc("empleado_cambiar_pin",{p_pin_hash:ownerHash,p_nuevo_hash:nuevo});
+  if(ok){ownerHash=nuevo;toast("🔐 PIN cambiado");}else toast("⚠️ No se pudo cambiar");}
+ catch(e){toast("📴 Servidor por conectar");}
+}
+/* ---------- arranque ---------- */
+async function refrescarEstado(){
+ try{const cfg=await rpc("empleado_config_publica",{});
+  if(cfg&&typeof cfg==="object"){delete cfg.precio_instalacion;Object.assign(S.config,cfg);}
+ }catch(e){}
+ if(S.negocio.id&&S.negocio.registrado&&!S.demo){
+  try{const r=await rpc("empleado_estado_negocio",{p_id:S.negocio.id});
+   if(r&&r.existe){S.negocio.estado=r.estado||S.negocio.estado;
+    if(r.prueba_hasta)S.negocio.pruebaHasta=r.prueba_hasta;
+    if(r.activo_hasta)S.negocio.activoHasta=r.activo_hasta;
+    if(r.plan)S.negocio.plan=r.plan;
+    if(r.codigo_referido)S.negocio.codigoReferido=r.codigo_referido;}
+  }catch(e){}
+ }
+ guardar();render();
+}
+function init(){
+ cargar();
+ $("#btnBack").onclick=atras;
+ $("#btnHome").onclick=()=>{viewStack=[];go("inicio",false);};
+ const q=new URLSearchParams(location.search);
+ setTimeout(()=>{
+  $("#loading").style.display="none";
+  $("#topbar").style.display="flex";$("#app").style.display="block";$("#foot").style.display="block";
+  render();refrescarEstado();
+  if(q.get("negocio")&&!S.negocio.registrado)toast("👋 Bienvenido. Registra tu negocio gratis y prueba 7 días");
+ },300);
+ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("../sw.js").catch(()=>{});
+ }
+}
+init();
+</script>
+<script src="../hv-intro.js" data-auto="on" data-sound="on" data-orientation="auto"></script>
+</body>
+</html>
