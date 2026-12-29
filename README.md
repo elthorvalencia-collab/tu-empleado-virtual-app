@@ -1,4 +1,4 @@
-# Tu Empleado Virtual v1.1
+# Tu Empleado Virtual v1.2
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
@@ -15,8 +15,8 @@ descuentos sin permiso del dueño**.
 - App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
 - Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
-- APK Android: release `v1.1` del repo `tu-empleado-virtual-app`
-  (`tu-empleado-virtual-v1.1.apk`, se instala encima de la v1.0)
+- APK Android: release `v1.2` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.2.apk`, se instala encima de la v1.1)
 
 ## Modelo y precios (económicos, pensados para la zona)
 
@@ -66,6 +66,17 @@ descuentos sin permiso del dueño**.
   resueltas, respuesta promedio; en demo etiquetadas como ejemplo),
   explicación sencilla del indicador «● local», error de conexión con
   Reintentar sin perder el borrador, y migración limpia desde v1.0.
+- **v1.2:** demo guiada de 60 segundos con voz es-MX apagable y
+  resaltados (aprobar, cobrar, corte), pantalla de pago fácil con
+  «Ya pagué» y recordatorio antes de vencer (datos de cobro solo si
+  Héctor los capturó en su panel; si no, «por confirmar»), avisos
+  dentro de la app (citas cercanas, fiados vencidos, propuestas
+  pendientes; push con app cerrada etiquetado pendiente), catálogo
+  con foto por producto/servicio visible en cotización y cartel QR,
+  reporte semanal en imagen descargable/compartible y respaldo con
+  un toque + restauración con aviso si lleva 14+ días sin respaldar.
+  Sin modo empleado humano (Héctor lo descartó). Migración limpia
+  desde v1.1, servidor intacto.
 
 ## Servidor
 

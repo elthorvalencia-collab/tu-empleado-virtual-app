@@ -92,6 +92,13 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;
 #connTip .inner{background:#2a2105;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
 .skel{width:min(420px,90vw)} .skel i{display:block;height:22px;border-radius:10px;margin:12px 0;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
+.fotoCat{width:100%;height:150px;object-fit:cover;border-radius:14px;border:2px solid var(--line);display:block;margin:8px 0}
+.fotoMini{width:54px;height:54px;object-fit:cover;border-radius:12px;border:2px solid var(--line);vertical-align:middle;margin-right:8px}
+#guia{position:fixed;left:12px;right:12px;bottom:14px;z-index:300;max-width:616px;margin:0 auto;background:linear-gradient(180deg,#2a2105,#1c1a10);border:3px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 16px 44px rgba(0,0,0,.65)}
+#guia h3{margin:0 0 6px;color:var(--gold);font-size:20px}
+.resaltado{outline:4px solid var(--gold)!important;outline-offset:3px;animation:pulso 1s infinite alternate}
+@keyframes pulso{from{box-shadow:0 0 0 0 rgba(245,197,66,.0)}to{box-shadow:0 0 0 10px rgba(245,197,66,.35)}}
+.avisoItem{display:flex;gap:10px;align-items:flex-start}
 @media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:16px}body{font-size:16px}}
 </style>
 </head>
@@ -113,12 +120,12 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;
 </header>
 <div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.1 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.2 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="descarga.html">Descargar</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.1 — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.2 — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
@@ -142,7 +149,7 @@ function estadoInicial(){return{
  negocio:{id:"",nombre:"",giro:"citas",whatsapp:"",correo:"",ciudad:"Tampico",ubicacion:"",horario:"",logo:"",tono:"amable",reglas:"No dar descuentos sin permiso del dueño. Lo delicado se pasa al dueño.",referidoPor:"",codigoReferido:"",pruebaHasta:"",activoHasta:"",estado:"sin_registro",plan:"",registrado:false},
  servicios:[],agenda:[],cuentas:[],fiados:[],clientes:[],cupon:{umbral:10,premio:"Un servicio gratis (lo defines tú)"},
  mensajes:[],msgDia:{fecha:"",n:0},paseLibre:false,sonido:true,demo:"",colaSync:false,
- propuestas:[],borrador:{texto:"",actualizado:""},
+ propuestas:[],borrador:{texto:"",actualizado:""},guiaVoz:true,ultimoRespaldo:"",pagoAviso:{plan:"",monto:0,fecha:""},
  reglas:{horarioAtencion:"",politicaCambios:"Cambios y cancelaciones: avisar con tiempo; el dueño confirma cada caso.",topeDescuento:0,montoMaxSinPreguntar:500,escalarReclamos:true,notaEscalamiento:"Reclamos delicados, montos grandes y precios no confirmados pasan al dueño."},
  metricas:{ejemplo:false,resueltas:0,minutos:0,respuesta:0},
  config:{anuncio:"",precio_mes:99,precio_anual:990,precio_creditos_50:49,precio_creditos_150:99,enlace_pago:"",transferencia:"",prueba_dias:7,whatsapp_hector:""},creditos:{saldo:null,movimientos:[]}
@@ -151,8 +158,9 @@ let S=estadoInicial();
 function migrar(d){const base=estadoInicial();S=Object.assign(base,d||{});
  S.negocio=Object.assign(base.negocio,(d&&d.negocio)||{});S.config=Object.assign(base.config,(d&&d.config)||{});
  S.reglas=Object.assign(base.reglas,(d&&d.reglas)||{});S.metricas=Object.assign(base.metricas,(d&&d.metricas)||{});
- S.borrador=Object.assign(base.borrador,(d&&d.borrador)||{});
+ S.borrador=Object.assign(base.borrador,(d&&d.borrador)||{});S.pagoAviso=Object.assign(base.pagoAviso,(d&&d.pagoAviso)||{});
  ["servicios","agenda","cuentas","fiados","clientes","mensajes","propuestas"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});
+ S.servicios.forEach(x=>{if(x.foto===undefined)x.foto="";});
  return S;}
 function cargar(){try{const raw=localStorage.getItem("tev_v1");if(raw)migrar(JSON.parse(raw));}catch(e){}}
 function toggleConnTip(){const t=$("#connTip");if(t)t.style.display=t.style.display==="none"?"block":"none";}
@@ -208,7 +216,7 @@ function atras(){const p=viewStack.pop();view=p||"inicio";render();window.scroll
 function bannerServidor(){return serverOk===false?'<div class="banner">📴 <b>Sin conexión con el servidor por ahora.</b> No se perdió nada: tus datos y tu borrador están guardados en este celular.<br><button class="btn smallb goldb" onclick="reintentarConexion()">🔄 Reintentar conexión</button></div>':"";}
 async function reintentarConexion(){toast("🔄 Reintentando…");await refrescarEstado();toast(serverOk?"✅ ¡Conectado!":"📴 Sigue sin conexión; todo sigue guardado aquí");render();}
 function bannerDemo(){return S.demo?'<div class="banner demob">🧪 <b>DEMOSTRACIÓN</b> — '+esc(S.negocio.nombre)+'. Esto NO es tu negocio real. <button class="btn smallb" onclick="salirDemo()">Salir de la demo</button></div>':"";}
-function gateBasico(titulo){return '<div class="card"><h2>🔒 '+esc(titulo)+'</h2><p>Tu prueba de '+(S.config.prueba_dias||7)+' días terminó y estás en <b>modo básico</b>: puedes ver tus datos, pero esta parte se activa con tu plan.</p><p>Tus datos <b>no se borran</b>.</p>'+preciosHTML()+'<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Activar mi negocio</button><button class="btn" onclick="go(\'inicio\')">🏠 Volver al inicio</button></div>';}
+function gateBasico(titulo){return '<div class="card"><h2>🔒 '+esc(titulo)+'</h2><p>Tu prueba de '+(S.config.prueba_dias||7)+' días terminó y estás en <b>modo básico</b>: puedes ver tus datos, pero esta parte se activa con tu plan.</p><p>Tus datos <b>no se borran</b>.</p>'+preciosHTML()+'<button class="btn goldb" onclick="go(\'pago\')">💳 Activar mi negocio</button><button class="btn" onclick="go(\'inicio\')">🏠 Volver al inicio</button></div>';}
 function preciosHTML(){const c=S.config;return '<div class="card" style="margin:10px 0"><h3>💲 Precio justo y económico</h3>'
  +'<p>📲 Descarga: <b class="green">GRATIS</b> · 🎁 Prueba completa: <b>'+(c.prueba_dias||7)+' días</b></p>'
  +'<p>📅 Mensualidad: <span class="bigprice">'+fmt$(c.precio_mes)+'</span> MXN/mes · 🎉 Anual: <b>'+fmt$(c.precio_anual)+' MXN</b> (ahorras)</p>'
@@ -220,9 +228,9 @@ function render(){
  $("#hsub").textContent=(S.negocio.nombre?"Tu Empleado Virtual · ":"")+"© 2026 Héctor Valencia";
  $("#hlogo").innerHTML=S.negocio.logo?'<img src="'+S.negocio.logo+'" alt="">':"🤖";
  pintarConn();
- const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas};
+ const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas,pago:vPago,reporte:vReporte,respaldo:vRespaldo};
  app.innerHTML=bannerDemo()+(V[view]||vInicio)();
- const post={qr:postQR,cotizacion:postCotizacion,dueno:postDueno,referidos:postReferidos,negocio:postNegocio};
+ const post={qr:postQR,cotizacion:postCotizacion,dueno:postDueno,referidos:postReferidos,negocio:postNegocio,reporte:postReporte};
  if(post[view])post[view]();
 }
 /* ---------- inicio ---------- */
@@ -236,15 +244,18 @@ function vInicio(){
  +(S.negocio.registrado||S.demo?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio (gratis)</button><button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo</button>')
  +'</div>';
  if(c.anuncio)h+='<div class="banner greenb">📣 '+esc(c.anuncio)+'</div>';
- h+=metricasHTML()+bannerServidor();
+ h+=bannerVencimiento()+avisosHTML()+metricasHTML()+bannerServidor();
  if(p.tipo==="basico")h+='<div class="banner">⏰ Tu prueba terminó. Estás en modo básico: tus datos están a salvo. Activa tu negocio para seguir completo.<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Ver cómo activar</button></div>';
  h+='<nav class="menu" aria-label="Menú principal">'
  +tile("📥","Bandeja de aprobaciones"+(pendientes()?" ("+pendientes()+")":""),"bandeja")+tile("💬","Mensajes","mensajes")
  +tile("📅",g.agenda.replace(/^\S+\s/,""),"agenda")+tile("⚖️","Reglas de mi negocio","reglas")
  +tile("💰","Cuentas","cuentas")+tile("👥","Clientes","clientes")
- +tile("🧾","Cotización","cotizacion")+tile("🎓","Entrena a tu empleado","entrena")
- +tile("📲","Mi QR","qr")+tile("🎁","Referidos","referidos")
- +tile("🧺","Servicios y precios","servicios")+tile("⚙️","Mi negocio","negocio")
+ +tile("🧾","Cotización","cotizacion")+tile("📲","Mi QR","qr")
+ +tile("🎁","Referidos","referidos")+tile("🧪","Demos por giro","demos")
+ +tile("⚙️","Mi negocio","negocio")+tile("🎓","Entrena por voz","entrena")
+ +tile("📊","Reporte semanal","reporte")+tile("💳","Pagar / activar","pago")
+ +tile("💾","Respaldo","respaldo")+tile("🧺","Catálogo con fotos","servicios")
+ +'<button class="tile wide" onclick="iniciarGuia()"><span class="em">🎬</span> Demo guiada de 60 segundos</button>'
  +'<button class="tile wide" onclick="go(\'demos\')"><span class="em">🧪</span> Demos por giro: comercio, citas, soporte…</button>'
  +'<button class="tile wide owner" onclick="go(\'dueno\')"><span class="em">👑</span> Soy el dueño (Héctor)</button>'
  +'</nav>';
@@ -294,18 +305,30 @@ async function registrar(){
 /* ---------- servicios ---------- */
 function vServicios(){
  if(esBasico())return gateBasico("Servicios y precios");
- let h='<div class="card"><h2>🧺 Servicios y precios</h2><p class="mut">Precio vacío = «por confirmar». Nunca inventamos precios.</p>';
+ let h='<div class="card"><h2>🧺 Catálogo con fotos</h2><p class="mut">Precio vacío = «por confirmar». Nunca inventamos precios. La foto se ve en tu catálogo, tu cotización y tu cartel QR.</p>';
  S.servicios.forEach((s,i)=>{h+='<div class="item"><label>Nombre</label><input id="sv_n_'+i+'" value="'+esc(s.nombre)+'">'
   +'<div class="row"><div><label>Precio $ (vacío = por confirmar)</label><input id="sv_p_'+i+'" inputmode="decimal" value="'+esc(s.precio)+'" placeholder="por confirmar"></div>'
   +'<div><label>Nota corta</label><input id="sv_d_'+i+'" value="'+esc(s.desc||"")+'" placeholder="Ej. incluye…"></div></div>'
+  +(s.foto?'<img class="fotoCat" src="'+s.foto+'" alt="Foto de '+esc(s.nombre||"producto")+'">':"")
+  +'<label>📸 Foto (cámara o galería)</label><input type="file" accept="image/*" onchange="subirFotoServicio(this,'+i+')">'
+  +(s.foto?'<button class="btn smallb" onclick="quitarFotoServicio('+i+')">🖼️ Quitar foto</button>':"")
   +'<button class="btn smallb danger" onclick="borrarServicio('+i+')">🗑️ Quitar</button></div>';});
  h+='<button class="btn" onclick="agregarServicio()">➕ Agregar servicio/producto</button>'
  +'<button class="btn primary" onclick="guardarServicios()">💾 Guardar servicios</button>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
  return h;
 }
-function leerServicios(){S.servicios=S.servicios.map((s,i)=>({id:s.id,nombre:($("#sv_n_"+i)||{}).value||s.nombre,precio:(($("#sv_p_"+i)||{}).value||"").trim(),desc:(($("#sv_d_"+i)||{}).value||"").trim()}));}
-function agregarServicio(){leerServicios();S.servicios.push({id:uid(),nombre:"",precio:"",desc:""});guardar();render();}
+function leerServicios(){S.servicios=S.servicios.map((s,i)=>({id:s.id,nombre:($("#sv_n_"+i)||{}).value||s.nombre,precio:(($("#sv_p_"+i)||{}).value||"").trim(),desc:(($("#sv_d_"+i)||{}).value||"").trim(),foto:s.foto||""}));}
+function comprimirFoto(file,max,cb){const img=new Image();const url=URL.createObjectURL(file);
+ img.onload=()=>{const cv=document.createElement("canvas");const k=Math.min(1,max/Math.max(img.width,img.height));
+  cv.width=Math.max(1,Math.round(img.width*k));cv.height=Math.max(1,Math.round(img.height*k));
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  cb(cv.toDataURL("image/jpeg",.78));};
+ img.onerror=()=>{URL.revokeObjectURL(url);toast("No se pudo leer esa imagen");};img.src=url;}
+function subirFotoServicio(input,i){const f=input.files&&input.files[0];if(!f)return;leerServicios();
+ comprimirFoto(f,480,d=>{if(S.servicios[i])S.servicios[i].foto=d;guardar();sincronizar(true);toast("📸 Foto guardada en tu catálogo");render();});}
+function quitarFotoServicio(i){leerServicios();if(S.servicios[i])S.servicios[i].foto="";guardar();render();}
+function agregarServicio(){leerServicios();S.servicios.push({id:uid(),nombre:"",precio:"",desc:"",foto:""});guardar();render();}
 function borrarServicio(i){leerServicios();S.servicios.splice(i,1);guardar();render();}
 function guardarServicios(){leerServicios();S.servicios=S.servicios.filter(s=>s.nombre.trim());guardar();sincronizar();toast("✅ Servicios guardados");go("inicio");}
 /* ---------- entrena ---------- */
@@ -595,6 +618,7 @@ function vCotizacion(){
  return '<div class="card"><h2>🧾 Cotización bonita</h2>'
  +'<label>Cliente</label><input id="q_cliente" placeholder="Nombre del cliente">'
  +'<label>Concepto general</label><input id="q_concepto" placeholder="Ej. Servicio completo">'
+ +(S.servicios.length?'<label>➕ Agregar desde tu catálogo</label><div class="row"><div style="flex:2"><select id="q_servicio">'+S.servicios.map((s,i)=>'<option value="'+i+'">'+esc(s.nombre)+(s.precio?" · "+fmt$(s.precio):" · por confirmar")+(s.foto?" 📸":"")+'</option>').join("")+'</select></div><button class="btn smallb goldb" onclick="agregarDesdeCatalogo()">Agregar</button></div>':"")
  +'<h3>Partidas</h3><div id="q_partidas"></div>'
  +'<button class="btn" onclick="agregarPartida()">➕ Agregar partida</button>'
  +'<label>Nota (opcional)</label><input id="q_nota" placeholder="Ej. Vigencia 15 días">'
@@ -607,6 +631,9 @@ function vCotizacion(){
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
 }
 function postCotizacion(){pintarPartidas();}
+function agregarDesdeCatalogo(){const i=parseInt(($("#q_servicio")||{}).value);const s=S.servicios[i];if(!s)return;
+ leerPartidas();partidas=partidas.filter(p=>p.concepto||p.monto);
+ partidas.push({concepto:s.nombre,monto:s.precio||""});pintarPartidas();toast("🧺 Agregado desde tu catálogo");}
 function pintarPartidas(){const el=$("#q_partidas");if(!el)return;
  el.innerHTML=partidas.map((p,i)=>'<div class="row"><div style="flex:2"><input id="qp_c_'+i+'" placeholder="Concepto" value="'+esc(p.concepto)+'"></div>'
  +'<div><input id="qp_m_'+i+'" inputmode="decimal" placeholder="$" value="'+esc(p.monto)+'"></div>'
@@ -656,8 +683,14 @@ function dibujarCotizacion(){
  ctx.fillText("Tu Empleado Virtual · © 2026 Héctor Valencia",W/2,H-52);
  const fin=()=>{cv.style.display="block";$("#q_descargar").style.display="flex";$("#q_compartir").style.display="flex";
   cv.scrollIntoView({behavior:"smooth"});toast("🎨 Cotización lista");};
- if(S.negocio.logo){const img=new Image();img.onload=()=>{ctx.save();ctx.beginPath();ctx.arc(W/2,1010,52,0,7);ctx.clip();ctx.drawImage(img,W/2-52,958,104,104);ctx.restore();fin();};img.onerror=fin;img.src=S.negocio.logo;}
- else fin();
+ const fotos=S.servicios.filter(s=>s.foto&&partidas.some(p=>p.concepto===s.nombre)).slice(0,3);
+ const cargarImg=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
+ Promise.all([S.negocio.logo?cargarImg(S.negocio.logo):Promise.resolve(null)].concat(fotos.map(f=>cargarImg(f.foto)))).then(imgs=>{
+  fotos.forEach((f,i)=>{const im=imgs[i+1];if(!im)return;const x=90+i*250;
+   ctx.save();ctx.beginPath();ctx.roundRect(x,872,220,150,18);ctx.clip();ctx.drawImage(im,x,872,220,150);ctx.restore();
+   ctx.fillStyle="#f4f7ff";ctx.font="700 25px system-ui,Arial";ctx.textAlign="center";ctx.fillText(f.nombre.slice(0,18),x+110,1052);});
+  if(imgs[0]){ctx.save();ctx.beginPath();ctx.arc(W-110,1010,46,0,7);ctx.clip();ctx.drawImage(imgs[0],W-156,964,92,92);ctx.restore();}
+  fin();});
 }
 function descargarCanvas(id,nombre){const cv=document.getElementById(id);if(!cv)return;
  const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=nombre;a.click();toast("⬇️ Imagen descargada");}
@@ -693,15 +726,21 @@ function cartelQR(){
  ctx.fillStyle="#fff";const bx=W/2-260,by=360,bs=520;
  ctx.beginPath();ctx.roundRect(bx,by,bs,bs,28);ctx.fill();
  const src=$("#qrbox canvas")||$("#qrbox img");
+ const fotos=S.servicios.filter(x=>x.foto).slice(0,3);
  const fin=()=>{ctx.fillStyle="#a9b8d8";ctx.font="400 29px system-ui,Arial";
   ctx.fillText(enlaceNegocio(),W/2,by+bs+70);
   ctx.fillText("Tu Empleado Virtual · © 2026 Héctor Valencia",W/2,H-52);
   cv.style.display="block";$("#qr_descargar").style.display="flex";cv.scrollIntoView({behavior:"smooth"});toast("🖼️ Cartel listo");};
- if(src){try{ctx.drawImage(src,bx+30,by+30,bs-60,bs-60);}catch(e){}
-  fin();}
+ if(src){try{ctx.drawImage(src,bx+30,by+30,bs-60,bs-60);}catch(e){}}
  else{ctx.fillStyle="#111";ctx.font="700 32px system-ui,Arial";
   ctx.fillText("Abre este enlace:",W/2,by+240);ctx.font="400 28px system-ui,Arial";
-  ctx.fillText(enlaceNegocio(),W/2,by+300);fin();}
+  ctx.fillText(enlaceNegocio(),W/2,by+300);}
+ if(fotos.length){let quedan=fotos.length;
+  fotos.forEach((f,i)=>{const im=new Image();
+   im.onload=()=>{const x=90+i*250;ctx.save();ctx.beginPath();ctx.roundRect(x,by+bs+92,220,132,16);ctx.clip();
+    ctx.drawImage(im,x,by+bs+92,220,132);ctx.restore();if(--quedan===0)fin();};
+   im.onerror=()=>{if(--quedan===0)fin();};im.src=f.foto;});}
+ else fin();
 }
 /* ---------- referidos ---------- */
 function vReferidos(){
@@ -789,12 +828,19 @@ async function activarCodigo(){const cod=$("#n_codigo").value.trim().toUpperCase
   else toast("⚠️ "+((r&&r.mensaje)||"Código no válido"));
  }catch(e){toast("📴 Servidor por conectar: inténtalo cuando haya conexión");}
 }
-function exportarRespaldo(){const blob=new Blob([JSON.stringify(datosSync(),null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respaldo-mi-negocio.json";a.click();
- toast("⬇️ Respaldo descargado");}
+function archivoRespaldo(){return new File([JSON.stringify(datosSync(),null,2)],"respaldo-"+(S.negocio.nombre||"mi-negocio").replace(/[^a-z0-9]+/gi,"-")+"-"+hoy()+".json",{type:"application/json"});}
+function marcarRespaldo(){S.ultimoRespaldo=new Date().toISOString();guardar();}
+function exportarRespaldo(){const f=archivoRespaldo();const a=document.createElement("a");
+ a.href=URL.createObjectURL(f);a.download=f.name;a.click();marcarRespaldo();
+ toast("💾 Respaldo guardado. Guárdalo en un lugar seguro");if(view==="respaldo")render();}
+async function compartirRespaldo(){const f=archivoRespaldo();
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({title:"Respaldo de mi negocio",files:[f]});marcarRespaldo();toast("💾 Respaldo compartido");if(view==="respaldo")render();return;}
+  throw new Error("no share");}
+ catch(e){exportarRespaldo();}}
 function importarRespaldo(input){const f=input.files&&input.files[0];if(!f)return;
- f.text().then(t=>{try{const d=JSON.parse(t);const pase=S.paseLibre;
-  S=Object.assign(estadoInicial(),d);S.paseLibre=pase;guardar();toast("✅ Respaldo importado");render();}
+ f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object"||!d.negocio)throw new Error("malo");
+  const pase=S.paseLibre;migrar(d);S.paseLibre=pase;S.demo="";marcarRespaldo();guardar();
+  toast("✅ Respaldo restaurado: "+(S.negocio.nombre||"tu negocio"));go("inicio");}
  catch(e){toast("⚠️ Ese archivo no es un respaldo válido");}});}
 async function restaurarServidor(){if(!S.negocio.id){toast("Primero registra tu negocio");return;}
  try{const r=await rpc("empleado_respaldo",{p_id:S.negocio.id});
@@ -862,7 +908,175 @@ async function adminCreditos(id,i){
  }catch(e){toast("📴 Servidor por conectar");}
 }
 
-/* ---------- v1.1: plantillas, métricas, bandeja y reglas ---------- */
+
+/* ---------- v1.2: demo guiada, pago, avisos, reporte, respaldo ---------- */
+function fechaMas(dias){return new Date(Date.now()+dias*86400000).toISOString().slice(0,10);}
+function diasDesde(f){if(!f)return 9999;return Math.floor((Date.now()-new Date(f))/86400000);}
+function bannerVencimiento(){
+ const p=planActual();if(p.tipo==="dueno"||p.tipo==="demo"||p.tipo==="nuevo")return "";
+ const vence=p.tipo==="activo"?S.negocio.activoHasta:S.negocio.pruebaHasta;
+ const d=diasRestantes(vence);
+ if(p.tipo==="basico")return '<div class="banner">⏰ <b>Tu prueba terminó.</b> Estás en modo básico y tus datos están a salvo, no se borra nada. Activa tu negocio por '+fmt$(S.config.precio_mes)+'/mes.<button class="btn goldb" onclick="go(\'pago\')">💳 Pagar / activar</button></div>';
+ if(d<=3)return '<div class="banner">⏰ <b>'+(p.tipo==="prueba"?"Tu prueba":"Tu plan")+' vence en '+d+' día'+(d===1?"":"s")+'.</b> Renueva a tiempo para seguir completo, sin perder nada.<button class="btn goldb" onclick="go(\'pago\')">💳 Renovar ahora</button></div>';
+ return "";}
+function listaAvisos(){
+ const av=[],h0=hoy(),man=fechaMas(1);
+ S.agenda.filter(a=>(a.fecha===h0||a.fecha===man)&&a.estado!=="cancelada"&&a.estado!=="terminada").forEach(a=>{
+  av.push({icono:"📅",texto:(a.fecha===h0?"Hoy":"Mañana")+" "+(a.hora||"")+" · "+a.cliente+" · "+a.servicio+" ("+a.estado+")",view:"agenda",
+   wa:a.whatsapp?["confirmarWA('"+a.id+"','"+(a.fecha===h0?"hoy":"antes")+"')","📩 Confirmar WhatsApp"]:null});});
+ S.fiados.filter(f=>!f.pagado&&diasDesde(f.desde)>=7).forEach(f=>{
+  av.push({icono:"📒",texto:"Fiado vencido: "+f.nombre+" debe "+fmt$(f.monto)+" desde "+fmtFecha(f.desde),view:"cuentas",
+   wa:["recordarFiado('"+f.id+"')","💬 Recordar WhatsApp"]});});
+ const pen=pendientes();
+ if(pen)av.push({icono:"📥",texto:pen+" propuesta"+(pen===1?"":"s")+" de tu empleado espera"+(pen===1?"":"n")+" tu aprobación",view:"bandeja"});
+ const p=planActual();
+ if((p.tipo==="prueba"||p.tipo==="activo")&&diasRestantes(p.tipo==="activo"?S.negocio.activoHasta:S.negocio.pruebaHasta)<=3)
+  av.push({icono:"⏰",texto:"Tu "+(p.tipo==="prueba"?"prueba":"plan")+" vence pronto. Renueva sin perder tus datos",view:"pago"});
+ if(S.negocio.registrado&&diasDesde(S.ultimoRespaldo)>=14)
+  av.push({icono:"💾",texto:S.ultimoRespaldo?"Hace "+diasDesde(S.ultimoRespaldo)+" días que no respaldas tu negocio":"Todavía no tienes respaldo de tu negocio",view:"respaldo"});
+ return av;}
+function avisosHTML(){
+ const av=listaAvisos();
+ let h='<div class="card"><h3 style="margin-top:0">🔔 Avisos de tu negocio'+(av.length?" ("+av.length+")":"")+'</h3>';
+ h+=av.length?av.map(a=>'<div class="item avisoItem"><div style="font-size:26px">'+a.icono+'</div><div style="flex:1;min-width:0"><b>'+esc(a.texto)+'</b><div>'
+  +'<button class="btn smallb" onclick="go(\''+a.view+'\')">Ver</button>'
+  +(a.wa?'<button class="btn smallb goldb" onclick="'+a.wa[0]+'">'+a.wa[1]+'</button>':"")+'</div></div></div>').join("")
+  :'<p class="mut">Todo en orden. 🎉 Sin citas cercanas, fiados vencidos ni pendientes.</p>';
+ h+='<p class="small mut">Estos avisos viven dentro de la app. Avisos con la app totalmente cerrada: <b>pendiente de conectar</b>, no te fingimos que ya llegan.</p>'
+ +'<button class="btn smallb" onclick="activarAvisosCelular()">🔔 Activar avisos en este celular</button></div>';
+ return h;}
+async function activarAvisosCelular(){
+ if(!("Notification" in window)){toast("Este celular no permite avisos del navegador; los avisos dentro de la app sí funcionan");return;}
+ try{const r=await Notification.requestPermission();
+  if(r==="granted"){const av=listaAvisos();
+   new Notification("🤖 Tu Empleado Virtual",{body:av.length?av[0].texto:"Todo en orden en tu negocio 🎉"});
+   toast("🔔 Avisos activados en este celular");}
+  else toast("Sin permiso de avisos; dentro de la app siguen funcionando");
+ }catch(e){toast("No se pudieron activar; dentro de la app siguen funcionando");}}
+/* --- demo guiada 60 segundos --- */
+let guiaPaso=-1,guiaTimer=null;
+const GUIA=[
+ {view:"inicio",buscar:"Bandeja",titulo:"🎬 Bienvenido a tu empleado",texto:"En 60 segundos ves lo esencial: aprobar propuestas, cobrar y escuchar tu corte. Toca Siguiente o espera, avanza solo."},
+ {view:"bandeja",buscar:"Bandeja de aprobaciones",titulo:"📥 Tú apruebas, él trabaja",texto:"Tu empleado propone cotizar, agendar, responder o cobrar. Tú tocas Aprobar, Editar o Rechazar. Nada se envía solo."},
+ {view:"mensajes",buscar:"Cobrar",titulo:"💰 Cobrar sin pena",texto:"Aquí generas el recordatorio amable de pago y lo mandas por WhatsApp con un toque, con tus precios reales."},
+ {view:"cuentas",buscar:"corte del día",titulo:"🔊 Tu corte por voz",texto:"Escucha ventas, gastos, agenda y fiados del día con un toque. Como cerrar caja con tu empleado."},
+ {view:"inicio",buscar:"Reporte semanal",titulo:"📊 Y presume tu semana",texto:"Tu reporte semanal bonito, tu catálogo con fotos y tu respaldo con un toque. Prueba gratis 7 días, sin instalación."}];
+function iniciarGuia(){guiaPaso=0;pintarGuia();}
+function pintarGuia(){
+ clearTimeout(guiaTimer);
+ document.querySelectorAll(".resaltado").forEach(e=>e.classList.remove("resaltado"));
+ let g=document.getElementById("guia");
+ if(guiaPaso<0||guiaPaso>=GUIA.length){if(g)g.remove();try{speechSynthesis.cancel();}catch(e){}return;}
+ const paso=GUIA[guiaPaso];
+ if(view!==paso.view){view=paso.view;render();}
+ if(!g){g=document.createElement("div");g.id="guia";g.setAttribute("role","dialog");g.setAttribute("aria-label","Demo guiada");document.body.appendChild(g);}
+ g.innerHTML='<h3>'+esc(paso.titulo)+'</h3><p style="margin:4px 0">'+esc(paso.texto)+'</p>'
+ +'<p class="small mut">Paso '+(guiaPaso+1)+' de '+GUIA.length+' · demo guiada de 60 segundos</p>'
+ +'<div class="row"><button class="btn smallb" onclick="terminarGuia()">✖️ Saltar</button>'
+ +'<button class="btn smallb" onclick="toggleGuiaVoz()">'+(S.guiaVoz?"🔊 Voz: sí":"🔇 Voz: no")+'</button>'
+ +'<button class="btn smallb goldb" onclick="siguienteGuia()">'+(guiaPaso===GUIA.length-1?"✅ Terminar":"▶️ Siguiente")+'</button></div>';
+ const els=[...document.querySelectorAll("#app button,#app .card,#app h2")];
+ const el=els.find(e=>e.textContent.includes(paso.buscar))||document.querySelector("#app .card");
+ if(el){el.classList.add("resaltado");el.scrollIntoView({behavior:"smooth",block:"center"});}
+ if(S.guiaVoz)hablar(paso.titulo.replace(/[^\p{L}\p{N} ]/gu,"")+". "+paso.texto);
+ guiaTimer=setTimeout(siguienteGuia,12000);}
+function siguienteGuia(){guiaPaso++;if(guiaPaso>=GUIA.length){terminarGuia();toast("🎬 Demo guiada terminada. ¡A trabajar, socio!");return;}pintarGuia();}
+function terminarGuia(){guiaPaso=-1;clearTimeout(guiaTimer);pintarGuia();}
+function toggleGuiaVoz(){S.guiaVoz=!S.guiaVoz;guardar();if(!S.guiaVoz)try{speechSynthesis.cancel();}catch(e){}pintarGuia();}
+/* --- pago fácil --- */
+function vPago(){
+ const c=S.config,p=planActual();
+ const vence=p.tipo==="activo"?S.negocio.activoHasta:p.tipo==="prueba"?S.negocio.pruebaHasta:"";
+ let h='<div class="card"><h2>💳 Pagar / activar tu negocio</h2>'
+ +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":p.tipo==="basico"?"bad":"")+'">'+esc(p.texto)+'</span></p>'
+ +(vence?'<p class="mut">Vence el <b>'+fmtFecha(vence)+'</b> ('+diasRestantes(vence)+' días).</p>':"")
+ +bannerVencimiento()+preciosHTML()
+ +'<h3>1️⃣ Elige tu plan</h3>'
+ +'<label class="check"><input type="radio" name="plan_pago" value="mes" checked> 📅 Mensual · '+fmt$(c.precio_mes)+' MXN/mes</label>'
+ +'<label class="check"><input type="radio" name="plan_pago" value="anual"> 🎉 Anual · '+fmt$(c.precio_anual)+' MXN/año (ahorras)</label>'
+ +'<h3>2️⃣ Paga a Héctor</h3>';
+ if(c.enlace_pago)h+='<a class="btn primary" href="'+esc(c.enlace_pago)+'" target="_blank" rel="noopener">💳 Pagar en línea</a>';
+ if(c.transferencia)h+='<p>Transferencia: <b>'+esc(c.transferencia)+'</b></p><button class="btn smallb" onclick="copiarTexto(\''+esc(c.transferencia)+'\')">📋 Copiar datos</button>';
+ if(!c.enlace_pago&&!c.transferencia)h+='<p>Datos de cobro: <b>por confirmar</b> con Héctor. No pagues a ninguna otra cuenta.</p>';
+ h+='<h3>3️⃣ Avísale que ya pagaste</h3>'
+ +(S.pagoAviso.fecha?'<div class="banner greenb">✅ Tu aviso quedó registrado el '+fmtFecha(S.pagoAviso.fecha)+' · plan '+(S.pagoAviso.plan==="anual"?"anual":"mensual")+' · '+fmt$(S.pagoAviso.monto)+' MXN. Héctor activa tu negocio al confirmar tu pago.</div>':"")
+ +'<button class="btn goldb" onclick="yaPague()">✅ Ya pagué, avisar a Héctor</button>'
+ +'<p class="small mut">La activación la hace Héctor desde su panel 👑 o con tu código único. Nadie más puede activarte ni cobrarte.</p>'
+ +'<button class="btn" onclick="go(\'negocio\')">🔑 Tengo código de activación</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;}
+async function yaPague(){
+ const plan=(document.querySelector("input[name=plan_pago]:checked")||{}).value||"mes";
+ const monto=plan==="anual"?(S.config.precio_anual||990):(S.config.precio_mes||99);
+ S.pagoAviso={plan,monto,fecha:new Date().toISOString()};guardar();
+ sincronizar(true);
+ const txt="Hola Héctor 👋 Ya pagué Tu Empleado Virtual para "+(S.negocio.nombre||"mi negocio")+". Plan "+(plan==="anual"?"anual":"mensual")+" de "+fmt$(monto)+" MXN. ¿Me activas mi negocio, por favor?";
+ if(S.config.whatsapp_hector)window.open(waLink(S.config.whatsapp_hector,txt),"_blank");
+ else{copiarTexto(txt);toast("✅ Aviso registrado y texto copiado para Héctor");}
+ render();}
+/* --- reporte semanal --- */
+function datosSemana(){
+ const desde=fechaMas(-6);
+ if(S.demo||S.metricas.ejemplo)return{desde,ejemplo:true,resueltas:23,minutos:184,ventas:8450,citas:31,fiados:3};
+ const res=S.propuestas.filter(x=>x.estado==="resuelto"&&(x.resueltaEn||"").slice(0,10)>=desde).length;
+ return{desde,ejemplo:false,resueltas:res,minutos:res*6,
+  ventas:sumaCuentas("venta",desde),
+  citas:S.agenda.filter(a=>a.fecha>=desde&&a.fecha<=hoy()&&a.estado!=="cancelada").length,
+  fiados:S.fiados.filter(f=>!f.pagado).length};}
+function vReporte(){
+ const d=datosSemana();
+ return '<div class="card"><h2>📊 Reporte semanal</h2>'
+ +'<p class="mut">Del '+fmtFecha(d.desde)+' al '+fmtFecha(hoy())+(d.ejemplo?' · <b>🧪 números de ejemplo de la demo</b>':" · calculado con tus datos reales")+'</p>'
+ +'<div class="kpis"><div class="kpi"><div class="n">'+d.resueltas+'</div><div class="t">✅ Tareas resueltas</div></div>'
+ +'<div class="kpi"><div class="n">'+Math.floor(d.minutos/60)+'h '+(d.minutos%60)+'m</div><div class="t">⏰ Horas ahorradas</div></div>'
+ +'<div class="kpi"><div class="n">'+fmt$(d.ventas)+'</div><div class="t">💵 Ventas de la semana</div></div>'
+ +'<div class="kpi"><div class="n">'+d.citas+'</div><div class="t">📅 Citas / pedidos</div></div></div>'
+ +'<canvas id="rep_canvas" class="art" width="900" height="1200" style="display:none;margin-top:12px"></canvas>'
+ +'<button class="btn primary" onclick="dibujarReporte()">🎨 Generar imagen bonita</button>'
+ +'<button class="btn goldb" id="rep_descargar" style="display:none" onclick="descargarCanvas(\'rep_canvas\',\'reporte-semanal.png\')">⬇️ Descargar imagen</button>'
+ +'<button class="btn" id="rep_compartir" style="display:none" onclick="compartirCanvas(\'rep_canvas\',\'Mi reporte semanal\')">📲 Compartir por WhatsApp</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';}
+function postReporte(){dibujarReporte();}
+function dibujarReporte(){
+ const cv=$("#rep_canvas");if(!cv)return;const ctx=cv.getContext("2d"),W=cv.width,H=cv.height,d=datosSemana();
+ fondoCanvas(ctx,W,H,"📊 MI SEMANA");
+ ctx.textAlign="center";ctx.fillStyle="#a9b8d8";ctx.font="400 32px system-ui,Arial";
+ ctx.fillText(fmtFecha(d.desde)+" — "+fmtFecha(hoy())+(d.ejemplo?" · EJEMPLO":""),W/2,285);
+ const filas=[["✅ Tareas resueltas",String(d.resueltas)],
+  ["⏰ Tiempo ahorrado",Math.floor(d.minutos/60)+" h "+(d.minutos%60)+" min"],
+  ["💵 Ventas de la semana",fmt$(d.ventas)+" MXN"],
+  ["📅 Citas / pedidos",String(d.citas)],
+  ["📒 Fiados por cobrar",String(d.fiados)]];
+ let y=400;
+ filas.forEach(f=>{ctx.fillStyle="#101d38";ctx.beginPath();ctx.roundRect(80,y-58,W-160,104,20);ctx.fill();
+  ctx.strokeStyle="#2a3d66";ctx.lineWidth=3;ctx.stroke();
+  ctx.textAlign="left";ctx.fillStyle="#f4f7ff";ctx.font="700 36px system-ui,Arial";ctx.fillText(f[0],115,y+12);
+  ctx.textAlign="right";ctx.fillStyle="#f5c542";ctx.font="900 42px system-ui,Arial";ctx.fillText(f[1],W-115,y+14);y+=132;});
+ ctx.textAlign="center";ctx.fillStyle="#22c55e";ctx.font="900 40px system-ui,Arial";
+ ctx.fillText("🤖 Mi empleado virtual trabajó por mí",W/2,y+40);
+ ctx.fillStyle="#a9b8d8";ctx.font="400 28px system-ui,Arial";
+ ctx.fillText("Tu Empleado Virtual · © 2026 Héctor Valencia",W/2,H-52);
+ cv.style.display="block";
+ const bd=$("#rep_descargar"),bc=$("#rep_compartir");
+ if(bd)bd.style.display="flex";if(bc)bc.style.display="flex";}
+/* --- respaldo --- */
+function vRespaldo(){
+ const dias=diasDesde(S.ultimoRespaldo);
+ return '<div class="card"><h2>💾 Respaldo de tu negocio</h2>'
+ +'<p>Guarda una copia de <b>todo</b>: clientes, agenda, cuentas, fiados, catálogo con fotos y reglas. Si cambias de celular, restauras en un minuto.</p>'
+ +(S.ultimoRespaldo
+   ?'<p><span class="pill '+(dias>=14?"bad":"ok")+'">Último respaldo: '+fmtFecha(S.ultimoRespaldo)+(dias>=14?" · hace "+dias+" días, toca respaldar":"")+'</span></p>'
+   :'<div class="banner">⚠️ Todavía no tienes respaldo. Haz el primero ahorita, es un toque.</div>')
+ +'<button class="btn primary" onclick="compartirRespaldo()">💾 Respaldar ahora (un toque)</button>'
+ +'<button class="btn" onclick="exportarRespaldo()">⬇️ Descargar archivo de respaldo</button>'
+ +'<h3>♻️ Restaurar</h3>'
+ +'<label>Elige tu archivo de respaldo</label><input type="file" accept="application/json,.json" onchange="importarRespaldo(this)">'
+ +'<button class="btn" onclick="sincronizar()">☁️ Sincronizar con el servidor</button>'
+ +'<button class="btn" onclick="restaurarServidor()">☁️ Restaurar desde el servidor</button>'
+ +'<p class="small mut">Tu respaldo es privado: guárdalo donde solo tú lo veas. Restaurar reemplaza los datos de este celular con los del respaldo.</p>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>'+bannerServidor();}
+
+/* ---------- v1.2: plantillas, métricas, bandeja y reglas ---------- */
 function guardarBorrador(t){S.borrador={texto:t,actualizado:new Date().toISOString()};guardar();}
 function pendientes(){return S.propuestas.filter(x=>x.estado==="pendiente").length;}
 function metricasHTML(){

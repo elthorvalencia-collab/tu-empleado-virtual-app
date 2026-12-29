@@ -1,14 +1,21 @@
-# Qué sigue — Tu Empleado Virtual v1.1
+# Qué sigue — Tu Empleado Virtual v1.2
 
 © 2026 Héctor Valencia.
 
-## v1.1 (hecha el 2026-12-29)
+## v1.2 (hecha el 2026-12-29)
+
+- [x] Demo guiada 60 s con voz, pago fácil + «Ya pagué» + recordatorio
+      de vencimiento, avisos en la app, catálogo con fotos (cotización
+      y QR), reporte semanal en imagen, respaldo con un toque y aviso
+      de respaldo viejo. Sin modo empleado humano (descartado por Héctor).
+- [ ] Publicar v1.2 (repo + release con APK firmado misma llave) y verificar
+      en vivo; Héctor prueba guía/fotos/reporte en su Galaxy A25.
+
+## v1.1 (publicada el 2026-12-29)
 
 - [x] Demo inmediata + selector de plantillas por giro, bandeja de
       aprobaciones con filtros, reglas del negocio, métricas en portada,
       tooltip «● local», Reintentar sin perder borrador, migración v1.0.
-- [ ] Publicar v1.1 (repo + release con APK firmado misma llave) y verificar
-      en vivo; Héctor prueba bandeja/reglas en su Galaxy A25.
 
 ## Para lanzar (v1.0, ya en vivo)
 
