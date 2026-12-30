@@ -1,5 +1,5 @@
-/* Tu Empleado Virtual v1.6 — © 2026 Héctor Valencia */
-const CACHE = "empleado-v1.6";
+/* Tu Empleado Virtual v1.7 — © 2026 Héctor Valencia */
+const CACHE = "empleado-v1.7";
 const ARCHIVOS = ["./", "index.html", "app/index.html", "hv-intro.js", "arte.js", "qr.js", "icon.svg", "manifest.webmanifest", "descarga.html", "privacidad.html", "terminos.html"];
 
 self.addEventListener("install", (e) => {

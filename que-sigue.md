@@ -1,6 +1,16 @@
-# Qué sigue — Tu Empleado Virtual v1.6
+# Qué sigue — Tu Empleado Virtual v1.7
 
 © 2026 Héctor Valencia.
+
+## v1.7 SELLO HV · EMPLEADO DEL GOLFO (2026-12-29)
+
+- [x] Sello HV dorado, 4 escenas fotorrealistas nuevas con
+      efectos (gaviotas, luciérnagas, lluvia/relámpago), recorrido
+      película 35 s con voz, Tema HV, vibración, pantalla
+      completa, guardar foto, póster HV con QR, letra grande y
+      alto contraste. Sin migración; regalos v1.5 intactos.
+- [ ] Publicar v1.7 (repo + release APK misma llave, SIN migración)
+      y verificar en vivo; Héctor la prueba en su Galaxy A25.
 
 ## v1.6 ÉPICO Y REALISTA (2026-12-29)
 
@@ -8,8 +18,8 @@
       dueño/noche en arte.js diferido tras intro, conteo animado,
       confeti + sello dorado, sonidos suaves, voz portada, modo
       noche elegante auto/manual y día claro, descarga épica.
-- [ ] Publicar v1.6 (repo + release APK misma llave, SIN migración)
-      y verificar en vivo; Héctor la prueba en su Galaxy A25.
+- [x] v1.6 publicada y verificada en vivo (Pages verde, release
+      v1.6 Latest, APK misma llave).
 
 ## v1.5 códigos de regalo 🎁 (hecha el 2026-12-29)
 

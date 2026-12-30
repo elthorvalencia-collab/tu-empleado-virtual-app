@@ -1,4 +1,4 @@
-# Tu Empleado Virtual v1.6
+# Tu Empleado Virtual v1.7
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
@@ -15,8 +15,21 @@ descuentos sin permiso del dueño**.
 - App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
 - Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
-- APK Android: release `v1.6` del repo `tu-empleado-virtual-app`
-  (`tu-empleado-virtual-v1.6.apk`, se instala encima de la v1.5)
+- APK Android: release `v1.7` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.7.apk`, se instala encima de la v1.6)
+
+## v1.7 SELLO HV · EMPLEADO DEL GOLFO (2026-12-29)
+
+Identidad propia con Sello HV dorado en portada, panel 👑, regalo
+🎁 y descarga. Ciclo de 4 escenas fotorrealistas originales nuevas
+(amanecer dorado con gaviotas, atardecer Miramar, noche con
+luciérnagas y tormenta tropical con lluvia y relámpago suave:
+negocio abierto y seguro), automática según la hora o con botón.
+Recorrido película de 35 segundos con voz y barras de cine,
+Tema HV musical original, vibración en celebración/alerta,
+pantalla completa, guardar foto de portada, póster único HV
+descargable con QR real, letra grande y alto contraste. Sin
+migración de servidor; códigos de regalo v1.5 intactos.
 
 ## v1.6 ÉPICO Y REALISTA (2026-12-29)
 
@@ -40,7 +53,7 @@ nota y estado, con apagar/reactivar. Quien lo recibe lo canjea en
 «🎁 Tengo un código de regalo» y queda activo gratis; código
 inválido, vencido, apagado o sin usos avisa derecho, y el mismo
 negocio nunca gasta dos usos. Servidor: migración aditiva
-`servidor/migracion-v1.6-regalos.sql` (sin borrar datos ni tocar el
+`servidor/migracion-v1.5-regalos.sql` (sin borrar datos ni tocar el
 PIN ya reclamado; códigos de activación viejos intactos). Si la
 migración aún no se aplica, la app lo dice claro y el código no se
 gasta. ConsentiDogs y Pollos EL CORDERO no se tocan (solo demos
