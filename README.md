@@ -1,4 +1,4 @@
-# Tu Empleado Virtual v1.4.1
+# Tu Empleado Virtual v1.5
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
@@ -15,8 +15,26 @@ descuentos sin permiso del dueño**.
 - App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
 - Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
-- APK Android: release `v1.4.1` del repo `tu-empleado-virtual-app`
-  (`tu-empleado-virtual-v1.4.1.apk`, se instala encima de la v1.4)
+- APK Android: release `v1.5` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.5.apk`, se instala encima de la v1.4.1)
+
+## v1.5 — códigos de regalo 🎁 (2026-12-29)
+
+Héctor genera desde su panel 👑 códigos de regalo para su familia:
+elige plan (mensual/anual/completo), duración (30 días, 6 meses,
+1 año o sin vencimiento permanente), usos (1/5/10/personalizado
+1–100), vigencia del código y nota para quién. Copia el código o
+manda el mensaje listo por WhatsApp con el enlace de la app. Lista
+de todos sus códigos con plan, duración, usos usados/restantes,
+nota y estado, con apagar/reactivar. Quien lo recibe lo canjea en
+«🎁 Tengo un código de regalo» y queda activo gratis; código
+inválido, vencido, apagado o sin usos avisa derecho, y el mismo
+negocio nunca gasta dos usos. Servidor: migración aditiva
+`servidor/migracion-v1.5-regalos.sql` (sin borrar datos ni tocar el
+PIN ya reclamado; códigos de activación viejos intactos). Si la
+migración aún no se aplica, la app lo dice claro y el código no se
+gasta. ConsentiDogs y Pollos EL CORDERO no se tocan (solo demos
+separadas, como siempre).
 
 ## v1.4.1 — encabezado y avisos sin cortarse (2026-12-29)
 

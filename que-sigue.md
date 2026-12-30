@@ -1,6 +1,24 @@
-# Qué sigue — Tu Empleado Virtual v1.4.1
+# Qué sigue — Tu Empleado Virtual v1.5
 
 © 2026 Héctor Valencia.
+
+## v1.5 códigos de regalo 🎁 (hecha el 2026-12-29)
+
+- [x] Panel 👑: generar regalo (plan/duración/usos/vigencia/nota),
+      copiar código, copiar mensaje listo, mandar por WhatsApp,
+      lista con estado y apagar/reactivar.
+- [x] Pantalla «🎁 Tengo un código de regalo» visible en inicio,
+      pago y modo básico; canje gratis guardado, pase permanente
+      etiquetado, errores derechos (inválido/vencido/apagado/sin
+      usos), código pendiente se canjea solo tras registrarse.
+- [x] Migración SQL aditiva idempotente en
+      `servidor/migracion-v1.5-regalos.sql` + secciones numeradas en
+      `servidor/secciones-v15/`; `schema-empleado.sql` completo
+      actualizado. Sin borrar datos, PIN intacto, códigos viejos OK.
+- [ ] Aplicar la migración en Supabase (4 secciones) y verificar
+      RPC desde fuera ANTES de anunciar los regalos.
+- [ ] Publicar v1.5 (repo + release APK misma llave) y verificar en
+      vivo; Héctor genera su primer código de regalo de prueba.
 
 ## v1.4.1 encabezado y avisos (hecha el 2026-12-29)
 
