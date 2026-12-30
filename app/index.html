@@ -180,7 +180,7 @@ body.fluido #app .card,body.fluido #app .banner,body.fluido #app .hero,body.flui
 @media(max-width:380px){.hero img.foto{height:350px}.hero .txt h2{font-size:29px}}
 @media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:17px}body{font-size:16px}}
 
-/* ===== v1.7 SELLO HV · EMPLEADO DEL GOLFO ===== */
+/* ===== v1.8 SELLO HV · EMPLEADO DEL GOLFO ===== */
 .selloHV{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#fff3c4,#f5c542 45%,#b8860b);color:#241a00;font-weight:900;border:2px solid #fff8dc;border-radius:999px;padding:6px 14px 6px 7px;box-shadow:0 10px 28px rgba(245,197,66,.45),inset 0 1px 0 #fff;font-size:14px;letter-spacing:.4px}
 .selloHV .mono{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8dc,#f5c542 55%,#8a6208);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;border:2px solid #fff3c4;box-shadow:inset 0 0 0 2px rgba(138,98,8,.5)}
 .hero .selloHV{position:absolute;top:12px;left:12px;z-index:3;font-size:11px;padding:5px 10px 5px 6px;max-width:52%}.hero .selloHV .mono{width:27px;height:27px;font-size:12px}.hero img.foto{height:470px}.hero .txt h2{font-size:31px}
@@ -205,6 +205,15 @@ body.dia.contraste{--mut:#24365e;--line:#44577c;--txt:#0a1730}
 @media(prefers-reduced-motion:reduce){#pelicula .escena img{animation:none}}
 body.fluido #pelicula .escena img{animation:none}
 @media(max-width:380px){.hero .selloHV{font-size:12px;padding:5px 10px 5px 6px}.hero .selloHV .mono{width:28px;height:28px;font-size:13px}.hero .escenas button{width:40px;height:40px;font-size:18px}}
+/* ===== v1.8 BLINDAJE PARA VENDER ===== */
+.paso3{display:flex;gap:12px;align-items:flex-start;background:#101d38;border:2px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;text-align:left}
+body.dia .paso3{background:#f7faff}
+.paso3 .num{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ffe08a,#d99a16);color:#241a00;font-size:23px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.paso3 b{font-size:19px}.paso3 p{margin:3px 0 0}
+details.faq{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:#101d38}
+body.dia details.faq{background:#f7faff}
+details.faq summary{font-weight:900;font-size:18px;cursor:pointer;min-height:44px}
+.reglaSi{border-left:8px solid var(--green)} .reglaNo{border-left:8px solid var(--red)}
 </style>
 </head>
 <body>
@@ -226,12 +235,12 @@ body.fluido #pelicula .escena img{animation:none}
 </header>
 <div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.7 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.8 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="descarga.html">Descargar</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.7 SELLO HV · EMPLEADO DEL GOLFO — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.8 SELLO HV · EMPLEADO DEL GOLFO — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
@@ -258,7 +267,7 @@ function estadoInicial(){return{
  negocio:{id:"",nombre:"",giro:"citas",whatsapp:"",correo:"",ciudad:"Tampico",ubicacion:"",horario:"",logo:"",tono:"amable",reglas:"No dar descuentos sin permiso del dueño. Lo delicado se pasa al dueño.",referidoPor:"",codigoReferido:"",pruebaHasta:"",activoHasta:"",estado:"sin_registro",plan:"",registrado:false,pasePermanente:false,planRegalo:"",codigoRegaloPendiente:""},
  servicios:[],agenda:[],cuentas:[],fiados:[],clientes:[],cupon:{umbral:10,premio:"Un servicio gratis (lo defines tú)"},
  mensajes:[],msgDia:{fecha:"",n:0},paseLibre:false,sonido:true,tema:"auto",escena:"auto",letraGrande:false,contraste:false,demo:"",colaSync:false,
- propuestas:[],borrador:{texto:"",actualizado:""},guiaVoz:true,ultimoRespaldo:"",pagoAviso:{plan:"",monto:0,fecha:""},
+ guiaVista:false,propuestas:[],borrador:{texto:"",actualizado:""},guiaVoz:true,ultimoRespaldo:"",pagoAviso:{plan:"",monto:0,fecha:""},
  reglas:{horarioAtencion:"",politicaCambios:"Cambios y cancelaciones: avisar con tiempo; el dueño confirma cada caso.",topeDescuento:0,montoMaxSinPreguntar:500,escalarReclamos:true,notaEscalamiento:"Reclamos delicados, montos grandes y precios no confirmados pasan al dueño."},
  metricas:{ejemplo:false,resueltas:0,minutos:0,respuesta:0},
  config:{anuncio:"",precio_mes:99,precio_anual:990,precio_creditos_50:49,precio_creditos_150:99,enlace_pago:"",transferencia:"",prueba_dias:7,whatsapp_hector:""},creditos:{saldo:null,movimientos:[]}
@@ -307,7 +316,7 @@ function migrar(d){
  S.reglas.topeDescuento=Math.min(100,Math.max(0,+S.reglas.topeDescuento||0));
  S.reglas.montoMaxSinPreguntar=Math.max(0,+S.reglas.montoMaxSinPreguntar||0);
  S.demo=typeof S.demo==="string"?S.demo:"";S.paseLibre=!!S.paseLibre;S.sonido=S.sonido!==false;S.tema=["auto","dia","noche"].includes(S.tema)?S.tema:"auto";S.escena=["auto","amanecer","atardecer","noche2","tormenta"].includes(S.escena)?S.escena:"auto";S.letraGrande=!!S.letraGrande;S.contraste=!!S.contraste;
- S.colaSync=!!S.colaSync;S.guiaVoz=S.guiaVoz!==false;S.ultimoRespaldo=String(S.ultimoRespaldo||"");
+ S.guiaVista=!!S.guiaVista;S.colaSync=!!S.colaSync;S.guiaVoz=S.guiaVoz!==false;S.ultimoRespaldo=String(S.ultimoRespaldo||"");
  return S;}
 function cargar(){try{const raw=localStorage.getItem("tev_v1");if(raw)migrar(JSON.parse(raw));}catch(e){}}
 function toggleConnTip(){const t=$("#connTip");if(t)t.style.display=t.style.display==="none"?"block":"none";}
@@ -409,7 +418,7 @@ function activarParallax(){if(parallaxOk)return;parallaxOk=true;let tick=false;
   const y=Math.max(-26,Math.min(26,window.scrollY*.14));
   img.style.transform="scale(1.08) translateY("+y+"px)";});},{passive:true});}
 
-/* ===== v1.7 Sello HV · Empleado del Golfo: escenas, película, póster ===== */
+/* ===== v1.8 Sello HV · Empleado del Golfo: escenas, película, póster ===== */
 const ESCENAS={amanecer:{em:"🌅",nom:"Amanecer dorado"},atardecer:{em:"🌇",nom:"Atardecer Miramar"},noche2:{em:"🌙",nom:"Noche del Golfo"},tormenta:{em:"⛈️",nom:"Tormenta: abierto y seguro"}};
 function escenaActual(){if(S.escena&&S.escena!=="auto"&&arteSrc(S.escena))return S.escena;
  const h=new Date().getHours();
@@ -633,7 +642,7 @@ function render(){
  $("#hlogo").innerHTML=S.negocio.logo?'<img src="'+esc(S.negocio.logo)+'" alt="">'
    :(arteSrc("presentador")?'<img src="'+arteSrc("presentador")+'" alt="">':"🤖");
  pintarConn();
- const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,regalo:vRegalo,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas,pago:vPago,reporte:vReporte,respaldo:vRespaldo};
+ const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,regalo:vRegalo,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas,pago:vPago,reporte:vReporte,respaldo:vRespaldo,ayuda:vAyuda};
  try{
   app.innerHTML=bannerDemo()+(V[view]||vInicio)();
  }catch(e){
@@ -671,6 +680,7 @@ function vInicio(){
  +(S.negocio.registrado||S.demo?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio (gratis)</button><button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo</button>')
  +'</div></div>';
  if(c.anuncio)h+='<div class="banner greenb">📣 '+esc(c.anuncio)+'</div>';
+ if(!S.guiaVista&&!S.demo)h+=guia3HTML();
  h+=bannerVencimiento()+avisosHTML()+metricasHTML()+bannerServidor();
  if(p.tipo==="basico")h+='<div class="banner">⏰ Tu prueba terminó. Estás en modo básico: tus datos están a salvo. Activa tu negocio para seguir completo.<button class="btn goldb" onclick="go(\'negocio\')">⚙️ Ver cómo activar</button></div>';
  h+='<nav class="menu" aria-label="Menú principal">'
@@ -686,6 +696,7 @@ function vInicio(){
  +'<button class="tile wide" onclick="iniciarGuia()"><span class="em">🎓</span> Demo guiada de 60 segundos</button>'
  +'<button class="tile wide" onclick="go(\'demos\')"><span class="em">🧪</span> Demos por giro: comercio, citas, soporte…</button>'
  +'<button class="tile wide" onclick="go(\'regalo\')"><span class="em">🎁</span> Tengo un código de regalo</button>'
+ +'<button class="tile wide" onclick="go(\'ayuda\')"><span class="em">🛡️</span> Ayuda, privacidad y reglas claras</button>'
  +'<button class="tile wide owner" onclick="go(\'dueno\')"><span class="em">👑</span> Soy el dueño (Héctor)</button>'
  +'</nav>';
  h+='<div class="card"><h3>🎁 Prueba completa '+(c.prueba_dias||7)+' días</h3><p>Descarga gratis, sin cobro de instalación. Solo '+fmt$(c.precio_mes)+'/mes o '+fmt$(c.precio_anual)+' al año. Créditos extra opcionales desde '+fmt$(c.precio_creditos_50||49)+'.</p>'
@@ -705,6 +716,58 @@ function tile(em,txt,v){return '<button class="tile" onclick="go(\''+v+'\')"><sp
 function vozPortada(){hablar("Hola, soy tu empleado virtual. Contesto mensajes, agendo citas y pedidos, recuerdo pagos y llevo tus cuentas. Tú apruebas todo con un toque. Pruébame gratis siete días, sin cobro de instalación.");}
 function toggleSonido(){S.sonido=!S.sonido;guardar();beep(880);render();}
 function demoSinRegistro(){go("demos");}
+
+/* ===== v1.8 BLINDAJE: guía 3 pasos, privacidad simple, FAQ voz, borrar datos ===== */
+function pasos3HTML(){return ''
+ +'<div class="paso3"><div class="num">1</div><div><b>Registra tu negocio gratis</b><p class="mut">Nombre, giro y WhatsApp. Empiezas 7 días de prueba completa, sin tarjeta y sin cobro de instalación.</p></div></div>'
+ +'<div class="paso3"><div class="num">2</div><div><b>Enséñale hablando</b><p class="mut">Dile tus precios, horario y cómo quieres que conteste. Nunca inventa precios: lo que no sabe, te lo pasa a ti.</p></div></div>'
+ +'<div class="paso3"><div class="num">3</div><div><b>Tú apruebas con un toque</b><p class="mut">Él propone respuestas, citas y cobros en tu bandeja. Nada se manda solo: tú apruebas, editas o rechazas.</p></div></div>';}
+function guia3HTML(){return '<div class="card" id="guia3"><h2>👋 Empieza en 3 pasos</h2>'+pasos3HTML()
+ +'<button class="btn primary" onclick="marcarGuiaVista();go(\'registro\')">🚀 Paso 1: registrar mi negocio</button>'
+ +'<button class="btn" onclick="marcarGuiaVista();go(\'ayuda\')">🛡️ Ver privacidad y reglas claras</button>'
+ +'<button class="btn smallb" onclick="marcarGuiaVista();render()">Saltar por ahora</button>'
+ +'<p class="small mut">Puedes volver a ver esta guía cuando quieras en «🛡️ Ayuda, privacidad y reglas claras».</p></div>';}
+function marcarGuiaVista(){S.guiaVista=true;guardar();}
+const FAQ=[
+ ["¿Cuánto cuesta?","Descargar e instalar es gratis, sin cobro de instalación. Prueba completa de siete días sin tarjeta. Después, noventa y nueve pesos al mes o novecientos noventa al año por negocio. Los créditos extra son opcionales y solo para extras."],
+ ["¿Cómo funciona la prueba de 7 días?","Al registrar tu negocio empiezas tu prueba completa. Si al terminar no activas tu plan, pasas a modo básico y tus datos no se borran."],
+ ["¿Qué es el código de regalo?","Héctor puede mandarte un pase gratis por WhatsApp. Lo metes en Tengo un código de regalo y tu plan se activa sin pagar, por el tiempo que diga el código, hasta sin vencimiento."],
+ ["¿Puedo cancelar o pausar?","No hay contrato largo ni multa. Si dejas de pagar, tu negocio pasa a modo básico sin borrar tus datos, y se reactiva cuando pagues de nuevo o canjees un regalo."],
+ ["¿Funciona sin internet?","Sí. Tus datos se guardan privados en tu celular y la app trabaja sin internet. Cuando vuelve la conexión, se sincroniza el respaldo y tu activación."],
+ ["¿Contesta solo por WhatsApp?","Hoy prepara la respuesta y tú la envías con un toque, para que siempre revises. El envío automático requiere la cuenta oficial de WhatsApp de tu negocio y tu permiso; todavía no está conectado y no fingimos que sí."]];
+function vozFaq(i){const f=FAQ[i];if(f)hablar(f[0]+" "+f[1]);}
+function vAyuda(){const c=S.config;let h='<div class="card"><h2>🛡️ Ayuda, privacidad y reglas claras</h2>'
+ +'<p>'+selloHV()+'</p><h3>👋 Guía de primera vez: 3 pasos</h3>'+pasos3HTML()
+ +'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio</button>'
+ +'<button class="btn" onclick="go(\'entrena\')">🎓 Entrena por voz</button>'
+ +'<button class="btn" onclick="go(\'bandeja\')">📥 Ver mi bandeja de aprobaciones</button></div>'
+ +'<div class="card"><h3>🔒 Tu privacidad, en palabras simples</h3>'
+ +'<div class="item reglaSi"><b>✅ Lo que sí se guarda</b><p>Solo lo que tú escribes: tu negocio, servicios y precios, agenda, cuentas, fiados y clientes que anotas. Primero se guarda <b>privado en tu celular</b> y funciona sin internet.</p></div>'
+ +'<div class="item reglaSi"><b>☁️ Para qué es el servidor</b><p>Solo para tu registro, tu activación o código de regalo, tus pagos con Héctor y una copia de respaldo de tu negocio. Héctor ve quién se registró, quién está activo y quién pagó; <b>no ve tus clientes ni tus cuentas</b>.</p></div>'
+ +'<div class="item reglaNo"><b>🚫 Lo que nunca hacemos</b><p>No espiamos tu celular, no leemos tus WhatsApp, no rastreamos tu ubicación, <b>no vendemos tus datos</b> y no los compartimos con anunciantes.</p></div>'
+ +'<div class="item reglaNo"><b>💬 WhatsApp automático: no conectado</b><p>Hoy tu empleado <b>prepara</b> la respuesta y tú la envías con un toque. El automático real necesita la cuenta oficial de WhatsApp de tu negocio y tu permiso; hasta que se conecte, aquí se dice derecho.</p></div>'
+ +'<div class="item reglaNo"><b>⚠️ No sustituye a una persona en urgencias</b><p>En salud, leyes o emergencias, esta app solo agenda e informa con tus datos. No diagnostica, no decide por un profesional y no sustituye llamar al 911 o atender en persona.</p></div>'
+ +'<p class="small mut">Precio claro: descarga gratis · prueba '+(c.prueba_dias||7)+' días · '+fmt$(c.precio_mes)+'/mes o '+fmt$(c.precio_anual)+'/año · sin instalación · créditos extra opcionales '+fmt$(c.precio_creditos_50||49)+' y '+fmt$(c.precio_creditos_150||99)+' solo para extras.</p></div>'
+ +'<div class="card"><h3>❓ Preguntas frecuentes</h3><p class="mut">Toca una pregunta para verla, o escúchala en voz alta.</p>'
+ +FAQ.map((f,i)=>'<details class="faq"><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p><button class="btn smallb" onclick="vozFaq('+i+')">🔊 Escuchar</button></details>').join("")
+ +'</div>'
+ +'<div class="card"><h3>🗑️ Borrar mis datos de este celular</h3>'
+ +'<p>Borra de <b>este celular</b>: tu negocio, agenda, cuentas, fiados, clientes, catálogo y reglas. Haz un respaldo antes si los quieres guardar.</p>'
+ +'<p class="small mut">Esto <b>no borra</b> tu registro del servidor ni el panel 👑 del dueño. Para pedir que se borre tu registro del servidor, contacta a Héctor por el medio donde te atendió.</p>'
+ +'<button class="btn" onclick="go(\'respaldo\')">💾 Primero hacer respaldo</button>'
+ +'<button class="btn danger" onclick="borrarMisDatos()">🗑️ Borrar mis datos de este celular</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;}
+function borrarMisDatos(){
+ if(S.demo){toast("🧪 Sal de la demo primero: tus datos reales están guardados aparte");return;}
+ if(!confirm("¿Borrar los datos de tu negocio de ESTE celular?\n\nSe borran agenda, cuentas, fiados, clientes, catálogo y reglas de este teléfono.\nNO se borra tu registro del servidor ni el panel del dueño.\n\nSi no tienes respaldo, no se pueden recuperar."))return;
+ if(!confirm("Última confirmación: ¿seguro que quieres borrarlos de este celular?"))return;
+ const prefs={config:S.config,tema:S.tema,escena:S.escena,sonido:S.sonido,letraGrande:S.letraGrande,contraste:S.contraste,paseLibre:S.paseLibre};
+ S=estadoInicial();Object.assign(S,prefs);S.guiaVista=false;
+ try{localStorage.removeItem("tev_backup");}catch(e){}
+ guardar();viewStack=[];view="inicio";render();window.scrollTo(0,0);
+ toast("🗑️ Datos borrados de este celular. Tu registro del servidor y el panel 👑 siguen intactos");}
+
 /* ---------- registro ---------- */
 function vRegistro(){
  const n=S.negocio;
@@ -2040,8 +2103,7 @@ function vPanel(){
  +'<div class="row"><div><label>50 créditos $</label><input id="cfg_cr50" inputmode="decimal" value="'+esc(c.precio_creditos_50||49)+'"></div>'
  +'<div><label>150 créditos $</label><input id="cfg_cr150" inputmode="decimal" value="'+esc(c.precio_creditos_150||99)+'"></div></div>'
  +'<label>Enlace de pago (vacío = por confirmar)</label><input id="cfg_enlace" value="'+esc(c.enlace_pago||"")+'" placeholder="https://…">'
- +'<label>Datos de transferencia (se muestran a los negocios)</label><input id="cfg_transf" value="'+esc(c.transferencia||"")+'" placeholder="Banco, CLABE, nombre…">'
- +'<button class="btn primary" onclick="guardarConfig()">💾 Guardar precios y anuncio</button></div>'
++'</div>'+cobroHTML(c)
  +'<div class="card"><h3>🔐 Cambiar mi PIN</h3>'
  +'<label>PIN nuevo (6–8 dígitos)</label><input id="pin_nuevo" type="password" inputmode="numeric" autocomplete="new-password">'
  +'<button class="btn" onclick="cambiarPin()">🔐 Cambiar PIN</button>'
@@ -2087,6 +2149,43 @@ async function apagarCodigoIdx(i){const x=panelData&&panelData.codigos&&panelDat
   toast(r&&r.mensaje?r.mensaje:(r&&r.ok?"✅ Hecho":"⚠️ No se pudo"));cargarPanel();}
  catch(e){if(esMigracionPendiente(e))avisoMigracionRegalo();
   else toast("📴 Servidor por conectar");}}
+
+/* ===== v1.8 cobro listo: RPC existente empleado_guardar_config =====
+   Los campos viven como borrador SOLO en el celular de Héctor
+   (tev_cobro_local, fuera de S y del respaldo). Al servidor solo se
+   manda el texto de transferencia si él activa «mostrar»; si no,
+   se manda vacío y la pantalla de pago sigue «por confirmar».
+   En el panel la CLABE se muestra enmascarada (últimos 4 dígitos). */
+function cobroLocal(){try{const d=JSON.parse(localStorage.getItem("tev_cobro_local")||"{}");
+ return{banco:String(d.banco||""),titular:String(d.titular||""),clabe:String(d.clabe||"").replace(/\D/g,""),concepto:String(d.concepto||""),mostrar:!!d.mostrar};}catch(e){return{banco:"",titular:"",clabe:"",concepto:"",mostrar:false};}}
+function mascaraClabe(x){const d=String(x||"").replace(/\D/g,"");return d?"•••• •••• •••• "+d.slice(-4):"sin capturar";}
+function cobroHTML(c){const d=cobroLocal();const publicado=!!(c.transferencia||c.enlace_pago);
+ return '<div class="card"><h3>💳 Mis datos de cobro</h3>'
+ +'<p class="small mut">Captúralos aquí, en tu panel protegido. <b>Nunca los mandes por chat.</b> Mientras no actives «mostrar», la pantalla de pago de los negocios sigue diciendo <b>«por confirmar»</b> y tu CLABE no sale de este celular.</p>'
+ +'<p><span class="pill '+(publicado?"ok":"")+'">'+(publicado?"🟢 Cobro publicado para los negocios":"⏳ Cobro por confirmar (aún no se muestra)")+'</span></p>'
+ +'<label>Banco</label><input id="cob_banco" value="'+esc(d.banco)+'" placeholder="Ej. BBVA, Banorte, Spin…" autocomplete="off">'
+ +'<label>Titular de la cuenta</label><input id="cob_titular" value="'+esc(d.titular)+'" placeholder="Nombre tal como está en el banco" autocomplete="off">'
+ +'<label>CLABE (18 dígitos) o número de cuenta</label><input id="cob_clabe" inputmode="numeric" autocomplete="off" placeholder="'+(d.clabe?"Guardada: "+mascaraClabe(d.clabe)+" — escribe otra solo si la cambias":"18 dígitos, sin espacios")+'">'
+ +'<p class="small mut">Guardada en este celular: <b>'+mascaraClabe(d.clabe)+'</b>. Aquí solo se ven los últimos 4 dígitos.</p>'
+ +'<label>Concepto que deben poner</label><input id="cob_concepto" value="'+esc(d.concepto)+'" placeholder="Ej. Tu Empleado Virtual + nombre de tu negocio">'
+ +'<label>Enlace de pago (opcional, vacío = por confirmar)</label><input id="cfg_enlace" value="'+esc(c.enlace_pago||"")+'" placeholder="https://…">'
+ +'<label class="check"><input type="checkbox" id="cob_mostrar" '+(d.mostrar?"checked":"")+'> 👀 Mostrar estos datos en la pantalla de pago de los negocios</label>'
+ +'<p class="small mut">Si lo apagas y guardas, se quitan del servidor y vuelve «por confirmar». Tu borrador sigue guardado solo en este celular.</p>'
+ +'<button class="btn primary" onclick="guardarConfig()">💾 Guardar precios y mis datos de cobro</button></div>';}
+function leerCobro(){const prev=cobroLocal();
+ const clabeNueva=($("#cob_clabe")?$("#cob_clabe").value:"").replace(/\D/g,"");
+ const d={banco:($("#cob_banco")?$("#cob_banco").value.trim():""),
+  titular:($("#cob_titular")?$("#cob_titular").value.trim():""),
+  clabe:clabeNueva||prev.clabe,
+  concepto:($("#cob_concepto")?$("#cob_concepto").value.trim():""),
+  mostrar:!!($("#cob_mostrar")&&$("#cob_mostrar").checked)};
+ if(clabeNueva&&clabeNueva.length!==18&&clabeNueva.length<10){toast("⚠️ Revisa la CLABE: son 18 dígitos (o cuenta de al menos 10)");return null;}
+ try{localStorage.setItem("tev_cobro_local",JSON.stringify(d));}catch(e){}
+ return d;}
+function transferenciaCobro(){const d=leerCobro();if(!d)return S.config.transferencia||"";
+ if(!d.mostrar)return "";
+ if(!d.clabe){toast("⚠️ Para mostrar tu cobro falta la CLABE o cuenta");return "";}
+ return [d.banco,d.titular?"Titular: "+d.titular:"",d.clabe.length===18?"CLABE: "+d.clabe:"Cuenta: "+d.clabe,d.concepto?"Concepto: "+d.concepto:""].filter(Boolean).join(" · ");}
 async function guardarConfig(){
  const datos={anuncio:$("#cfg_anuncio").value.trim(),
   precio_mes:parseFloat($("#cfg_mes").value)||99,
@@ -2094,7 +2193,7 @@ async function guardarConfig(){
   precio_creditos_50:parseFloat($("#cfg_cr50").value)||49,
   precio_creditos_150:parseFloat($("#cfg_cr150").value)||99,
   enlace_pago:/^https:\/\//i.test($("#cfg_enlace").value.trim())?$("#cfg_enlace").value.trim():"",
-  transferencia:$("#cfg_transf").value.trim()};
+  transferencia:transferenciaCobro()};
  if($("#cfg_enlace").value.trim()&&!datos.enlace_pago)toast("⚠️ El enlace de pago debe empezar con https:// — no se guardó ese enlace");
  Object.assign(S.config,datos);guardar();
  try{const ok=await rpc("empleado_guardar_config",{p_pin_hash:ownerHash,p_anuncio:datos.anuncio,p_precio_mes:datos.precio_mes,p_precio_anual:datos.precio_anual,p_precio_creditos_50:datos.precio_creditos_50,p_precio_creditos_150:datos.precio_creditos_150,p_enlace_pago:datos.enlace_pago,p_transferencia:datos.transferencia});
