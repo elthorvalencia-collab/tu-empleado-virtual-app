@@ -16,13 +16,16 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a2a 0,transparent 55%),radial-gradient(800px 500px at 0 0,#24365e 0,transparent 55%),var(--bg);color:var(--txt);font-size:17px;line-height:1.45;overflow-x:hidden}
 a{color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
-header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px}
-header .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#b8860b);display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto;overflow:hidden}
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+header .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#b8860b);display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto;overflow:hidden}
 header .logo img{width:100%;height:100%;object-fit:cover}
-header h1{font-size:18px;margin:0;line-height:1.15}
-header .sub{font-size:13px;color:var(--mut)}
-.hbtn{margin-left:auto;display:flex;gap:8px;align-items:center}
-.iconbtn{background:var(--card2);color:var(--txt);border:2px solid var(--line);border-radius:12px;min-width:48px;min-height:48px;font-size:20px;cursor:pointer;padding:6px 10px}
+.htitle{flex:1 1 auto;min-width:0}
+header h1{font-size:18px;margin:0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sub{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{flex:1 1 100%;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+#conn{margin-right:auto}
+@media(min-width:640px){header{flex-wrap:nowrap}.hbtn{flex:0 0 auto;margin-left:auto}#conn{margin-right:0}}
+.iconbtn{background:var(--card2);color:var(--txt);border:2px solid var(--line);border-radius:12px;min-width:46px;min-height:46px;font-size:20px;cursor:pointer;padding:6px 10px;flex:0 0 auto}
 .iconbtn:active{transform:scale(.96)}
 #conn{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:#3a2c07;color:var(--gold);border:1px solid var(--gold);white-space:nowrap}
 #conn.on{background:#0c2e1a;color:#4ade80;border-color:var(--green)}
@@ -72,9 +75,9 @@ th{color:var(--gold)}
 canvas.art{width:100%;height:auto;border-radius:16px;border:2px solid var(--line);background:#fff}
 #qrbox{background:#fff;border-radius:16px;padding:14px;display:flex;justify-content:center;margin:12px auto;width:fit-content;max-width:100%}
 #qrbox img,#qrbox canvas{max-width:100%;height:auto}
-footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;max-width:640px;margin:0 auto}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:#0c2e1a;color:#dcfce7;border:2px solid var(--green);padding:14px 20px;border-radius:16px;font-weight:800;z-index:200;transition:transform .25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px calc(40px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(160px);opacity:0;visibility:hidden;pointer-events:none;background:#0c2e1a;color:#dcfce7;border:2px solid var(--green);padding:14px 20px;border-radius:16px;font-weight:800;z-index:200;transition:transform .25s,opacity .25s,visibility .25s;width:max-content;max-width:min(92vw,560px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 #loading{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
 .spin{width:54px;height:54px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -94,7 +97,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;
 @keyframes sk{to{background-position:-200% 0}}
 .fotoCat{width:100%;height:150px;object-fit:cover;border-radius:14px;border:2px solid var(--line);display:block;margin:8px 0}
 .fotoMini{width:54px;height:54px;object-fit:cover;border-radius:12px;border:2px solid var(--line);vertical-align:middle;margin-right:8px}
-#guia{position:fixed;left:12px;right:12px;bottom:14px;z-index:300;max-width:616px;margin:0 auto;background:linear-gradient(180deg,#2a2105,#1c1a10);border:3px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 16px 44px rgba(0,0,0,.65)}
+#guia{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:300;max-width:616px;margin:0 auto;background:linear-gradient(180deg,#2a2105,#1c1a10);border:3px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 16px 44px rgba(0,0,0,.65)}
 #guia h3{margin:0 0 6px;color:var(--gold);font-size:20px}
 .resaltado{outline:4px solid var(--gold)!important;outline-offset:3px;animation:pulso 1s infinite alternate}
 @keyframes pulso{from{box-shadow:0 0 0 0 rgba(245,197,66,.0)}to{box-shadow:0 0 0 10px rgba(245,197,66,.35)}}
@@ -126,7 +129,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px 40px;
 #guia .guiaFoto{width:100%;height:132px;object-fit:cover;object-position:center 18%;border-radius:14px;border:2px solid var(--gold);display:block;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){.hero img.foto,.hero .brillo{animation:none}}
 body.fluido .hero img.foto,body.fluido .hero .brillo{animation:none}
-@media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:16px}body{font-size:16px}}
+@media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:17px}body{font-size:16px}}
 </style>
 </head>
 <body>
@@ -140,19 +143,19 @@ body.fluido .hero img.foto,body.fluido .hero .brillo{animation:none}
 <div class="skel" aria-hidden="true"><i></i><i style="width:75%"></i><i style="width:55%"></i></div></div>
 <header id="topbar" style="display:none">
   <div class="logo" id="hlogo">🤖</div>
-  <div style="min-width:0"><h1 id="htitle">Tu Empleado Virtual</h1><div class="sub" id="hsub">© 2026 Héctor Valencia</div></div>
+  <div class="htitle"><h1 id="htitle">Tu Empleado Virtual</h1><div class="sub" id="hsub">© 2026 Héctor Valencia</div></div>
   <div class="hbtn"><button id="conn" type="button" onclick="toggleConnTip()" title="Toca para saber qué significa" aria-label="Estado de guardado. Toca para explicación">● local</button>
   <button class="iconbtn" id="btnBack" aria-label="Volver" title="Volver">←</button>
   <button class="iconbtn" id="btnHome" aria-label="Inicio" title="Inicio">🏠</button></div>
 </header>
 <div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.4 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.4.1 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="../descarga.html">Descargar</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.4 — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.4.1 — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
