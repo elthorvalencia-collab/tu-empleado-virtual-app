@@ -150,12 +150,12 @@ body.fluido .hero img.foto,body.fluido .hero .brillo{animation:none}
 </header>
 <div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.4.1 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.5 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
 <a href="../descarga.html">Descargar</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.4.1 — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.5 — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
@@ -179,7 +179,7 @@ const GIROS={
  otro:{nombre:"Otro giro (personalizado)",agenda:"📅 Agenda",unidad:"cita",verbo:"agendar",catalogo:[["Servicio principal",""]],faq:["¿Cuánto cuesta?","¿A qué hora abren?","¿Dónde están?"]}
 };
 function estadoInicial(){return{
- negocio:{id:"",nombre:"",giro:"citas",whatsapp:"",correo:"",ciudad:"Tampico",ubicacion:"",horario:"",logo:"",tono:"amable",reglas:"No dar descuentos sin permiso del dueño. Lo delicado se pasa al dueño.",referidoPor:"",codigoReferido:"",pruebaHasta:"",activoHasta:"",estado:"sin_registro",plan:"",registrado:false},
+ negocio:{id:"",nombre:"",giro:"citas",whatsapp:"",correo:"",ciudad:"Tampico",ubicacion:"",horario:"",logo:"",tono:"amable",reglas:"No dar descuentos sin permiso del dueño. Lo delicado se pasa al dueño.",referidoPor:"",codigoReferido:"",pruebaHasta:"",activoHasta:"",estado:"sin_registro",plan:"",registrado:false,pasePermanente:false,planRegalo:"",codigoRegaloPendiente:""},
  servicios:[],agenda:[],cuentas:[],fiados:[],clientes:[],cupon:{umbral:10,premio:"Un servicio gratis (lo defines tú)"},
  mensajes:[],msgDia:{fecha:"",n:0},paseLibre:false,sonido:true,demo:"",colaSync:false,
  propuestas:[],borrador:{texto:"",actualizado:""},guiaVoz:true,ultimoRespaldo:"",pagoAviso:{plan:"",monto:0,fecha:""},
@@ -218,6 +218,9 @@ function migrar(d){
  if(!(typeof S.negocio.logo==="string"&&S.negocio.logo.startsWith("data:image/")))S.negocio.logo="";
  S.negocio.id=idSeguro(S.negocio.id)===""+S.negocio.id?S.negocio.id:(S.negocio.id?idSeguro(S.negocio.id):"");
  S.negocio.registrado=!!S.negocio.registrado;
+ S.negocio.pasePermanente=!!S.negocio.pasePermanente;
+ S.negocio.planRegalo=["mensual","anual","completo"].includes(S.negocio.planRegalo)?S.negocio.planRegalo:"";
+ S.negocio.codigoRegaloPendiente=String(S.negocio.codigoRegaloPendiente||"").toUpperCase().slice(0,30);
  ["precio_mes","precio_anual","precio_creditos_50","precio_creditos_150","prueba_dias"].forEach(k=>{
    const v=+S.config[k];S.config[k]=(isFinite(v)&&v>0)?v:base.config[k];});
  ["anuncio","enlace_pago","transferencia","whatsapp_hector"].forEach(k=>{S.config[k]=String(S.config[k]==null?"":S.config[k]);});
@@ -242,6 +245,7 @@ function diasRestantes(f){if(!f)return 0;const m=String(f).match(/^(\d{4})-(\d{2
 function planActual(){
  if(S.paseLibre)return{tipo:"dueno",texto:"👑 Pase libre del dueño"};
  if(S.demo)return{tipo:"demo",texto:"🧪 DEMOSTRACIÓN"};
+ if(S.negocio.pasePermanente)return{tipo:"activo",texto:"🎁 Pase permanente de regalo"+(S.negocio.planRegalo?" · plan "+S.negocio.planRegalo:"")+" · sin vencimiento"};
  const a=diasRestantes(S.negocio.activoHasta);
  if(a>0)return{tipo:"activo",texto:"✅ Activo · vence en "+a+" día"+(a===1?"":"s")};
  const p=diasRestantes(S.negocio.pruebaHasta);
@@ -258,10 +262,10 @@ async function rpc(fn,args){
    headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},
    body:JSON.stringify(args||{})});
   clearTimeout(t);
-  if(!r.ok)throw new Error("HTTP "+r.status);
   const txt=await r.text();serverOk=true;pintarConn();
+  if(!r.ok){const e=new Error("HTTP "+r.status);e.status=r.status;e.body=txt;throw e;}
   return txt?JSON.parse(txt):null;
- }catch(e){clearTimeout(t);serverOk=false;pintarConn();throw e;}
+ }catch(e){clearTimeout(t);if(!e.status)serverOk=false;pintarConn();throw e;}
 }
 function pintarConn(){const c=$("#conn");if(!c)return;
  if(!navigator.onLine){c.textContent="● sin internet";c.className="";}
@@ -304,6 +308,22 @@ function adminNegocioIdx(i,accion){const n=panelData&&panelData.negocios&&panelD
 function adminCreditosIdx(i){const n=panelData&&panelData.negocios&&panelData.negocios[i];if(n)adminCreditos(n.id,i);}
 function compartirCotizacion(){compartirCanvas("q_canvas","Cotización de "+(S.negocio.nombre||"mi negocio"));}
 function copiarProp(id){const pr=S.propuestas.find(x=>x.id===id);if(pr)copiarTexto(pr.texto);}
+/* ---------- códigos de regalo 🎁 v1.5 ---------- */
+const PLAN_REGALO={mensual:"Mensual",anual:"Anual",completo:"Completo"};
+function duracionRegaloTxt(d){if(d==null||d===0||d==="")return "sin vencimiento ♾️";
+ d=+d;if(d===30)return "30 días";if(d===180)return "6 meses";if(d===365)return "1 año";return d+" días";}
+function esMigracionPendiente(e){return e&&(e.status===404||/404|PGRST202/.test(String(e.message||"")+" "+String(e.body||"")));}
+function avisoMigracionRegalo(){toast("🎁 Los códigos de regalo aún se están activando en el servidor. Tu código NO se gastó: inténtalo más tarde o avísale a Héctor");}
+function mensajeRegalo(c){const plan=PLAN_REGALO[c.plan]||c.plan||"completo";
+ return "🎁 ¡Te regalo Tu Empleado Virtual! 🤖\n\nTu código de regalo: "+c.codigo+
+ "\nPlan: "+plan+" · Duración: "+duracionRegaloTxt(c.duracion_dias)+" · Sin pagar nada 💚"+
+ "\n\n1) Abre la app: "+SITE+
+ "\n2) Registra tu negocio gratis"+
+ "\n3) Toca «🎁 Tengo un código de regalo» y mete tu código"+
+ "\n\n— Héctor Valencia";}
+async function compartirRegalo(c){const txt=mensajeRegalo(c);
+ try{if(navigator.share){await navigator.share({title:"🎁 Tu código de regalo",text:txt});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");}
 /* ---------- arte fotorrealista diferido (nunca detrás de la intro) ---------- */
 let arteListo=false;
 const ARTE_GIRO={tienda:"comercio",citas:"citas",comida:"comida",oficios:"taller",profesionista:"oficina",otro:"soporte"};
@@ -340,7 +360,7 @@ window.addEventListener("popstate",()=>{
 function bannerServidor(){return serverOk===false?'<div class="banner">📴 <b>Sin conexión con el servidor por ahora.</b> No se perdió nada: tus datos y tu borrador están guardados en este celular.<br><button class="btn smallb goldb" onclick="reintentarConexion()">🔄 Reintentar conexión</button></div>':"";}
 async function reintentarConexion(){toast("🔄 Reintentando…");await refrescarEstado();toast(serverOk?"✅ ¡Conectado!":"📴 Sigue sin conexión; todo sigue guardado aquí");render();}
 function bannerDemo(){return S.demo?'<div class="banner demob">🧪 <b>DEMOSTRACIÓN</b> — '+esc(S.negocio.nombre)+'. Esto NO es tu negocio real. <button class="btn smallb" onclick="salirDemo()">Salir de la demo</button></div>':"";}
-function gateBasico(titulo){return '<div class="card"><h2>🔒 '+esc(titulo)+'</h2><p>Tu prueba de '+(S.config.prueba_dias||7)+' días terminó y estás en <b>modo básico</b>: puedes ver tus datos, pero esta parte se activa con tu plan.</p><p>Tus datos <b>no se borran</b>.</p>'+preciosHTML()+'<button class="btn goldb" onclick="go(\'pago\')">💳 Activar mi negocio</button><button class="btn" onclick="go(\'inicio\')">🏠 Volver al inicio</button></div>';}
+function gateBasico(titulo){return '<div class="card"><h2>🔒 '+esc(titulo)+'</h2><p>Tu prueba de '+(S.config.prueba_dias||7)+' días terminó y estás en <b>modo básico</b>: puedes ver tus datos, pero esta parte se activa con tu plan.</p><p>Tus datos <b>no se borran</b>.</p>'+preciosHTML()+'<button class="btn goldb" onclick="go(\'pago\')">💳 Activar mi negocio</button><button class="btn" onclick="go(\'regalo\')">🎁 Tengo un código de regalo</button><button class="btn" onclick="go(\'inicio\')">🏠 Volver al inicio</button></div>';}
 function preciosHTML(){const c=S.config;return '<div class="card" style="margin:10px 0"><h3>💲 Precio justo y económico</h3>'
  +'<p>📲 Descarga: <b class="green">GRATIS</b> · 🎁 Prueba completa: <b>'+(c.prueba_dias||7)+' días</b></p>'
  +'<p>📅 Mensualidad: <span class="bigprice">'+fmt$(c.precio_mes)+'</span> MXN/mes · 🎉 Anual: <b>'+fmt$(c.precio_anual)+' MXN</b> (ahorras)</p>'
@@ -366,7 +386,7 @@ function render(){
  $("#hlogo").innerHTML=S.negocio.logo?'<img src="'+esc(S.negocio.logo)+'" alt="">'
    :(arteSrc("presentador")?'<img src="'+arteSrc("presentador")+'" alt="">':"🤖");
  pintarConn();
- const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas,pago:vPago,reporte:vReporte,respaldo:vRespaldo};
+ const V={inicio:vInicio,registro:vRegistro,mensajes:vMensajes,agenda:vAgenda,cuentas:vCuentas,clientes:vClientes,cotizacion:vCotizacion,entrena:vEntrena,qr:vQR,referidos:vReferidos,regalo:vRegalo,negocio:vNegocio,dueno:vDueno,demos:vDemos,servicios:vServicios,bandeja:vBandeja,reglas:vReglas,pago:vPago,reporte:vReporte,respaldo:vRespaldo};
  try{
   app.innerHTML=bannerDemo()+(V[view]||vInicio)();
  }catch(e){
@@ -409,6 +429,7 @@ function vInicio(){
  +tile("💾","Respaldo","respaldo")+tile("🧺","Catálogo con fotos","servicios")
  +'<button class="tile wide" onclick="iniciarGuia()"><span class="em">🎬</span> Demo guiada de 60 segundos</button>'
  +'<button class="tile wide" onclick="go(\'demos\')"><span class="em">🧪</span> Demos por giro: comercio, citas, soporte…</button>'
+ +'<button class="tile wide" onclick="go(\'regalo\')"><span class="em">🎁</span> Tengo un código de regalo</button>'
  +'<button class="tile wide owner" onclick="go(\'dueno\')"><span class="em">👑</span> Soy el dueño (Héctor)</button>'
  +'</nav>';
  h+='<div class="card"><h3>🎁 Prueba completa '+(c.prueba_dias||7)+' días</h3><p>Descarga gratis, sin cobro de instalación. Solo '+fmt$(c.precio_mes)+'/mes o '+fmt$(c.precio_anual)+' al año. Créditos extra opcionales desde '+fmt$(c.precio_creditos_50||49)+'.</p>'
@@ -459,7 +480,11 @@ async function registrar(){
    toast(r.mensaje||"🎉 ¡Negocio registrado! Tu prueba ya empezó");}
   else toast("🎉 ¡Negocio registrado! Tu prueba ya empezó");
  }catch(e){S.colaSync=true;guardar();toast("🎉 Registrado en este celular. Se sincroniza cuando haya servidor");}
- registrando=false;go("entrena");
+ registrando=false;
+ if(S.negocio.codigoRegaloPendiente){const cod=S.negocio.codigoRegaloPendiente;
+  const ok=await canjearRegaloCodigo(cod,true);
+  if(ok){go("inicio");return;}}
+ go("entrena");
 }
 /* ---------- servicios ---------- */
 function vServicios(){
@@ -962,6 +987,55 @@ async function postReferidos(){const el=$("#ref_estado");if(!el||!S.negocio.id)r
    el.innerHTML='<div class="kpis"><div class="kpi"><div class="n">'+(r.referidos||0)+'</div><div class="t">Negocios referidos</div></div>'
    +'<div class="kpi"><div class="n">'+(r.descuento_disponible?"1 mes":"—")+'</div><div class="t">Descuento disponible</div></div></div>';}
  }catch(e){el.innerHTML='<p class="mut">Estado por conectar: se consulta cuando haya servidor.</p>';}}
+/* ---------- canjear código de regalo 🎁 ---------- */
+function vRegalo(){
+ const p=planActual(),n=S.negocio;
+ let h='<div class="card"><h2>🎁 Tengo un código de regalo</h2>'
+ +'<p>Si Héctor te mandó un código de regalo, mételo aquí y tu negocio queda activo <b>gratis</b>, sin pagar nada. 💚</p>'
+ +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":"")+'">'+esc(p.texto)+'</span></p>'
+ +(n.pasePermanente?'<div class="banner greenb">♾️ <b>Pase permanente de regalo</b>'+(n.planRegalo?" · plan "+esc(PLAN_REGALO[n.planRegalo]||n.planRegalo):"")+'. No vence y no pagas mensualidad.</div>':"")
+ +bannerServidor();
+ if(S.demo)h+='<div class="banner demob">🧪 Estás en una demostración: sal de la demo para canjear un código real.</div>';
+ else if(!n.registrado)h+='<div class="banner">👋 Primero registra tu negocio gratis (un minuto). Tu código se guarda aquí y se canjea solo al terminar tu registro.</div>'
+  +'<button class="btn primary" onclick="guardarCodigoPendiente()">🚀 Registrar mi negocio gratis</button>';
+ h+='<label>Tu código de regalo</label><input id="g_codigo" placeholder="Ej. HV-XXXX-XXXX" style="text-transform:uppercase" autocomplete="off" value="'+esc(n.codigoRegaloPendiente||"")+'">'
+ +'<button class="btn goldb" onclick="canjearRegalo()">🎁 Canjear mi regalo gratis</button>'
+ +'<p class="small mut">Cada código tiene usos limitados: si ya se usó todas sus veces, está apagado o venció, te avisamos derecho aquí mismo. El mismo negocio no gasta dos usos.</p>'
+ +'<button class="btn" onclick="go(\'pago\')">💳 No tengo código, quiero pagar</button>'
+ +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
+ return h;
+}
+function guardarCodigoPendiente(){const el=$("#g_codigo");
+ if(el&&el.value.trim()){S.negocio.codigoRegaloPendiente=el.value.trim().toUpperCase();guardar();}
+ go("registro");}
+let canjeando=false;
+async function canjearRegalo(){const cod=($("#g_codigo").value||"").trim().toUpperCase();
+ if(!cod){toast("Escribe tu código de regalo");return;}
+ if(S.demo){toast("🧪 Esto es una demostración: sal de la demo para canjear tu código real");return;}
+ if(!S.negocio.registrado||!S.negocio.id){S.negocio.codigoRegaloPendiente=cod;guardar();
+  toast("👋 Registra tu negocio gratis y tu código se canjea solo");go("registro");return;}
+ await canjearRegaloCodigo(cod,false);}
+async function canjearRegaloCodigo(cod,trasRegistro){
+ if(canjeando)return false;canjeando=true;
+ try{const r=await rpc("empleado_canjear_regalo",{p_id:S.negocio.id,p_codigo:cod});
+  canjeando=false;
+  if(r&&r.ok){S.negocio.activoHasta=r.activo_hasta||S.negocio.activoHasta;
+   S.negocio.pasePermanente=!!r.pase_permanente||S.negocio.pasePermanente;
+   if(r.plan)S.negocio.planRegalo=r.plan;
+   S.negocio.plan="regalo_"+(r.plan||S.negocio.planRegalo||"completo");
+   S.negocio.estado="activo";S.negocio.codigoRegaloPendiente="";guardar();beep(880);
+   toast(r.mensaje||"🎁 ¡Regalo activado! Sin pagar nada");
+   if(!trasRegistro)render();
+   return true;}
+  toast("⚠️ "+((r&&r.mensaje)||"Ese código de regalo no se pudo canjear"));
+  if(trasRegistro)go("regalo");
+  return false;
+ }catch(e){canjeando=false;
+  if(esMigracionPendiente(e))avisoMigracionRegalo();
+  else toast("📴 Sin conexión con el servidor: tu código no se gastó, inténtalo cuando haya internet");
+  if(trasRegistro)go("regalo");
+  return false;}
+}
 /* ---------- mi negocio / sync / activación ---------- */
 function datosSync(){const c=JSON.parse(JSON.stringify(S));delete c.paseLibre;delete c.demo;return c;}
 async function sincronizar(silencioso){
@@ -989,6 +1063,7 @@ function vNegocio(){
  +'<p class="small mut">Si Héctor te dio un código de activación, escríbelo aquí. El código es único para tu negocio, no se comparte.</p>'
  +'<label>Código de activación</label><input id="n_codigo" placeholder="Ej. HV-XXXX-XXXX" style="text-transform:uppercase">'
  +'<button class="btn goldb" onclick="activarCodigo()">🔑 Activar mi negocio</button>'
+ +'<button class="btn" onclick="go(\'regalo\')">🎁 Tengo un código de regalo</button>'
  +preciosHTML()
  +'<h3>💳 Cómo pagar</h3>'
  +(c.enlace_pago?'<a class="btn primary" href="'+esc(c.enlace_pago)+'" target="_blank" rel="noopener">💳 Pagar en línea</a>':"")
@@ -1026,7 +1101,8 @@ async function activarCodigo(){const cod=$("#n_codigo").value.trim().toUpperCase
   if(r&&r.ok){S.negocio.activoHasta=r.activo_hasta||S.negocio.activoHasta;S.negocio.estado="activo";guardar();
    toast("🎉 "+(r.mensaje||"¡Negocio activado!"));render();}
   else toast("⚠️ "+((r&&r.mensaje)||"Código no válido"));
- }catch(e){toast("📴 Servidor por conectar: inténtalo cuando haya conexión");}
+ }catch(e){if(esMigracionPendiente(e))toast("📴 El servidor aún se está actualizando: tu código no se gastó, inténtalo más tarde");
+  else toast("📴 Servidor por conectar: inténtalo cuando haya conexión");}
 }
 function archivoRespaldo(){return new File([JSON.stringify(datosSync(),null,2)],"respaldo-"+(S.negocio.nombre||"mi-negocio").replace(/[^a-z0-9]+/gi,"-")+"-"+hoy()+".json",{type:"application/json"});}
 function marcarRespaldo(){S.ultimoRespaldo=new Date().toISOString();guardar();}
@@ -1120,7 +1196,7 @@ function diasDesde(f){if(!f)return 9999;const m=String(f).match(/^(\d{4})-(\d{2}
  const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(f);if(isNaN(d))return 9999;
  const h=new Date();h.setHours(0,0,0,0);d.setHours(0,0,0,0);return Math.round((h-d)/86400000);}
 function bannerVencimiento(){
- const p=planActual();if(p.tipo==="dueno"||p.tipo==="demo"||p.tipo==="nuevo")return "";
+ const p=planActual();if(p.tipo==="dueno"||p.tipo==="demo"||p.tipo==="nuevo"||S.negocio.pasePermanente)return "";
  const vence=p.tipo==="activo"?S.negocio.activoHasta:S.negocio.pruebaHasta;
  const d=diasRestantes(vence);
  if(p.tipo==="basico")return '<div class="banner">⏰ <b>Tu prueba terminó.</b> Estás en modo básico y tus datos están a salvo, no se borra nada. Activa tu negocio por '+fmt$(S.config.precio_mes)+'/mes.<button class="btn goldb" onclick="go(\'pago\')">💳 Pagar / activar</button></div>';
@@ -1137,7 +1213,7 @@ function listaAvisos(){
  const pen=pendientes();
  if(pen)av.push({icono:"📥",texto:pen+" propuesta"+(pen===1?"":"s")+" de tu empleado espera"+(pen===1?"":"n")+" tu aprobación",view:"bandeja"});
  const p=planActual();
- if((p.tipo==="prueba"||p.tipo==="activo")&&diasRestantes(p.tipo==="activo"?S.negocio.activoHasta:S.negocio.pruebaHasta)<=3)
+ if(!S.negocio.pasePermanente&&(p.tipo==="prueba"||p.tipo==="activo")&&diasRestantes(p.tipo==="activo"?S.negocio.activoHasta:S.negocio.pruebaHasta)<=3)
   av.push({icono:"⏰",texto:"Tu "+(p.tipo==="prueba"?"prueba":"plan")+" vence pronto. Renueva sin perder tus datos",view:"pago"});
  if(S.negocio.registrado&&diasDesde(S.ultimoRespaldo)>=14)
   av.push({icono:"💾",texto:S.ultimoRespaldo?"Hace "+diasDesde(S.ultimoRespaldo)+" días que no respaldas tu negocio":"Todavía no tienes respaldo de tu negocio",view:"respaldo"});
@@ -1213,6 +1289,7 @@ function vPago(){
  +(S.pagoAviso.fecha?'<div class="banner greenb">✅ Tu aviso quedó registrado el '+fmtFecha(S.pagoAviso.fecha)+' · plan '+(S.pagoAviso.plan==="anual"?"anual":"mensual")+' · '+fmt$(S.pagoAviso.monto)+' MXN. Héctor activa tu negocio al confirmar tu pago.</div>':"")
  +'<button class="btn goldb" onclick="yaPague()">✅ Ya pagué, avisar a Héctor</button>'
  +'<p class="small mut">La activación la hace Héctor desde su panel 👑 o con tu código único. Nadie más puede activarte ni cobrarte.</p>'
+ +'<button class="btn" onclick="go(\'regalo\')">🎁 Tengo un código de regalo (gratis)</button>'
  +'<button class="btn" onclick="go(\'negocio\')">🔑 Tengo código de activación</button>'
  +'<button class="btn" onclick="go(\'inicio\')">🏠 Inicio</button></div>';
  return h;}
@@ -1507,7 +1584,7 @@ function salirDemo(){
  guardar();toast("✅ Saliste de la demo. Tu negocio está como estaba");go("inicio");
 }
 /* ---------- panel dueño Héctor ---------- */
-let duenoEstado=null, panelData=null, ultimoCodigo=null; // null=consultando, true=hay dueño, false=sin reclamar, "local"=sin servidor
+let duenoEstado=null, panelData=null, ultimoCodigo=null, ultimoRegalo=null; // null=consultando, true=hay dueño, false=sin reclamar, "local"=sin servidor
 function vDueno(){
  if(ownerHash)return vPanel();
  let h='<div class="card"><h2>👑 Panel del dueño</h2>'+bannerServidor();
@@ -1575,7 +1652,7 @@ async function entrarLocal(){
  intentosPin=0;ownerHash=hash;S.paseLibre=true;guardar();
  toast("👑 Modo local: pase libre en este celular");render();
 }
-function salirPanel(){ownerHash=null;panelData=null;duenoEstado=null;duenoConsultadoEn=0;ultimoCodigo=null;
+function salirPanel(){ownerHash=null;panelData=null;duenoEstado=null;duenoConsultadoEn=0;ultimoCodigo=null;ultimoRegalo=null;
  S.paseLibre=false;guardar();toast("🔒 Panel cerrado y pase libre apagado");go("inicio");}
 let panelCargando=false;
 async function cargarPanel(){
@@ -1613,6 +1690,7 @@ function vPanel(){
    '<div class="item"><b>'+esc(n.nombre)+'</b> · '+esc((GIROS[n.giro]||{}).nombre||n.giro||"")+'<br>'
    +'<span class="pill '+(n.estado==="activo"?"ok":n.estado==="vencido"||n.estado==="pausado"?"bad":"")+'">'+esc(n.estado||"")+'</span> '
    +'<span class="mut small">'+esc(n.ciudad||"")+(n.whatsapp?" · "+esc(n.whatsapp):"")+(n.correo?" · "+esc(n.correo):"")+'</span><br>'
+   +(n.pase_permanente?'<span class="pill ok">🎁 Pase permanente'+(n.plan_regalo?" · "+esc(n.plan_regalo):"")+'</span> ':"")
    +'<span class="mut small">⭐ Créditos: <b>'+(n.saldo_creditos==null?"—":n.saldo_creditos)+'</b></span><br>'
    +'<span class="mut small">Registrado: '+fmtFecha(n.creado)+' · Prueba hasta: '+fmtFecha(n.prueba_hasta)+' · Activo hasta: '+fmtFecha(n.activo_hasta)+' · Último uso: '+fmtFecha(n.ultimo_uso)+'</span>'
    +'<div class="row"><div><label>Meses</label><input id="adm_meses_'+i+'" inputmode="numeric" value="1"></div>'
@@ -1627,7 +1705,33 @@ function vPanel(){
    :'<p class="mut">Aún no hay negocios registrados.</p>';
   h+='</div>';
  }
- h+='<div class="card"><h3>🔑 Códigos de activación</h3>'
+ h+='<div class="card"><h3>🎁 Códigos de regalo para tu familia</h3>'
+ +'<p class="small mut">Genera un pase gratis y mándalo por WhatsApp con el mensaje ya listo. Ellos no pagan nada.</p>'
+ +'<label>Plan del regalo</label><select id="reg_plan">'
+ +'<option value="completo">🌟 Completo (todo incluido)</option>'
+ +'<option value="mensual">📅 Mensual</option>'
+ +'<option value="anual">🎉 Anual</option></select>'
+ +'<label>Duración del regalo</label><select id="reg_duracion">'
+ +'<option value="30">30 días</option><option value="180">6 meses</option>'
+ +'<option value="365">1 año</option><option value="0">♾️ Sin vencimiento (permanente)</option></select>'
+ +'<label>¿Para cuántos negocios sirve? (usos)</label><select id="reg_usos" onchange="document.getElementById(\'reg_usos_custom_wrap\').style.display=this.value===\'custom\'?\'block\':\'none\'">'
+ +'<option value="1">1 uso</option><option value="5">5 usos</option>'
+ +'<option value="10">10 usos</option><option value="custom">Personalizado…</option></select>'
+ +'<div id="reg_usos_custom_wrap" style="display:none"><label>Usos personalizados (1 a 100)</label>'
+ +'<input id="reg_usos_custom" inputmode="numeric" placeholder="Ej. 3"></div>'
+ +'<label>El código vence para canjearlo en…</label><select id="reg_vigencia">'
+ +'<option value="0">No vence</option><option value="30">30 días</option>'
+ +'<option value="90">90 días</option></select>'
+ +'<label>Nota: ¿para quién es?</label><input id="reg_nota" placeholder="Ej. Para mi familia">'
+ +'<button class="btn goldb" onclick="generarRegalo()">🎁 Generar código de regalo</button>'
+ +(ultimoRegalo?'<div class="item" style="text-align:center"><b>🎁 Código de regalo nuevo</b>'
+   +'<p class="bigprice">'+esc(ultimoRegalo.codigo)+'</p>'
+   +'<p class="small">Plan '+esc(PLAN_REGALO[ultimoRegalo.plan]||ultimoRegalo.plan)+' · '+esc(duracionRegaloTxt(ultimoRegalo.duracion_dias))+' · '+ultimoRegalo.usos_max+' uso'+(ultimoRegalo.usos_max===1?"":"s")+(ultimoRegalo.nota?" · "+esc(ultimoRegalo.nota):"")+'</p>'
+   +'<button class="btn smallb" onclick="copiarTexto(ultimoRegalo.codigo)">📋 Copiar código</button>'
+   +'<button class="btn smallb" onclick="copiarTexto(mensajeRegalo(ultimoRegalo))">📋 Copiar mensaje listo</button>'
+   +'<button class="btn smallb goldb" onclick="compartirRegalo(ultimoRegalo)">💬 Mandar por WhatsApp</button></div>':"")
+ +'</div>';
+ h+='<div class="card"><h3>🔑 Códigos de activación (pago)</h3>'
  +'<div class="row"><div><label>Meses que da</label><input id="cod_meses" inputmode="numeric" value="1"></div>'
  +'<div><label>Nota</label><input id="cod_nota" placeholder="Para quién"></div></div>'
  +'<button class="btn goldb" onclick="generarCodigo()">🔑 Generar código</button><div id="cod_nuevo">'
@@ -1636,9 +1740,25 @@ function vPanel(){
    +'<button class="btn smallb" onclick="enviarCodigoWA()">💬 Enviar por WhatsApp</button></div>':"")
  +'</div>';
  if(panelData&&panelData.codigos&&panelData.codigos.length){
-  h+='<div class="scrollx"><table><tr><th>Código</th><th>Meses</th><th>Usado</th><th>Negocio</th></tr>'
-  +panelData.codigos.map(x=>'<tr><td>'+esc(x.codigo)+'</td><td>'+esc(x.meses)+'</td><td>'+(x.usado?"sí":"no")+'</td><td>'+esc(x.negocio||"—")+'</td></tr>').join("")
-  +'</table></div>';
+  h+='<h3>🎟️ Todos tus códigos ('+panelData.codigos.length+')</h3>'
+  +panelData.codigos.map((x,i)=>{const esReg=x.tipo==="regalo";
+    const usosMax=x.usos_max==null?1:x.usos_max,usosHechos=x.usos_hechos==null?(x.usado?1:0):x.usos_hechos;
+    const restantes=Math.max(0,usosMax-usosHechos);
+    const vencido=x.vence_en&&new Date(x.vence_en)<=new Date();
+    const estado=x.apagado?"🔒 apagado":vencido?"⏰ vencido":restantes<=0?"✅ sin usos":"🟢 activo";
+    return '<div class="item"><b>'+(esReg?"🎁 ":"🔑 ")+esc(x.codigo)+'</b> '
+    +'<span class="pill '+(estado.includes("activo")?"ok":estado.includes("apagado")||estado.includes("vencido")?"bad":"")+'">'+estado+'</span><br>'
+    +'<span class="mut small">'+(esReg
+      ?"Regalo · plan "+esc(PLAN_REGALO[x.plan]||x.plan||"completo")+" · "+esc(duracionRegaloTxt(x.duracion_dias))
+      :"Activación · "+esc(x.meses)+" mes"+(x.meses===1?"":"es"))
+    +' · Usos: '+usosHechos+'/'+usosMax+' (quedan '+restantes+')'
+    +(x.nota?" · 📝 "+esc(x.nota):"")
+    +(x.vence_en?" · Canjear antes del "+fmtFecha(x.vence_en):"")
+    +' · Creado '+fmtFecha(x.creado)+'</span><div>'
+    +'<button class="btn smallb" onclick="copiarTexto(panelData.codigos['+i+'].codigo)">📋 Copiar</button>'
+    +(esReg?'<button class="btn smallb goldb" onclick="compartirRegalo(panelData.codigos['+i+'])">💬 WhatsApp</button>':"")
+    +'<button class="btn smallb '+(x.apagado?"":"danger")+'" onclick="apagarCodigoIdx('+i+')">'
+    +(x.apagado?"▶️ Reactivar":"🔒 Apagar")+'</button></div></div>';}).join("");
  }
  h+='</div><div class="card"><h3>💲 Precios, anuncio y cobro</h3>'
  +'<label>Anuncio para todos (vacío = sin anuncio)</label><input id="cfg_anuncio" value="'+esc(c.anuncio||"")+'">'
@@ -1673,6 +1793,28 @@ async function generarCodigo(){
 }
 function enviarCodigoWA(){if(!ultimoCodigo)return;
  window.open("https://wa.me/?text="+encodeURIComponent("Tu código de activación de Tu Empleado Virtual: "+ultimoCodigo.codigo),"_blank");}
+async function generarRegalo(){
+ const plan=$("#reg_plan").value;
+ const duracion=parseInt($("#reg_duracion").value)||0;
+ let usos=$("#reg_usos").value==="custom"?parseInt($("#reg_usos_custom").value):parseInt($("#reg_usos").value);
+ if(!usos||usos<1||usos>100){toast("⚠️ Los usos deben ser de 1 a 100");return;}
+ const vigencia=parseInt($("#reg_vigencia").value)||0;
+ const nota=$("#reg_nota").value.trim();
+ try{const r=await rpc("empleado_generar_regalo",{p_pin_hash:ownerHash,p_plan:plan,
+   p_duracion_dias:duracion||null,p_usos:usos,p_nota:nota||null,
+   p_vigencia_dias:vigencia||null});
+  if(r&&r.ok&&r.codigo){ultimoRegalo={codigo:String(r.codigo),plan:r.plan||plan,
+    duracion_dias:r.duracion_dias,usos_max:r.usos_max||usos,nota};
+   toast("🎁 Código de regalo generado");render();cargarPanel();}
+  else toast("⚠️ "+((r&&r.mensaje)||"No se pudo generar el código de regalo"));
+ }catch(e){if(esMigracionPendiente(e))avisoMigracionRegalo();
+  else toast("📴 Servidor por conectar: no se generó ningún código");}
+}
+async function apagarCodigoIdx(i){const x=panelData&&panelData.codigos&&panelData.codigos[i];if(!x)return;
+ try{const r=await rpc("empleado_apagar_codigo",{p_pin_hash:ownerHash,p_codigo:x.codigo,p_apagado:!x.apagado});
+  toast(r&&r.mensaje?r.mensaje:(r&&r.ok?"✅ Hecho":"⚠️ No se pudo"));cargarPanel();}
+ catch(e){if(esMigracionPendiente(e))avisoMigracionRegalo();
+  else toast("📴 Servidor por conectar");}}
 async function guardarConfig(){
  const datos={anuncio:$("#cfg_anuncio").value.trim(),
   precio_mes:parseFloat($("#cfg_mes").value)||99,
@@ -1708,6 +1850,8 @@ async function refrescarEstado(){
     if(r.prueba_hasta)S.negocio.pruebaHasta=r.prueba_hasta;
     if(r.activo_hasta)S.negocio.activoHasta=r.activo_hasta;
     if(r.plan)S.negocio.plan=r.plan;
+    if(r.pase_permanente!=null)S.negocio.pasePermanente=!!r.pase_permanente;
+    if(r.plan_regalo)S.negocio.planRegalo=r.plan_regalo;
     if(r.codigo_referido)S.negocio.codigoReferido=r.codigo_referido;}
   }catch(e){}
  }
