@@ -1,4 +1,4 @@
-# Tu Empleado Virtual v1.4
+# Tu Empleado Virtual v1.4.1
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
@@ -15,8 +15,18 @@ descuentos sin permiso del dueño**.
 - App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
 - Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
-- APK Android: release `v1.4` del repo `tu-empleado-virtual-app`
-  (`tu-empleado-virtual-v1.4.apk`, se instala encima de la v1.3)
+- APK Android: release `v1.4.1` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.4.1.apk`, se instala encima de la v1.4)
+
+## v1.4.1 — encabezado y avisos sin cortarse (2026-12-29)
+
+Corrección vista en captura real de Héctor: el aviso verde «¡Listo!»
+quedaba cortado abajo y el encabezado se amontonaba con la hora y los
+botones. Ahora el encabezado va en dos filas limpias en celular
+(título y © completos; «conectado», ← y 🏠 sin solapar) y tanto el
+encabezado como los avisos respetan el margen de seguridad del
+celular (safe-area arriba y abajo). Sin cambios de servidor, precio
+ni panel de dueño.
 
 ## v1.4 — revisión exhaustiva (2026-12-29)
 

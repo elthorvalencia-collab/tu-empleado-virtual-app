@@ -1,6 +1,14 @@
-# Qué sigue — Tu Empleado Virtual v1.4
+# Qué sigue — Tu Empleado Virtual v1.4.1
 
 © 2026 Héctor Valencia.
+
+## v1.4.1 encabezado y avisos (hecha el 2026-12-29)
+
+- [x] Captura real de Héctor: toast cortado abajo y header amontonado
+      con la hora. Corregido con safe-area (arriba/abajo) y header en
+      dos filas en celular; QA 360/390 con captura de header + toast.
+- [ ] Publicar v1.4.1 (repo + release APK misma llave) y verificar en
+      vivo; Héctor instala encima y confirma en su Galaxy.
 
 ## v1.4 revisión exhaustiva (hecha el 2026-12-29)
 
@@ -9,8 +17,8 @@
       fechas locales, QR propio sin internet, botones seguros, panel
       sin bucles ni bypass, repintados sin borrar texto, validaciones.
       QA headless 83/83 + 18/18.
-- [ ] Publicar v1.4 (repo + release APK misma llave) y verificar en
-      vivo; Héctor instala encima en su Galaxy A25 y prueba.
+- [x] Publicada y verificada en vivo el 2026-12-29; Héctor creó su
+      PIN de dueño y el servidor quedó conectado.
 
 ## v1.3 REALISMO (publicada el 2026-12-29)
 
