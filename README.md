@@ -1,4 +1,4 @@
-# Tu Empleado Virtual v1.7
+# Tu Empleado Virtual v1.8
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
@@ -15,8 +15,12 @@ descuentos sin permiso del dueño**.
 - App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
 - Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
-- APK Android: release `v1.7` del repo `tu-empleado-virtual-app`
-  (`tu-empleado-virtual-v1.7.apk`, se instala encima de la v1.6)
+- APK Android: release `v1.8` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.8.apk`, se instala encima de la v1.7)
+
+## v1.8 BLINDAJE PARA VENDER (2026-12-29)
+
+Guía de primera vez en 3 pasos (saltable y revisible en Ayuda), privacidad y reglas en palabras simples dentro de la app, FAQ con voz, botón «Borrar mis datos de este celular» (no borra servidor ni panel 👑) y sección «💳 Mis datos de cobro» en el panel de Héctor: banco/titular/CLABE/concepto como borrador solo en su celular, CLABE enmascarada en panel, y solo se publica al servidor (RPC existente `empleado_guardar_config`, sin migración) si él activa «mostrar»; si no, el pago sigue «por confirmar». Sin cambios de precio ni de códigos de regalo.
 
 ## v1.7 SELLO HV · EMPLEADO DEL GOLFO (2026-12-29)
 

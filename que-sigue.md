@@ -1,6 +1,13 @@
-# Qué sigue — Tu Empleado Virtual v1.7
+# Qué sigue — Tu Empleado Virtual v1.8
 
 © 2026 Héctor Valencia.
+
+## v1.8 BLINDAJE PARA VENDER (2026-12-29)
+
+- [ ] Publicar v1.8 (repo + release APK misma llave, SIN migración)
+- [ ] Héctor capture sus datos de cobro en panel 👑 → «💳 Mis datos de cobro» y active «mostrar» cuando quiera cobrar (siguen «por confirmar», nunca por chat)
+- [ ] Héctor apruebe kit de venta v1.7/v1.8 y a quién mandarlo (sin enviar hasta entonces)
+- [ ] Prueba en Galaxy A25: guía 3 pasos, Ayuda/FAQ voz, borrar datos, cobro enmascarado
 
 ## v1.7 SELLO HV · EMPLEADO DEL GOLFO (2026-12-29)
 
@@ -9,7 +16,7 @@
       película 35 s con voz, Tema HV, vibración, pantalla
       completa, guardar foto, póster HV con QR, letra grande y
       alto contraste. Sin migración; regalos v1.5 intactos.
-- [ ] Publicar v1.7 (repo + release APK misma llave, SIN migración)
+- [x] Publicar v1.7 (hecho 2026-12-29, en vivo)
       y verificar en vivo; Héctor la prueba en su Galaxy A25.
 
 ## v1.6 ÉPICO Y REALISTA (2026-12-29)
