@@ -6,9 +6,9 @@
 <title>Tu Empleado Virtual — Héctor Valencia</title>
 <meta name="description" content="Tu Empleado Virtual: mensajes, agenda, pedidos, cuentas y clientes para negocios locales. Descarga gratis, prueba completa 7 días.">
 <meta name="theme-color" content="#0b1220">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<script src="../qr.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="qr.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b1220;--bg2:#111c33;--card:#16233f;--card2:#1b2c4f;--txt:#f4f7ff;--mut:#a9b8d8;--gold:#f5c542;--green:#22c55e;--green2:#16a34a;--red:#f87171;--line:#2a3d66;--r:18px}
@@ -129,6 +129,55 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 14px calc(
 #guia .guiaFoto{width:100%;height:132px;object-fit:cover;object-position:center 18%;border-radius:14px;border:2px solid var(--gold);display:block;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){.hero img.foto,.hero .brillo{animation:none}}
 body.fluido .hero img.foto,body.fluido .hero .brillo{animation:none}
+
+/* ===== v1.6 ÉPICO Y REALISTA ===== */
+.hero{min-height:340px;border-color:rgba(245,197,66,.55);box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(245,197,66,.15),0 0 44px rgba(245,197,66,.12)}
+.hero img.foto{height:400px;object-position:center 6%;will-change:transform}
+.hero .velo{background:linear-gradient(180deg,rgba(11,18,32,.42) 0%,rgba(11,18,32,.05) 34%,rgba(11,18,32,.55) 62%,rgba(11,18,32,.96) 96%)}
+.hero .txt h2{font-size:34px;letter-spacing:-.5px}
+.hero .txt p{font-size:17px}
+.btn.primary,.btn.goldb{position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.primary::after,.btn.goldb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);background-size:260% 100%;animation:brilloBtn 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes brilloBtn{0%{background-position:130% 0}55%,100%{background-position:-130% 0}}
+@keyframes entra{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+#app .card,#app .banner,#app .hero{animation:entra .45s ease both}
+#app .menu .tile{animation:entra .5s ease both}
+#app .menu .tile:nth-child(2){animation-delay:.04s}#app .menu .tile:nth-child(3){animation-delay:.08s}
+#app .menu .tile:nth-child(4){animation-delay:.12s}#app .menu .tile:nth-child(5){animation-delay:.16s}
+#app .menu .tile:nth-child(6){animation-delay:.2s}#app .menu .tile:nth-child(7){animation-delay:.24s}
+#app .menu .tile:nth-child(8){animation-delay:.28s}#app .menu .tile:nth-child(n+9){animation-delay:.32s}
+.tile{transition:transform .14s,border-color .14s,box-shadow .14s}
+.tile:hover{border-color:var(--gold)}
+.cabFoto img{height:170px}
+.cabFoto .tit{font-size:25px}
+.kpi .n{font-variant-numeric:tabular-nums}
+.selloDorado{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffe08a,#f5c542 45%,#b8860b);color:#241a00;font-weight:900;border:2px solid #fff3c4;border-radius:999px;padding:9px 16px;box-shadow:0 10px 26px rgba(245,197,66,.4),inset 0 1px 0 #fff;animation:selloIn .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes selloIn{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:scale(1) rotate(-2deg)}}
+#celebra{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,18,.72);backdrop-filter:blur(5px)}
+#celebra .caja{max-width:420px;width:100%;text-align:center;background:linear-gradient(180deg,var(--card2),var(--card));border:3px solid var(--gold);border-radius:24px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.7);animation:entra .5s cubic-bezier(.2,1.4,.4,1) both;max-height:calc(100dvh - 36px);overflow-y:auto}
+#celebra img{width:100%;height:210px;object-fit:cover;border-radius:16px;border:2px solid var(--gold);display:block}
+#confeti{position:fixed;inset:0;z-index:410;pointer-events:none}
+body.noche{--bg:#050a16;--bg2:#0a1428;--card:#0d1930;--card2:#122240;--line:#24365e}
+body.noche .hero{box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 54px rgba(245,197,66,.2)}
+body.dia{--bg:#eef3fb;--bg2:#e2ebfa;--card:#ffffff;--card2:#f4f8ff;--txt:#12203d;--mut:#44577c;--line:#b9c9e6}
+body.dia{background:radial-gradient(900px 500px at 80% -10%,#ffe9b8 0,transparent 55%),radial-gradient(800px 500px at 0 0,#cfe2ff 0,transparent 55%),var(--bg)}
+body.dia header{background:rgba(255,255,255,.94)}
+body.dia .item,body.dia .kpi{background:#f7faff}
+body.dia input,body.dia select,body.dia textarea{background:#fff;color:var(--txt)}
+body.dia input::placeholder,body.dia textarea::placeholder{color:#7a8cae}
+body.dia .chip{background:#fff;color:var(--txt)}
+body.dia .msg.bot{background:#eef3fb}
+body.dia .bar{background:#e2ebfa}
+body.dia .banner{background:#fff7dd}body.dia .banner.greenb{background:#e2f7e8}body.dia .banner.demob{background:#e0f2fe;color:#0c3a54}
+body.dia .pill{background:#fff7dd}body.dia .pill.ok{background:#e2f7e8;color:#166534}body.dia .pill.bad{background:#ffe4e6;color:#9f1239}
+body.dia .tile.owner{background:linear-gradient(160deg,#fff3c4,#ffedb0)}
+body.dia .card,body.dia .tile{box-shadow:0 12px 30px rgba(30,50,90,.16)}
+body.dia #connTip .inner{background:#fff7dd}
+body.dia .hero .pill{background:rgba(11,18,32,.85);color:#ffe08a}
+body.dia .hero .txt,body.dia .cabFoto .tit,body.dia .giroCard .nom{color:#fff}
+@media(prefers-reduced-motion:reduce){#app .card,#app .banner,#app .hero,#app .menu .tile,.btn.primary::after,.btn.goldb::after,.selloDorado{animation:none}}
+body.fluido #app .card,body.fluido #app .banner,body.fluido #app .hero,body.fluido #app .menu .tile,body.fluido .btn.primary::after,body.fluido .btn.goldb::after{animation:none}
+@media(max-width:380px){.hero img.foto{height:350px}.hero .txt h2{font-size:29px}}
 @media(max-width:380px){.menu{gap:9px}.tile{font-size:15px;min-height:100px}.tile .em{font-size:30px}header h1{font-size:17px}body{font-size:16px}}
 </style>
 </head>
@@ -145,17 +194,18 @@ body.fluido .hero img.foto,body.fluido .hero .brillo{animation:none}
   <div class="logo" id="hlogo">🤖</div>
   <div class="htitle"><h1 id="htitle">Tu Empleado Virtual</h1><div class="sub" id="hsub">© 2026 Héctor Valencia</div></div>
   <div class="hbtn"><button id="conn" type="button" onclick="toggleConnTip()" title="Toca para saber qué significa" aria-label="Estado de guardado. Toca para explicación">● local</button>
+  <button class="iconbtn" id="btnTema" aria-label="Modo día o noche" title="Día / noche">🌓</button>
   <button class="iconbtn" id="btnBack" aria-label="Volver" title="Volver">←</button>
   <button class="iconbtn" id="btnHome" aria-label="Inicio" title="Inicio">🏠</button></div>
 </header>
 <div id="connTip" style="display:none"><div class="inner">🔒 <b>«Local»</b> significa que los datos de tu negocio se guardan <b>privados en este celular</b>, aunque no haya internet. El servidor solo se usa para tu registro, activación y pagos con Héctor; nadie ve tus clientes ni tus cuentas. Toca de nuevo para cerrar.</div></div>
 <main id="app" style="display:none"></main>
-<footer id="foot" style="display:none">Tu Empleado Virtual v1.5 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
-<a href="../descarga.html">Descargar</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></footer>
+<footer id="foot" style="display:none">Tu Empleado Virtual v1.6 · © 2026 Héctor Valencia · Tampico, Tamaulipas<br>
+<a href="descarga.html">Descargar</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-/* ============ Tu Empleado Virtual v1.5 — © 2026 Héctor Valencia ============ */
+/* ============ Tu Empleado Virtual v1.6 ÉPICO — © 2026 Héctor Valencia ============ */
 const SB="https://vweddychhwlahzvaeziw.supabase.co";
 const KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
 const SITE="https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/";
@@ -181,7 +231,7 @@ const GIROS={
 function estadoInicial(){return{
  negocio:{id:"",nombre:"",giro:"citas",whatsapp:"",correo:"",ciudad:"Tampico",ubicacion:"",horario:"",logo:"",tono:"amable",reglas:"No dar descuentos sin permiso del dueño. Lo delicado se pasa al dueño.",referidoPor:"",codigoReferido:"",pruebaHasta:"",activoHasta:"",estado:"sin_registro",plan:"",registrado:false,pasePermanente:false,planRegalo:"",codigoRegaloPendiente:""},
  servicios:[],agenda:[],cuentas:[],fiados:[],clientes:[],cupon:{umbral:10,premio:"Un servicio gratis (lo defines tú)"},
- mensajes:[],msgDia:{fecha:"",n:0},paseLibre:false,sonido:true,demo:"",colaSync:false,
+ mensajes:[],msgDia:{fecha:"",n:0},paseLibre:false,sonido:true,tema:"auto",demo:"",colaSync:false,
  propuestas:[],borrador:{texto:"",actualizado:""},guiaVoz:true,ultimoRespaldo:"",pagoAviso:{plan:"",monto:0,fecha:""},
  reglas:{horarioAtencion:"",politicaCambios:"Cambios y cancelaciones: avisar con tiempo; el dueño confirma cada caso.",topeDescuento:0,montoMaxSinPreguntar:500,escalarReclamos:true,notaEscalamiento:"Reclamos delicados, montos grandes y precios no confirmados pasan al dueño."},
  metricas:{ejemplo:false,resueltas:0,minutos:0,respuesta:0},
@@ -230,7 +280,7 @@ function migrar(d){
  S.borrador.texto=String(S.borrador.texto||"");
  S.reglas.topeDescuento=Math.min(100,Math.max(0,+S.reglas.topeDescuento||0));
  S.reglas.montoMaxSinPreguntar=Math.max(0,+S.reglas.montoMaxSinPreguntar||0);
- S.demo=typeof S.demo==="string"?S.demo:"";S.paseLibre=!!S.paseLibre;S.sonido=S.sonido!==false;
+ S.demo=typeof S.demo==="string"?S.demo:"";S.paseLibre=!!S.paseLibre;S.sonido=S.sonido!==false;S.tema=["auto","dia","noche"].includes(S.tema)?S.tema:"auto";
  S.colaSync=!!S.colaSync;S.guiaVoz=S.guiaVoz!==false;S.ultimoRespaldo=String(S.ultimoRespaldo||"");
  return S;}
 function cargar(){try{const raw=localStorage.getItem("tev_v1");if(raw)migrar(JSON.parse(raw));}catch(e){}}
@@ -284,6 +334,53 @@ function beep(f){if(!S.sonido)return;try{actx=actx||new(window.AudioContext||win
 let toastT=null;
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200);}
 function hablar(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("Tu celular no pudo leer en voz alta");}}
+
+/* ===== v1.6 épico: sonido, celebración, tema, parallax ===== */
+function tonoEpico(tipo){if(!S.sonido)return;const notas={toque:[620],logro:[660,880,1180],alerta:[392,311],celebra:[523,659,784,1046,1318]}[tipo]||[660];
+ notas.forEach((f,i)=>setTimeout(()=>beep(f),i*95));}
+function confeti(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;}catch(e){}
+ const cv=document.createElement("canvas");cv.id="confeti";document.body.appendChild(cv);
+ const ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+ const n=document.body.classList.contains("fluido")?45:110,cols=["#f5c542","#22c55e","#ffe08a","#38bdf8","#f472b6"];
+ const ps=Array.from({length:n},()=>({x:Math.random()*cv.width,y:-30-Math.random()*cv.height*.4,w:6+Math.random()*7,h:9+Math.random()*9,vy:2.4+Math.random()*3.2,vx:-1.6+Math.random()*3.2,r:Math.random()*6.3,vr:-.16+Math.random()*.32,c:cols[Math.floor(Math.random()*cols.length)]}));
+ const t0=performance.now();
+ (function paso(t){ctx.clearRect(0,0,cv.width,cv.height);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+  if(t-t0<3400)requestAnimationFrame(paso);else cv.remove();})(t0);}
+function celebrar(titulo,sub,permanente){tonoEpico("celebra");confeti();
+ const viejo=document.getElementById("celebra");if(viejo)viejo.remove();
+ const d=document.createElement("div");d.id="celebra";d.setAttribute("role","dialog");d.setAttribute("aria-label",titulo);
+ d.innerHTML='<div class="caja">'+arteImg("regalo","","Regalo dorado")
+ +'<h2 style="font-size:27px;margin:14px 0 6px">'+esc(titulo)+'</h2><p style="margin:6px 0">'+esc(sub)+'</p>'
+ +(permanente?'<p><span class="selloDorado">♾️ PASE PERMANENTE · SIN VENCIMIENTO</span></p>':"")
+ +'<button class="btn goldb" onclick="cerrarCelebra()">🚀 ¡A trabajar!</button></div>';
+ d.addEventListener("click",e=>{if(e.target===d)cerrarCelebra();});
+ document.body.appendChild(d);
+ const b=d.querySelector("button");if(b)b.focus({preventScroll:true});}
+function cerrarCelebra(){const d=document.getElementById("celebra");if(d)d.remove();}
+function aplicarTema(){const h=new Date().getHours();
+ const noche=S.tema==="noche"||(S.tema==="auto"&&(h>=19||h<6));
+ document.body.classList.toggle("noche",noche);document.body.classList.toggle("dia",!noche);
+ const b=$("#btnTema");if(b)b.textContent=S.tema==="auto"?"🌓":noche?"🌙":"☀️";
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",noche?"#050a16":"#eef3fb");}
+function toggleTema(){S.tema=S.tema==="auto"?"noche":S.tema==="noche"?"dia":"auto";guardar();aplicarTema();
+ toast(S.tema==="auto"?"🌓 Modo automático: noche elegante de 7 pm a 6 am":S.tema==="noche"?"🌙 Modo noche elegante":"☀️ Modo día claro");tonoEpico("toque");}
+function animarConteos(){document.querySelectorAll("[data-count]").forEach(el=>{
+ const fin=+el.dataset.count;if(!isFinite(fin))return;
+ const fmt=v=>el.dataset.fmt==="hm"?Math.floor(v/60)+"h "+Math.round(v%60)+"m":el.dataset.fmt==="min"?Math.round(v)+" min":String(Math.round(v));
+ let quieto=false;try{quieto=matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("fluido");}catch(e){}
+ if(quieto||fin===0){el.textContent=fmt(fin);return;}
+ const t0=performance.now(),dur=900;
+ (function paso(t){const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(fin*(1-Math.pow(1-k,3)));
+  if(k<1&&el.isConnected)requestAnimationFrame(paso);})(t0);});}
+let parallaxOk=false;
+function activarParallax(){if(parallaxOk)return;parallaxOk=true;let tick=false;
+ addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
+  const img=document.querySelector(".hero img.foto");if(!img)return;
+  let quieto=false;try{quieto=matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("fluido");}catch(e){}
+  if(quieto)return;
+  const y=Math.max(-26,Math.min(26,window.scrollY*.14));
+  img.style.transform="scale(1.08) translateY("+y+"px)";});},{passive:true});}
 function waLink(num,txt){const n=String(num||"").replace(/\D/g,"");const full=n.length===10?"52"+n:n;
  return "https://wa.me/"+full+"?text="+encodeURIComponent(txt);}
 function waValido(num){const n=String(num||"").replace(/\D/g,"");return n.length>=10&&n.length<=15;}
@@ -332,7 +429,7 @@ function arteImg(k,cls,alt){const src=arteSrc(k);return src?'<img class="'+cls+'
 function cabFoto(k,titulo){return '<div class="cabFoto">'+arteImg(k,"","")+'<div class="velo"></div><div class="tit">'+titulo+'</div></div>';}
 function cargarArte(){
  if(arteListo||window.ARTE){arteListo=true;return;}
- const base=location.pathname.includes("/app/")?"../":"";
+ const base=location.pathname.includes("/app/")?"":"";
  const sc=document.createElement("script");sc.src=base+"arte.js";sc.async=true;
  sc.onload=()=>{arteListo=true;render();};
  sc.onerror=()=>{};document.head.appendChild(sc);
@@ -403,15 +500,17 @@ function render(){
    window.scrollTo(0,scrollY);}}
  const post={qr:postQR,cotizacion:postCotizacion,dueno:postDueno,referidos:postReferidos,negocio:postNegocio,reporte:postReporte};
  if(post[view])try{post[view]();}catch(e){}
+ animarConteos();activarParallax();
 }
 /* ---------- inicio ---------- */
 function vInicio(){
  const p=planActual(),g=giro(),c=S.config;
- let h='<div class="hero">'+arteImg("presentador","foto","Tu empleado virtual")
+ const fotoHero=document.body.classList.contains("noche")&&arteSrc("noche")?"noche":arteSrc("hero")?"hero":"presentador";
+ let h='<div class="hero">'+arteImg(fotoHero,"foto","Tu empleado virtual")
  +'<div class="velo"></div><div class="brillo"></div><div class="txt">'
  +(S.negocio.logo?'<img src="'+esc(S.negocio.logo)+'" alt="Logo" style="width:56px;height:56px;border-radius:16px;object-fit:cover;border:3px solid var(--gold)">':"")
  +'<h2>'+esc(S.negocio.nombre||"Tu Empleado Virtual")+'</h2>'
- +'<p>Tu empleado que contesta, agenda y lleva tus cuentas</p>'
+ +'<p>✨ Contesta, agenda, cobra y lleva tus cuentas — como un empleado de lujo, desde tu celular.</p>'
  +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":p.tipo==="basico"?"bad":"")+'">'+esc(p.texto)+'</span></p>'
  +(S.negocio.registrado||S.demo?"":'<button class="btn primary" onclick="go(\'registro\')">🚀 Registrar mi negocio (gratis)</button><button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo</button>')
  +'</div></div>';
@@ -433,11 +532,14 @@ function vInicio(){
  +'<button class="tile wide owner" onclick="go(\'dueno\')"><span class="em">👑</span> Soy el dueño (Héctor)</button>'
  +'</nav>';
  h+='<div class="card"><h3>🎁 Prueba completa '+(c.prueba_dias||7)+' días</h3><p>Descarga gratis, sin cobro de instalación. Solo '+fmt$(c.precio_mes)+'/mes o '+fmt$(c.precio_anual)+' al año. Créditos extra opcionales desde '+fmt$(c.precio_creditos_50||49)+'.</p>'
+ +'<button class="btn smallb" onclick="vozPortada()">🔊 Escuchar qué hace</button>'
+ +'<button class="btn smallb" onclick="toggleTema()">'+(S.tema==="noche"?"🌙 Noche":S.tema==="dia"?"☀️ Día":"🌓 Auto día/noche")+'</button>'
  +'<button class="btn smallb" onclick="toggleSonido()">'+(S.sonido?"🔊 Sonido: sí":"🔇 Sonido: no")+'</button>'
- +'<a class="btn smallb" href="../descarga.html">📲 Compartir descarga</a></div>';
+ +'<a class="btn smallb" href="descarga.html">📲 Compartir descarga</a></div>';
  return h;
 }
 function tile(em,txt,v){return '<button class="tile" onclick="go(\''+v+'\')"><span class="em">'+em+'</span>'+esc(txt)+'</button>';}
+function vozPortada(){hablar("Hola, soy tu empleado virtual. Contesto mensajes, agendo citas y pedidos, recuerdo pagos y llevo tus cuentas. Tú apruebas todo con un toque. Pruébame gratis siete días, sin cobro de instalación.");}
 function toggleSonido(){S.sonido=!S.sonido;guardar();beep(880);render();}
 function demoSinRegistro(){go("demos");}
 /* ---------- registro ---------- */
@@ -454,7 +556,7 @@ function vRegistro(){
  +'<button class="btn primary" onclick="registrar()">✅ Registrar y empezar mi prueba</button>'
  +'<button class="btn" onclick="demoSinRegistro()">🧪 Solo probar demo, sin registrar</button>'
  +'<button class="btn" onclick="go(\'inicio\')">← Volver</button>'
- +'<p class="small mut">Solo guardamos los datos que tú escribes aquí. No espiamos tu celular. Ver <a href="../privacidad.html">privacidad</a>.</p></div>'+bannerServidor();
+ +'<p class="small mut">Solo guardamos los datos que tú escribes aquí. No espiamos tu celular. Ver <a href="privacidad.html">privacidad</a>.</p></div>'+bannerServidor();
 }
 let registrando=false;
 async function registrar(){
@@ -990,10 +1092,10 @@ async function postReferidos(){const el=$("#ref_estado");if(!el||!S.negocio.id)r
 /* ---------- canjear código de regalo 🎁 ---------- */
 function vRegalo(){
  const p=planActual(),n=S.negocio;
- let h='<div class="card"><h2>🎁 Tengo un código de regalo</h2>'
+ let h='<div class="card">'+cabFoto(arteSrc("regalo")?"regalo":"presentador","🎁 Tengo un código de regalo")
  +'<p>Si Héctor te mandó un código de regalo, mételo aquí y tu negocio queda activo <b>gratis</b>, sin pagar nada. 💚</p>'
  +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":"")+'">'+esc(p.texto)+'</span></p>'
- +(n.pasePermanente?'<div class="banner greenb">♾️ <b>Pase permanente de regalo</b>'+(n.planRegalo?" · plan "+esc(PLAN_REGALO[n.planRegalo]||n.planRegalo):"")+'. No vence y no pagas mensualidad.</div>':"")
+ +(n.pasePermanente?'<p><span class="selloDorado">♾️ PASE PERMANENTE DE REGALO</span></p><div class="banner greenb">♾️ <b>Pase permanente de regalo</b>'+(n.planRegalo?" · plan "+esc(PLAN_REGALO[n.planRegalo]||n.planRegalo):"")+'. No vence y no pagas mensualidad.</div>':"")
  +bannerServidor();
  if(S.demo)h+='<div class="banner demob">🧪 Estás en una demostración: sal de la demo para canjear un código real.</div>';
  else if(!n.registrado)h+='<div class="banner">👋 Primero registra tu negocio gratis (un minuto). Tu código se guarda aquí y se canjea solo al terminar tu registro.</div>'
@@ -1023,11 +1125,12 @@ async function canjearRegaloCodigo(cod,trasRegistro){
    S.negocio.pasePermanente=!!r.pase_permanente||S.negocio.pasePermanente;
    if(r.plan)S.negocio.planRegalo=r.plan;
    S.negocio.plan="regalo_"+(r.plan||S.negocio.planRegalo||"completo");
-   S.negocio.estado="activo";S.negocio.codigoRegaloPendiente="";guardar();beep(880);
+   S.negocio.estado="activo";S.negocio.codigoRegaloPendiente="";guardar();
    toast(r.mensaje||"🎁 ¡Regalo activado! Sin pagar nada");
+   celebrar("🎁 ¡Regalo activado!",r.mensaje||"Tu negocio quedó activo gratis, sin pagar nada.",!!r.pase_permanente);
    if(!trasRegistro)render();
    return true;}
-  toast("⚠️ "+((r&&r.mensaje)||"Ese código de regalo no se pudo canjear"));
+  tonoEpico("alerta");toast("⚠️ "+((r&&r.mensaje)||"Ese código de regalo no se pudo canjear"));
   if(trasRegistro)go("regalo");
   return false;
  }catch(e){canjeando=false;
@@ -1099,7 +1202,8 @@ async function activarCodigo(){const cod=$("#n_codigo").value.trim().toUpperCase
  if(!S.negocio.id){toast("Primero registra tu negocio");go("registro");return;}
  try{const r=await rpc("empleado_activar_con_codigo",{p_id:S.negocio.id,p_codigo:cod});
   if(r&&r.ok){S.negocio.activoHasta=r.activo_hasta||S.negocio.activoHasta;S.negocio.estado="activo";guardar();
-   toast("🎉 "+(r.mensaje||"¡Negocio activado!"));render();}
+   toast("🎉 "+(r.mensaje||"¡Negocio activado!"));render();
+   celebrar("🎉 ¡Negocio activado!",r.mensaje||"Tu empleado quedó activo. ¡A trabajar, socio!",false);}
   else toast("⚠️ "+((r&&r.mensaje)||"Código no válido"));
  }catch(e){if(esMigracionPendiente(e))toast("📴 El servidor aún se está actualizando: tu código no se gastó, inténtalo más tarde");
   else toast("📴 Servidor por conectar: inténtalo cuando haya conexión");}
@@ -1238,7 +1342,7 @@ async function activarAvisosCelular(){
  }catch(e){toast("No se pudieron activar; dentro de la app siguen funcionando");}}
 /* --- demo guiada 60 segundos --- */
 let guiaPaso=-1,guiaTimer=null;
-const GUIA_FOTOS=["presentador","soporte","comercio","oficina","presentador"];
+const GUIA_FOTOS=["hero","soporte","comercio","oficina","regalo"];
 const GUIA=[
  {view:"inicio",buscar:"Bandeja",titulo:"🎬 Bienvenido a tu empleado",texto:"En 60 segundos ves lo esencial: aprobar propuestas, cobrar y escuchar tu corte. Toca Siguiente o espera, avanza solo."},
  {view:"bandeja",buscar:"Bandeja de aprobaciones",titulo:"📥 Tú apruebas, él trabaja",texto:"Tu empleado propone cotizar, agendar, responder o cobrar. Tú tocas Aprobar, Editar o Rechazar. Nada se envía solo."},
@@ -1274,7 +1378,7 @@ function toggleGuiaVoz(){S.guiaVoz=!S.guiaVoz;guardar();
 function vPago(){
  const c=S.config,p=planActual();
  const vence=p.tipo==="activo"?S.negocio.activoHasta:p.tipo==="prueba"?S.negocio.pruebaHasta:"";
- let h='<div class="card">'+cabFoto("presentador","💳 Pagar / activar tu negocio")
+ let h='<div class="card">'+cabFoto(arteSrc("hero")?"hero":"presentador","💳 Pagar / activar tu negocio")
  +'<p><span class="pill '+(p.tipo==="activo"||p.tipo==="dueno"?"ok":p.tipo==="basico"?"bad":"")+'">'+esc(p.texto)+'</span></p>'
  +(vence?'<p class="mut">Vence el <b>'+fmtFecha(vence)+'</b> ('+diasRestantes(vence)+' días).</p>':"")
  +bannerVencimiento()+preciosHTML()
@@ -1382,10 +1486,10 @@ function metricasHTML(){
   resp=ts.length?Math.max(1,Math.round(ts.reduce((a,b)=>a+b,0)/ts.length))+" min":"—";
   nota="Calculado con lo que tu empleado ya resolvió en este celular";}
  return '<div class="card"><h3 style="margin-top:0">📈 Lo que tu empleado te ahorra</h3><div class="kpis">'
- +'<div class="kpi"><div class="n">'+Math.floor(min/60)+'h '+(min%60)+'m</div><div class="t">⏰ Tiempo ahorrado</div></div>'
- +'<div class="kpi"><div class="n">'+res+'</div><div class="t">✅ Tareas resueltas</div></div>'
+ +'<div class="kpi"><div class="n" data-count="'+min+'" data-fmt="hm">'+Math.floor(min/60)+'h '+(min%60)+'m</div><div class="t">⏰ Tiempo ahorrado</div></div>'
+ +'<div class="kpi"><div class="n" data-count="'+res+'">'+res+'</div><div class="t">✅ Tareas resueltas</div></div>'
  +'<div class="kpi"><div class="n">'+resp+'</div><div class="t">⚡ Respuesta promedio</div></div>'
- +'<div class="kpi"><div class="n">'+pendientes()+'</div><div class="t">📥 Esperan tu aprobación</div></div></div>'
+ +'<div class="kpi"><div class="n" data-count="'+pendientes()+'">'+pendientes()+'</div><div class="t">📥 Esperan tu aprobación</div></div></div>'
  +'<p class="small mut" style="margin:8px 0 0">'+nota+'. <button class="chip" onclick="go(\'bandeja\')">📥 Abrir bandeja</button></p></div>';
 }
 const PLANTILLAS={
@@ -1587,7 +1691,7 @@ function salirDemo(){
 let duenoEstado=null, panelData=null, ultimoCodigo=null, ultimoRegalo=null; // null=consultando, true=hay dueño, false=sin reclamar, "local"=sin servidor
 function vDueno(){
  if(ownerHash)return vPanel();
- let h='<div class="card"><h2>👑 Panel del dueño</h2>'+bannerServidor();
+ let h='<div class="card">'+cabFoto(arteSrc("dueno")?"dueno":"presentador","👑 Panel del dueño")+bannerServidor();
  if(duenoEstado===null)h+='<p class="mut">Consultando el servidor…</p>';
  else if(duenoEstado===false){
   h+='<div class="banner">⚠️ <b>Solo Héctor:</b> crea tu PIN de dueño (6 a 8 dígitos). Al crearlo, el registro de dueño se cierra para siempre y solo tú entras con ese PIN. No lo compartas ni lo mandes por chat.</div>'
@@ -1665,7 +1769,7 @@ async function cargarPanel(){
  if(view==="dueno")render();
 }
 function vPanel(){
- const c=S.config;let h='<div class="card"><h2>👑 Panel de Héctor</h2>'
+ const c=S.config;let h='<div class="card">'+cabFoto(arteSrc("dueno")?"dueno":"presentador","👑 Panel de Héctor")
  +'<p><span class="pill ok">Pase libre total: todo gratis para ti</span></p>'+bannerServidor();
  if(panelData&&panelData.totales){const t=panelData.totales;
   h+='<div class="kpis">'
@@ -1859,13 +1963,15 @@ async function refrescarEstado(){
 }
 function mostrarApp(){
  try{if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2)document.body.classList.add("fluido");}catch(e){}
+ aplicarTema();
  $("#loading").style.display="none";
  $("#topbar").style.display="flex";$("#app").style.display="block";$("#foot").style.display="block";
  render();
 }
 function init(){
  try{
-  cargar();
+  cargar();aplicarTema();
+  $("#btnTema").onclick=toggleTema;
   $("#btnBack").onclick=atras;
   $("#btnHome").onclick=()=>{viewStack=[];go("inicio",false);};
   mostrarApp();refrescarEstado();
@@ -1878,11 +1984,11 @@ function init(){
   +'<button class="btn goldb" style="max-width:340px" onclick="location.reload()">🔄 Reintentar</button>';
  }
  if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("../sw.js").catch(()=>{});
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
  }
 }
 init();programarArte();
 </script>
-<script src="../hv-intro.js" data-auto="on" data-sound="on" data-orientation="auto"></script>
+<script src="hv-intro.js" data-auto="on" data-sound="on" data-orientation="auto"></script>
 </body>
 </html>
