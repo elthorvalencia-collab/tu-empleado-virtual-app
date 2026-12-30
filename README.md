@@ -1,4 +1,4 @@
-# Tu Empleado Virtual v1.5
+# Tu Empleado Virtual v1.6
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
@@ -15,8 +15,18 @@ descuentos sin permiso del dueño**.
 - App (Android y computadora): https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/
 - Descarga con QR: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/tu-empleado-virtual-app/app/
-- APK Android: release `v1.5` del repo `tu-empleado-virtual-app`
-  (`tu-empleado-virtual-v1.5.apk`, se instala encima de la v1.4.1)
+- APK Android: release `v1.6` del repo `tu-empleado-virtual-app`
+  (`tu-empleado-virtual-v1.6.apk`, se instala encima de la v1.5)
+
+## v1.6 ÉPICO Y REALISTA (2026-12-29)
+
+Portada cinematográfica con foto fotorrealista nueva (atardecer del
+Golfo y calle de noche), arte nuevo para regalo 🎁 y panel 👑,
+parallax suave, métricas con conteo animado, celebración con
+confeti y sello dorado al canjear un regalo o activar, sonidos
+suaves con silencio, voz explicativa en portada, modo noche
+elegante automático/manual y día claro. Sin migración de servidor:
+los códigos de regalo v1.5 siguen igual.
 
 ## v1.5 — códigos de regalo 🎁 (2026-12-29)
 
@@ -30,7 +40,7 @@ nota y estado, con apagar/reactivar. Quien lo recibe lo canjea en
 «🎁 Tengo un código de regalo» y queda activo gratis; código
 inválido, vencido, apagado o sin usos avisa derecho, y el mismo
 negocio nunca gasta dos usos. Servidor: migración aditiva
-`servidor/migracion-v1.5-regalos.sql` (sin borrar datos ni tocar el
+`servidor/migracion-v1.6-regalos.sql` (sin borrar datos ni tocar el
 PIN ya reclamado; códigos de activación viejos intactos). Si la
 migración aún no se aplica, la app lo dice claro y el código no se
 gasta. ConsentiDogs y Pollos EL CORDERO no se tocan (solo demos

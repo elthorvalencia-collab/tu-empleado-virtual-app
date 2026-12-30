@@ -1,6 +1,15 @@
-# Qué sigue — Tu Empleado Virtual v1.5
+# Qué sigue — Tu Empleado Virtual v1.6
 
 © 2026 Héctor Valencia.
+
+## v1.6 ÉPICO Y REALISTA (2026-12-29)
+
+- [x] Portada cinematográfica foto nueva + parallax, arte regalo/
+      dueño/noche en arte.js diferido tras intro, conteo animado,
+      confeti + sello dorado, sonidos suaves, voz portada, modo
+      noche elegante auto/manual y día claro, descarga épica.
+- [ ] Publicar v1.6 (repo + release APK misma llave, SIN migración)
+      y verificar en vivo; Héctor la prueba en su Galaxy A25.
 
 ## v1.5 códigos de regalo 🎁 (hecha el 2026-12-29)
 
@@ -15,10 +24,10 @@
       `servidor/migracion-v1.5-regalos.sql` + secciones numeradas en
       `servidor/secciones-v15/`; `schema-empleado.sql` completo
       actualizado. Sin borrar datos, PIN intacto, códigos viejos OK.
-- [ ] Aplicar la migración en Supabase (4 secciones) y verificar
-      RPC desde fuera ANTES de anunciar los regalos.
-- [ ] Publicar v1.5 (repo + release APK misma llave) y verificar en
-      vivo; Héctor genera su primer código de regalo de prueba.
+- [x] Migración aplicada en Supabase y verificada desde fuera
+      (canje falso HTTP 200 ok:false, estado_dueno=true).
+- [x] v1.5 publicada y verificada en vivo; pendiente que Héctor
+      genere su primer código de regalo de prueba y lo canjee.
 
 ## v1.4.1 encabezado y avisos (hecha el 2026-12-29)
 
